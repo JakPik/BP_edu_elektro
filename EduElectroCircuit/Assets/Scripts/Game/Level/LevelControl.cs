@@ -49,6 +49,7 @@ public class LevelControl : MonoBehaviour
     void Start()
     {
         PersistanceManager.InitPersistance();
+        PersistanceManager.LoadingLevel();
         curCoroutine = StartCoroutine(LevelLoading(true));
     }
     public void EndLevel()
@@ -65,9 +66,11 @@ public class LevelControl : MonoBehaviour
         levelProgression.UpdateLevelProgressionData();
         DifficultyData levelData = levelProgression.GetFinalLevelData(roomProgressControl);
 
-        levelSO.UpdateDifficulty(PersistanceManager.GetLevelDifficulty(), levelData);
+        PersistanceManager.UpdateLevelData(levelData);
 
-        GameUIControl.Instance.OnLevelEnd(levelData, levelSO);
+        //levelSO.UpdateDifficulty(PersistanceManager.GetLevelDifficulty(), levelData);
+
+        GameUIControl.Instance.OnLevelEnd(levelData, PersistanceManager.GetLevelImprovements());
     }
 
     private IEnumerator LevelEnterInit()

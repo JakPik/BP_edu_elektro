@@ -80,4 +80,23 @@ public class MainMenuUIControl : MonoBehaviour
         yield return new WaitForSeconds(1);
         _fadePanel.RemoveFromClassList("fade-in");
     }
+
+    [ContextMenu("ClearGameData")]
+    public void ClearGameData()
+    {
+        List<LevelStaticDTO> levelStaticDTOs = JsonManager.LoadLevelsStaticData();
+        LevelDynamicDTO levelDynamicDTO = new LevelDynamicDTO(true);
+        bool first = true;
+        foreach(LevelStaticDTO levelStaticDTO in levelStaticDTOs)
+        {
+            Logger.LogUI(this, levelStaticDTO.loadSceneID + " Is being cleared", LogType.INFO);
+            if(first)
+            {
+                JsonManager.SaveLevelPersistenceData(new LevelDynamicDTO(false), levelStaticDTO.loadSceneID);
+                first = false;
+                continue;
+            }
+            JsonManager.SaveLevelPersistenceData(levelDynamicDTO, levelStaticDTO.loadSceneID);
+        }
+    }
 }

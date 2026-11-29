@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -18,7 +19,7 @@ public class LevelSelect
     private DifficultyPanel _normalPanel;
     private DifficultyPanel _hardPanel;
     private ScrollView _scrollView;
-    private LevelSO[] _levelSO;
+    private List<LevelData> _levelData;
     private Button _selectedButton;
     private Button _levelStart;
     private Button _back;
@@ -31,7 +32,7 @@ public class LevelSelect
     private Image _levelImage;
 
     private MainMenuUIControl _mainMenuControl;
-    private LevelSO _selectedLevel;
+    private LevelData _selectedLevel;
 
     public void InitLevelSelect(VisualElement levelSelectContainer, MainMenuUIControl mainMenuControl)
     {
@@ -58,7 +59,14 @@ public class LevelSelect
         _levelStart.clicked += OnLevelStart;
         _back.clicked += OnMenuBack;
 
-        _levelSO = Resources.LoadAll<LevelSO>("ScriptableObjects/Levels");
+        _levelData = new List<LevelData>();
+
+        List<LevelStaticDTO> levelStaticDTOs = JsonManager.LoadLevelsStaticData();
+        foreach(LevelStaticDTO levelStaticDTO in levelStaticDTOs)
+        {
+            _levelData.Add(new LevelData(levelStaticDTO.DTO_ToLevelStaticData()));
+        }
+        //_levelData = Resources.LoadAll<LevelSO>("ScriptableObjects/Levels");
 
         _difficultyField.RegisterValueChangedCallback(evt => {
             if(!Enum.TryParse(evt.newValue, out LevelDifficulty _))
@@ -128,7 +136,7 @@ public class LevelSelect
 
     public void PopulateLevelSelect()
     {
-        for(int i = 0; i < _levelSO.Length; i++)
+        for(int i = 0; i < _levelData.Count; i++)
         {
             var item = levelSelectTab.Instantiate();
 
@@ -140,18 +148,18 @@ public class LevelSelect
             int index = 1 + i;
             int id = i;
             lv_num.text = "Lv." + index.ToString();
-            lv_name.text = _levelSO[i].levelName;
-            lv_lock.image = _levelSO[i].locked? _lockLocked: _lockUnlocked;
+            lv_name.text = _levelData[i].LevelStaticData.LevelName;
+            lv_lock.image = _levelData[i].LevelStaticData.Locked? _lockLocked: _lockUnlocked;
 
             button.RemoveFromClassList("levelTabButton_silver");
 
-            if(_levelSO[i].locked)
+            if(_levelData[i].LevelStaticData.Locked)
             {
                 button.AddToClassList("levelTabButton_locked");
             }
             else
             {
-                if(_levelSO[i].fullComplete)
+                if(_levelData[i].LevelStaticData.FullComplete)
                 {
                     button.AddToClassList("levelTabButton_gold");
                 }
@@ -163,7 +171,7 @@ public class LevelSelect
                 {
                     button.AddToClassList("selected");
                     _selectedButton = button;
-                    LoadLevelDetail(_levelSO[0]);
+                    LoadLevelDetail(_levelData[0]);
                 }
             }
 
@@ -178,40 +186,43 @@ public class LevelSelect
 
     private void OnLevelTabClicked(int index, Button button)
     {
-        
-        if(_levelSO[index].locked || button == _selectedButton) return;
+        if(_levelData[index].LevelStaticData.Locked || button == _selectedButton) return;
         button.AddToClassList("selected");
         _selectedButton.RemoveFromClassList("selected");
         _selectedButton = button;
         
-        LoadLevelDetail(_levelSO[index]);
+        LoadLevelDetail(_levelData[index]);
     }
 
-    private void LoadLevelDetail(LevelSO levelSO)
+    private void LoadLevelDetail(LevelData levelData)
     {
-        _selectedLevel = levelSO;
-        _levelName.text = levelSO.levelName;
+        if(levelData.LevelDynamicData == null)
+        {
+            levelData.LevelDynamicData = JsonManager.LoadLevelPersistenceData(levelData.LevelStaticData.LoadSceneID).DTO_ToLevelDynamicData();
+        }
+        _selectedLevel = levelData;
+        _levelName.text = levelData.LevelStaticData.LevelName;
         _difficultyField.value = LevelDifficulty.EASY.ToString();
 
-        _levelGrade.text = EvaluationGradeExtensions.ToDisplayString(levelSO.levelGrade);
-        LoadDifficultyDetail(_easyPanel, levelSO.GetLevelData(LevelDifficulty.EASY));
-        LoadDifficultyDetail(_normalPanel, levelSO.GetLevelData(LevelDifficulty.NORMAL));
-        LoadDifficultyDetail(_hardPanel, levelSO.GetLevelData(LevelDifficulty.HARD));
+        _levelGrade.text = EvaluationGradeExtensions.ToDisplayString(levelData.LevelDynamicData.LevelGrade);
+        LoadDifficultyDetail(_easyPanel, levelData.LevelDynamicData.BestEasyDifficultyScrore);
+        LoadDifficultyDetail(_normalPanel, levelData.LevelDynamicData.BestNormalDifficultyScore);
+        LoadDifficultyDetail(_hardPanel, levelData.LevelDynamicData.BestHardDifficultyScore);
 
-        _levelImage.image = levelSO.levelImage;
+        _levelImage.image = levelData.LevelStaticData.Image;
 
        // Texture2D texture2D = Resources.Load<Textture2D>("Textures/Level_1_thumbnail")
     }
 
     private void LoadDifficultyDetail(DifficultyPanel difficultyPanel, DifficultyData levelData)
     {
-        difficultyPanel._star.style.display = levelData._star? DisplayStyle.Flex: DisplayStyle.None;
-        difficultyPanel._difficultyGrade.text = EvaluationGradeExtensions.ToDisplayString(levelData._difficultyGrade);
+        difficultyPanel._star.style.display = levelData.Star? DisplayStyle.Flex: DisplayStyle.None;
+        difficultyPanel._difficultyGrade.text = EvaluationGradeExtensions.ToDisplayString(levelData.DifficultyGrade);
 
         difficultyPanel._time.text = levelData.GetTimeToString();
-        difficultyPanel._timeGrade.text = EvaluationGradeExtensions.ToDisplayString(levelData._timeGrade);
+        difficultyPanel._timeGrade.text = EvaluationGradeExtensions.ToDisplayString(levelData.TimeGrade);
 
         difficultyPanel._roomGrades.text = levelData.GetRoomGradesToString();
-        difficultyPanel._roomsGrade.text = EvaluationGradeExtensions.ToDisplayString(levelData._roomsGrade);
+        difficultyPanel._roomsGrade.text = EvaluationGradeExtensions.ToDisplayString(levelData.RoomsGrade);
     }
 }

@@ -5,13 +5,24 @@ using UnityEngine.SceneManagement;
 public class GamePersistanceSO: ScriptableObject
 {
     [SerializeField] private string _mainMenu;
-    [SerializeField] private LevelSO _nextLevel;
-    [SerializeField] private LevelSO _curLevel;
+    [SerializeField] private string _nextLevelSceneID;
+    [SerializeField] private LevelData _curLevel;
    // [SerializeField] private string _continueLevel;
     [SerializeField] private LevelDifficulty _LevelDifficulty;
 
+    public void LoadingLevel()
+    {
+        _curLevel.LoadLevelData();
+    }
 
-    public void SetLoadLevel(LevelSO level, LevelDifficulty levelDifficulty)
+    public void UpdateLevelData(DifficultyData currentLevelData)
+    {
+        _curLevel.UpdateLevelData(_LevelDifficulty, currentLevelData);
+    }
+
+    public LevelImprovements GetLevelImprovements() => _curLevel.LevelDynamicData.GetLevelImprovements();
+
+    public void SetLoadLevel(LevelData level, LevelDifficulty levelDifficulty)
     {
         _LevelDifficulty = levelDifficulty;
         _curLevel = level;
@@ -20,7 +31,7 @@ public class GamePersistanceSO: ScriptableObject
     public void SetLoadLevel()
     {
         _LevelDifficulty = LevelDifficulty.EASY;
-        _curLevel = _nextLevel;
+      //  _curLevel = _nextLevelSceneID;
     }
 
     public void SetLevelDifficutly(LevelDifficulty levelDifficulty)
@@ -28,32 +39,30 @@ public class GamePersistanceSO: ScriptableObject
         _LevelDifficulty = levelDifficulty;
     }
 
-    public string GetCurLevelID() => _curLevel?.levelID;
-    public string GetNextLevelID() => _nextLevel?.levelID;
+    public string GetCurLevelID() => _curLevel.LevelStaticData.LoadSceneID;
+    public string GetNextLevelID() => "_nextLevelSceneID?.levelID";
     public LevelDifficulty GetLevelDifficulty() => _LevelDifficulty;
 
     public void OnLevelCompletion()
     {
-        if(_curLevel == _nextLevel)
-        {
-            int nextIndex = SceneManager.GetActiveScene().buildIndex + 1;
+        string nextLevelLoadID = _curLevel.LevelStaticData.NextSceneID;
 
-            string nextScenePath = SceneUtility.GetScenePathByBuildIndex(nextIndex);
-            if(string.IsNullOrEmpty(nextScenePath))
-            {
-                _nextLevel = null;
-                return;
-            }
-            _nextLevel = Resources.Load<LevelSO>("ScriptableObjects/Levels/Level_" + nextIndex);
-            _nextLevel.locked = false;
-            _curLevel = _nextLevel;
-        }
-        else
+        if(_curLevel.LevelStaticData.LoadSceneID == _nextLevelSceneID && nextLevelLoadID == null)
         {
-            int levelID = int.Parse(_curLevel.levelID.Split("_")[1]);
-            _curLevel = Resources.Load<LevelSO>("ScriptableObjects/Levels/Level_" + (levelID + 1));
-            if(_curLevel != null) _curLevel.locked = false;
+            _curLevel.NewSceneTransition(_mainMenu);
+            return;
         }
+
+        _curLevel.NewSceneTransition(nextLevelLoadID);
+        LevelDynamicDTO levelDynamicDTO = JsonManager.LoadLevelPersistenceData(nextLevelLoadID);
+        if(levelDynamicDTO.locked)
+        {
+            LevelStaticDTO levelStaticDTO = JsonManager.LoadLevelStaticData(nextLevelLoadID);
+            levelStaticDTO.locked = false;
+            JsonManager.SaveLevelStaticData(levelStaticDTO, nextLevelLoadID);
+        }
+        levelDynamicDTO.locked = false;
+        JsonManager.SaveLevelPersistenceData(levelDynamicDTO, nextLevelLoadID);
     }
 
     public string GetMainMenuID() => _mainMenu;

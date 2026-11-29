@@ -1,0 +1,8 @@
+{
+    "levelName": "Celkový odpor",
+    "loadSceneID": "Level_1",
+    "nextSceneID": "Level_2",
+    "imagePath": "Images/Level_1",
+    "locked": false,
+    "fullComplete": false
+}

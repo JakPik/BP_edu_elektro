@@ -25,7 +25,7 @@ public class LevelSO : ScriptableObject
     [SerializeField] private DifficultyData bestHard = new DifficultyData();
     public EvaluationGrade levelGrade = EvaluationGrade.F;
 
-    public void UpdateDifficulty(LevelDifficulty levelDifficulty, DifficultyData currentLevelData)
+   /* public void UpdateDifficulty(LevelDifficulty levelDifficulty, DifficultyData currentLevelData)
     {
         switch(levelDifficulty)
         {
@@ -40,9 +40,9 @@ public class LevelSO : ScriptableObject
                 break;
         }
         EvaluationGrade[] difficultyGrades = {
-            bestEasy._difficultyGrade,
-            bestNormal._difficultyGrade,
-            bestHard._difficultyGrade
+            bestEasy.DifficultyGrade,
+            bestNormal.DifficultyGrade,
+            bestHard.DifficultyGrade
         };
         levelGrade = LevelEvaluation.GetGradeAverage(difficultyGrades);
         if(levelGrade == EvaluationGrade.S)
@@ -51,33 +51,33 @@ public class LevelSO : ScriptableObject
         }
     }
 
-    private void UpdateLevelData(DifficultyData levelData, DifficultyData currentLevelData)
+   /* private void UpdateLevelData(DifficultyData levelData, DifficultyData currentLevelData)
     {
         difficultyGradeImproved = false;
         roomsGradeImproved = false;
         timeImporved = false;
 
-        if(LevelEvaluation.GetGradeImproved(levelData._difficultyGrade, currentLevelData._difficultyGrade))
+        if(LevelEvaluation.GetGradeImproved(levelData.DifficultyGrade, currentLevelData.DifficultyGrade))
         {
             difficultyGradeImproved = true;
-            levelData._difficultyGrade = currentLevelData._difficultyGrade;
+            levelData._difficultyGrade = currentLevelData.DifficultyGrade;
         }
 
-        if(!levelData._star && levelData._difficultyGrade == EvaluationGrade.S)
+        if(!levelData.Star && levelData.DifficultyGrade == EvaluationGrade.S)
         {
             levelData._star = true;
         }
 
-        if(LevelEvaluation.GetGradeImproved(levelData._roomsGrade, currentLevelData._roomsGrade))
+        if(LevelEvaluation.GetGradeImproved(levelData.RoomsGrade, currentLevelData.RoomsGrade))
         {
             roomsGradeImproved = true;
-            levelData._roomsGrade = currentLevelData._roomsGrade;
+            levelData._roomsGrade = currentLevelData.RoomsGrade;
         }
 
-        if(LevelEvaluation.GetGradeImproved(levelData._timeGrade, currentLevelData._timeGrade))
+        if(LevelEvaluation.GetGradeImproved(levelData.TimeGrade, currentLevelData.TimeGrade))
         {
             timeImporved = true;
-            levelData._timeGrade = currentLevelData._timeGrade;
+            levelData._timeGrade = currentLevelData.TimeGrade;
         }
 
         if(levelData?.GetTime().GetTimeImproved(currentLevelData.GetTime()) ?? true)
@@ -89,7 +89,7 @@ public class LevelSO : ScriptableObject
         {
             levelData.ImproveRoomGrades(currentLevelData.GetRoomGrades());
         } 
-    }
+    }*/
 
     public DifficultyData GetLevelData(LevelDifficulty levelDifficulty) => levelDifficulty switch
     {

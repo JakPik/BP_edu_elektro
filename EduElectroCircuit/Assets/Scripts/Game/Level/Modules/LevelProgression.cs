@@ -74,7 +74,7 @@ public class LevelProgression
             SceneManager.GetActiveScene().name,
             "Finished in: " + levelData.GetTimeToString() + "\n"
             + "Room Grades: " + levelData.GetRoomGradesToString() + "\n"
-            + "Level Grade: " + EvaluationGradeExtensions.ToDisplayString(levelData._difficultyGrade) + "\n"
+            + "Level Grade: " + EvaluationGradeExtensions.ToDisplayString(levelData.DifficultyGrade) + "\n"
             + "NOA: " + numOfActivations.ToString() + "\n"
             + "NOR: " + numOfRespawns.ToString()
             , LogType.SUCCESS);

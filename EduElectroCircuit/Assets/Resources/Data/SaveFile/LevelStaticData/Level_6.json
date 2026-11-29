@@ -1,0 +1,8 @@
+{
+    "levelName": "Kondenzátor a Cívka",
+    "loadSceneID": "Level_6",
+    "nextSceneID": "Level_7",
+    "imagePath": "Images/Level_6",
+    "locked": true,
+    "fullComplete": false
+}

@@ -206,7 +206,7 @@ public class GameUIControl : MonoBehaviour
         StartCoroutine(SceneTransition(PersistanceManager.GetLevelIDToLoad()));
     }
 
-    public void OnLevelEnd(DifficultyData levelData, LevelSO levelSO)
+    public void OnLevelEnd(DifficultyData levelData, LevelImprovements levelImprovements)
     {
         _gameplayMap.Disable();
         UnityEngine.Cursor.lockState = CursorLockMode.None;
@@ -214,55 +214,55 @@ public class GameUIControl : MonoBehaviour
 
         _timeValue.text = levelData.GetTimeToString();
 
-        _timeGrade.text = EvaluationGradeExtensions.ToDisplayString(levelData._timeGrade);
+        _timeGrade.text = EvaluationGradeExtensions.ToDisplayString(levelData.TimeGrade);
 
         _roomsGrades.text = levelData.GetRoomGradesToString();
-        _roomFinalGrade.text = EvaluationGradeExtensions.ToDisplayString(levelData._roomsGrade);
+        _roomFinalGrade.text = EvaluationGradeExtensions.ToDisplayString(levelData.RoomsGrade);
 
-        _levelGrade.text = EvaluationGradeExtensions.ToDisplayString(levelData._difficultyGrade);
+        _levelGrade.text = EvaluationGradeExtensions.ToDisplayString(levelData.DifficultyGrade);
 
         PersistanceManager.OnLevelCompletion();
 
-        coroutine = StartCoroutine(ShowLevelEndPanel(levelSO));
+        coroutine = StartCoroutine(ShowLevelEndPanel(levelImprovements));
     }
 
-    private IEnumerator ShowLevelEndPanel(LevelSO levelSO)
+    private IEnumerator ShowLevelEndPanel(LevelImprovements levelImprovements)
     {
         SwitchVisibility(false, _playerGUI);
         _levelEndPanel.style.display = DisplayStyle.Flex;
         SwitchVisibility(true, _levelEndPanel);
 
         
-        if(levelSO.GetLevelData(LevelDifficulty.EASY)._star)
+       /* if(levelSO.GetLevelData(LevelDifficulty.EASY).Star)
         {
             yield return new WaitForSeconds(0.7f);
             _star1.AddToClassList("star_visible");
         }
         
-        if(levelSO.GetLevelData(LevelDifficulty.NORMAL)._star)
+        if(levelSO.GetLevelData(LevelDifficulty.NORMAL).Star)
         {
             yield return new WaitForSeconds(0.7f);
             _star2.AddToClassList("star_visible");
         }
         
-        if(levelSO.GetLevelData(LevelDifficulty.HARD)._star)
+        if(levelSO.GetLevelData(LevelDifficulty.HARD).Star)
         {
             yield return new WaitForSeconds(0.7f);
             _star3.AddToClassList("star_visible");
-        }
+        }*/
         
-        if(levelSO.timeImporved)
+        if(levelImprovements.timeImporved)
         {
             _timeGradeImprove.RemoveFromClassList("update_tag_hidden");
         }
         
-        if(levelSO.roomsGradeImproved)
+        if(levelImprovements.roomsGradeImproved)
         {
             yield return new WaitForSeconds(0.5f);
             _roomGradeImprove.RemoveFromClassList("update_tag_hidden");
         }
         
-        if(levelSO.difficultyGradeImproved)
+        if(levelImprovements.difficultyGradeImproved)
         {
             yield return new WaitForSeconds(0.5f);
             _LevelGradeImprove.RemoveFromClassList("update_tag_hidden");
