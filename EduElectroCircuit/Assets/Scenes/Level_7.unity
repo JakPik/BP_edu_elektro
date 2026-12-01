@@ -9538,7 +9538,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8016702610196047236, guid: 505041bc2518e2543a8790e28018cf00, type: 3}
       propertyPath: _capacitorData.capacitance
-      value: 0.000005
+      value: 0.000032
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -16026,7 +16026,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5956568946801602102, guid: be3802ee12c70ca4baf24554b342f6a6, type: 3}
       propertyPath: resistorData.resistance.real
-      value: 100
+      value: 15
       objectReference: {fileID: 0}
     - target: {fileID: 8557624517745879780, guid: be3802ee12c70ca4baf24554b342f6a6, type: 3}
       propertyPath: m_Name
@@ -20250,7 +20250,7 @@ PrefabInstance:
       objectReference: {fileID: 11400000, guid: e2a0c043d0313da41abe6693498a50fe, type: 2}
     - target: {fileID: 179319142081467350, guid: 318bf4f0131700c4dbf5e8041d1fa52a, type: 3}
       propertyPath: _expectedValue.real
-      value: 174.0698
+      value: 120
       objectReference: {fileID: 0}
     - target: {fileID: 179319142081467350, guid: 318bf4f0131700c4dbf5e8041d1fa52a, type: 3}
       propertyPath: _nodeCircuit_ID.roomID
@@ -20258,7 +20258,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 179319142081467350, guid: 318bf4f0131700c4dbf5e8041d1fa52a, type: 3}
       propertyPath: _expectedValue.imaginary
-      value: -19.94077
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 179319142081467350, guid: 318bf4f0131700c4dbf5e8041d1fa52a, type: 3}
       propertyPath: _nodeCircuit_ID.circuitID
@@ -20338,7 +20338,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6371946134625449433, guid: 318bf4f0131700c4dbf5e8041d1fa52a, type: 3}
       propertyPath: I.real
-      value: 5
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 6371946134625449433, guid: 318bf4f0131700c4dbf5e8041d1fa52a, type: 3}
       propertyPath: _nextNode
@@ -21111,7 +21111,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8016702610196047236, guid: 505041bc2518e2543a8790e28018cf00, type: 3}
       propertyPath: _capacitorData.capacitance
-      value: 0.00002
+      value: 0.000064
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -26309,7 +26309,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8016702610196047236, guid: 505041bc2518e2543a8790e28018cf00, type: 3}
       propertyPath: _capacitorData.capacitance
-      value: 0.0000025
+      value: 0.000032
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

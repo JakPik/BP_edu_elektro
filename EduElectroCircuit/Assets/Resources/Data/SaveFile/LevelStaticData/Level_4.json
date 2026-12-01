@@ -3,6 +3,6 @@
     "loadSceneID": "Level_4",
     "nextSceneID": "Level_5",
     "imagePath": "Images/Level_4",
-    "locked": true,
-    "fullComplete": false
+    "locked": false,
+    "fullComplete": true
 }

@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using Unity.Collections.LowLevel.Unsafe;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -11,6 +12,11 @@ public class LevelSelect
     [SerializeField] private VisualTreeAsset levelSelectTab;
     [SerializeField] private Texture _lockUnlocked;
     [SerializeField] private Texture _lockLocked;
+    [SerializeField] private Texture2D _levelFrameNormal;
+    [SerializeField] private Texture2D _levelFrameGold;
+    [SerializeField] private Texture2D _levelGradeNormal;
+    [SerializeField] private Texture2D _levelGradeGold;
+
     [SerializeField] private float _animDuration = 0.8f;
 
     private Label _levelName;
@@ -19,7 +25,7 @@ public class LevelSelect
     private DifficultyPanel _normalPanel;
     private DifficultyPanel _hardPanel;
     private ScrollView _scrollView;
-    private List<LevelData> _levelData;
+    private Dictionary<int, LevelData> _levelData;
     private Button _selectedButton;
     private Button _levelStart;
     private Button _back;
@@ -28,6 +34,7 @@ public class LevelSelect
 
     private VisualElement _levelSelectContainer;
     private VisualElement _levelSelectPanel;
+    private VisualElement _levelDetailFrame;
 
     private Image _levelImage;
 
@@ -40,6 +47,8 @@ public class LevelSelect
         _levelSelectContainer = levelSelectContainer;
         _levelSelectPanel = _levelSelectContainer.Q<VisualElement>("LevelSelectPanel");
         _levelSelectPanel.RegisterCallback<GeometryChangedEvent>(OnGeometryChanged);
+
+        _levelDetailFrame = _levelSelectContainer.Q<VisualElement>("LevelDetailFrame");
 
         _levelName = _levelSelectContainer.Q<Label>("LevelName");
         _levelGrade = _levelSelectContainer.Q<Label>("LevelGrade");
@@ -59,12 +68,19 @@ public class LevelSelect
         _levelStart.clicked += OnLevelStart;
         _back.clicked += OnMenuBack;
 
-        _levelData = new List<LevelData>();
+        _levelData = new Dictionary<int, LevelData>();
 
         List<LevelStaticDTO> levelStaticDTOs = JsonManager.LoadLevelsStaticData();
         foreach(LevelStaticDTO levelStaticDTO in levelStaticDTOs)
         {
-            _levelData.Add(new LevelData(levelStaticDTO.DTO_ToLevelStaticData()));
+            if(int.TryParse(levelStaticDTO.loadSceneID.Split("_")[1], out int idx))
+            {
+                _levelData.Add(idx ,new LevelData(levelStaticDTO.DTO_ToLevelStaticData()));
+            }
+            else
+            {
+                throw new Exception("level Name: " + levelStaticDTO.loadSceneID + " does not contain parseable Index");
+            }
         }
         //_levelData = Resources.LoadAll<LevelSO>("ScriptableObjects/Levels");
 
@@ -136,7 +152,7 @@ public class LevelSelect
 
     public void PopulateLevelSelect()
     {
-        for(int i = 0; i < _levelData.Count; i++)
+        for(int i = 1; i <= _levelData.Count; i++)
         {
             var item = levelSelectTab.Instantiate();
 
@@ -145,8 +161,7 @@ public class LevelSelect
             var lv_lock = item.Q<Image>("Lock");
             var button = item.Q<Button>("Button");
 
-            int index = 1 + i;
-            int id = i;
+            int index = i;
             lv_num.text = "Lv." + index.ToString();
             lv_name.text = _levelData[i].LevelStaticData.LevelName;
             lv_lock.image = _levelData[i].LevelStaticData.Locked? _lockLocked: _lockUnlocked;
@@ -167,17 +182,17 @@ public class LevelSelect
                 {
                     button.AddToClassList("levelTabButton_silver");
                 }
-                if(i == 0)
+                if(i == 1)
                 {
                     button.AddToClassList("selected");
                     _selectedButton = button;
-                    LoadLevelDetail(_levelData[0]);
+                    LoadLevelDetail(_levelData[i]);
                 }
             }
 
             button.clicked += () =>
             {
-                OnLevelTabClicked(id, button);
+                OnLevelTabClicked(index, button);
             };
 
             _scrollView.Add(item);
@@ -204,7 +219,10 @@ public class LevelSelect
         _levelName.text = levelData.LevelStaticData.LevelName;
         _difficultyField.value = LevelDifficulty.EASY.ToString();
 
+        _levelDetailFrame.style.backgroundImage = levelData.LevelDynamicData.FullComplete? _levelFrameGold : _levelFrameNormal;
+
         _levelGrade.text = EvaluationGradeExtensions.ToDisplayString(levelData.LevelDynamicData.LevelGrade);
+        _levelGrade.style.backgroundImage = levelData.LevelDynamicData.FullComplete? _levelGradeGold : _levelGradeNormal;
         LoadDifficultyDetail(_easyPanel, levelData.LevelDynamicData.BestEasyDifficultyScrore);
         LoadDifficultyDetail(_normalPanel, levelData.LevelDynamicData.BestNormalDifficultyScore);
         LoadDifficultyDetail(_hardPanel, levelData.LevelDynamicData.BestHardDifficultyScore);

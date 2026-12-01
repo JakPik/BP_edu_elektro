@@ -8,7 +8,7 @@ public class ComponentPropertyPanel : MonoBehaviour
     [SerializeField] private GameObject _container;
     [SerializeField] private float _animDuration = 0.5f;
     private GameObject _mainCamera;
-    private bool _visible = false;
+    public bool Visible {get; private set;} = false;
 
     private Label _title;
 
@@ -53,9 +53,9 @@ public class ComponentPropertyPanel : MonoBehaviour
 
     public void Interact()
     {
-        _visible = !_visible;
+        Visible = !Visible;
         if(_curCoroutine != null) StopCoroutine(_curCoroutine);
-        if(_visible)
+        if(Visible)
         {
             this.enabled = true;
             _updateCoroutine = StartCoroutine(UpdatePanelOrientation());
@@ -70,7 +70,7 @@ public class ComponentPropertyPanel : MonoBehaviour
 
     public void ResetInteraction()
     {
-        _visible = false;
+        Visible = false;
         if(_updateCoroutine != null) StopCoroutine(_updateCoroutine);
         if(_curCoroutine != null) StopCoroutine(_curCoroutine);
 

@@ -12,4 +12,5 @@ public interface IInteractable
     void OnInteract(bool resetInteraction = false);
     bool CanInteract();
     void DisplayInfo(bool display, RaycastHit hit = new RaycastHit(), Camera camera = null);
+    string GetInteractionLabel();
 }

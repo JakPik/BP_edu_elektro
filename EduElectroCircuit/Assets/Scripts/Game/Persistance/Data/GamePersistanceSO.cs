@@ -9,11 +9,18 @@ public class GamePersistanceSO: ScriptableObject
     [SerializeField] private LevelData _curLevel;
    // [SerializeField] private string _continueLevel;
     [SerializeField] private LevelDifficulty _LevelDifficulty;
+    [SerializeField] private bool _lowVFXEnabled = false;
 
     public void LoadingLevel()
     {
+        if(_curLevel == null)
+        {
+            _curLevel = new LevelData(JsonManager.LoadLevelStaticData(SceneManager.GetActiveScene().name).DTO_ToLevelStaticData());
+        }
         _curLevel.LoadLevelData();
     }
+
+    public bool IsLowVFXEnabled() => _lowVFXEnabled;
 
     public void UpdateLevelData(DifficultyData currentLevelData)
     {

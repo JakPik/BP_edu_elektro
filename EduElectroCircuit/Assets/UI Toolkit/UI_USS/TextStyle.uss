@@ -29,6 +29,8 @@
     color: rgb(0, 212, 255);
     -unity-text-outline-color: rgb(0, 42, 51);
     -unity-text-align: upper-center;
+    font-size: 80px;
+    -unity-text-outline-width: 5px;
 }
 
 .text-parameter {
@@ -43,4 +45,26 @@
     color: rgb(229, 229, 229);
     -unity-text-outline-color: rgb(77, 77, 77);
     font-size: 9px;
+}
+
+.update_tag {
+    margin-left: 15px;
+    rotate: -20deg;
+    margin-top: 0;
+    margin-right: 0;
+    margin-bottom: 35px;
+    padding-top: 0;
+    padding-right: 0;
+    padding-bottom: 0;
+    padding-left: 0;
+    transition-timing-function: ease-out-back;
+    transition-duration: 1.2s;
+    transition-delay: 0s;
+}
+
+.update_tag_hidden {
+    opacity: 0;
+    transition-timing-function: ease-out-bounce;
+    transition-duration: 0.2s;
+    scale: 0 0 0;
 }

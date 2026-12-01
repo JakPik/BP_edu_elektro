@@ -19,6 +19,7 @@ public abstract class CircuitComponent : MonoBehaviour, IGrabable, IInteractable
     [SerializeField] protected INodeInteraction nodeInteraction;
     [SerializeField] private bool canGrab;
     protected bool isConnected = false;
+    private bool _isGrabbed = false;
 
     protected Vector3 savedPosition;
     protected Quaternion savedRotation;
@@ -117,6 +118,7 @@ public abstract class CircuitComponent : MonoBehaviour, IGrabable, IInteractable
     public void OnGrab(bool grabbed, GameObject caller)
     {
         rb.angularVelocity = Vector3.zero;
+        _isGrabbed = grabbed;
         if (grabbed)
         {
             SetGrabbedState(rb, caller);
@@ -137,6 +139,12 @@ public abstract class CircuitComponent : MonoBehaviour, IGrabable, IInteractable
             CanAnimate(targetPos, targetTransfrom);
         }
     }
+
+    public string GetGrabableLable()
+    {
+        return CanConnectToNode()? "Připojit k desce": (_isGrabbed? "Pustit" : "Uchopit");
+    }
+
     public abstract bool CanConnectToNode();
 
     public void SaveCurrentState()
@@ -191,9 +199,10 @@ public abstract class CircuitComponent : MonoBehaviour, IGrabable, IInteractable
     }
     public bool CanInteract() => true;
     public void DisplayInfo(bool display, RaycastHit hit = default, Camera camera = null)
-    {
-        
+    {  
     }
+
+    public string GetInteractionLabel() => _componentPropertyPanel.Visible ? "Skrýt informace" : "Zobrazit informace";
     #endregion
 
     void OnTriggerEnter(Collider other)

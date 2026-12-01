@@ -19,6 +19,8 @@ public static class PersistanceManager
         _gamePersistance.LoadingLevel();
     }
 
+    public static bool IsLowVFXEnabled() => _gamePersistance.IsLowVFXEnabled();
+
     public static void UpdateLevelData(DifficultyData currentLevelData)
     {
         _gamePersistance.UpdateLevelData(currentLevelData);
@@ -47,6 +49,8 @@ public static class PersistanceManager
     }
 
     public static LevelDifficulty GetLevelDifficulty() => _gamePersistance.GetLevelDifficulty();
+
+    public static string GetLevelDifficultyDisplayValue() => LevelDifficultyExtension.ToDisplayString(_gamePersistance.GetLevelDifficulty());
 
     public static void OnLevelCompletion()
     {

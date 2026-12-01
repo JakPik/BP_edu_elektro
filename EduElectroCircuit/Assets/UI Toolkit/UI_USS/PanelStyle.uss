@@ -87,3 +87,18 @@
     justify-content: center;
     width: 100%;
 }
+
+.star_hidden {
+    width: 10px;
+    height: 10px;
+    opacity: 0;
+    position: absolute;
+}
+
+.star_visible {
+    opacity: 1;
+    width: 70px;
+    height: 70px;
+    transition-timing-function: ease-out-back;
+    transition-duration: 0.7s;
+}

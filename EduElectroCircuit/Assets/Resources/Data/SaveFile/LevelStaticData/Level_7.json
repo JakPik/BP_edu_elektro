@@ -1,8 +1,8 @@
 {
-    "levelName": "",
+    "levelName": "Kondenzátory v AC obvodech",
     "loadSceneID": "Level_7",
-    "nextSceneID": null,
+    "nextSceneID": "Level_8",
     "imagePath": "Images/Level_7",
-    "locked": true,
+    "locked": false,
     "fullComplete": false
 }

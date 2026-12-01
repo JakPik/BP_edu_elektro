@@ -6,6 +6,8 @@
  */
 
 using System;
+using System.Collections.Generic;
+using System.Numerics;
 using NUnit.Framework;
 using UnityEngine;
 
@@ -41,9 +43,29 @@ public static class NodeCalculationModel
         return (U, I);
     }
 
-    public static ComplexFloat CalculateCurrentDivider(ComplexFloat Ic, ComplexFloat[] R, int idx)
+    public static ComplexFloat CalculateCurrentDivider(ComplexFloat Ic, ComplexFloat[] R, int idx, Dictionary<int,ComplexFloat> validBranches)
     {
         if(R[idx].infinite) return new ComplexFloat();
+        ComplexFloat target = new ComplexFloat();
+        List<ComplexFloat> complementaryValue = new List<ComplexFloat>();
+
+        foreach(KeyValuePair<int, ComplexFloat> branch in validBranches) {
+            if(branch.Key == idx) target = branch.Value;
+            else
+            {
+                complementaryValue.Add(branch.Value);
+            }
+        }
+        switch(validBranches.Count)
+        {
+            case 1:
+                return Ic;
+            case 2:
+                return Calculate2BranchDivider(Ic, target, complementaryValue);
+            case 3:
+                return Calculate3BranchDivider(Ic, target, complementaryValue);
+        }
+        
         ComplexFloat R_Branch = R[idx].Inverse();
         ComplexFloat R_Total = CalculateInvertedResistanceSum(R);
         ComplexFloat result = Ic * (R_Branch / R_Total);
@@ -51,6 +73,20 @@ public static class NodeCalculationModel
         "Current In: " + Ic + ", R-1 for branch: " + R_Branch + ", R-1 total: " + R_Total,
         "Result:" + result);
         return result;
+    }
+
+    private static ComplexFloat Calculate2BranchDivider(ComplexFloat Ic, ComplexFloat target, List<ComplexFloat> complementaryValue)
+    {
+        ComplexFloat ratio = complementaryValue[0] / (target + complementaryValue[0]);
+        return Ic * ratio;
+    }
+
+    private static ComplexFloat Calculate3BranchDivider(ComplexFloat Ic, ComplexFloat target, List<ComplexFloat> complementaryValue)
+    {
+        ComplexFloat numerator= complementaryValue[0] * complementaryValue[1];
+        ComplexFloat denominator = complementaryValue[0] * complementaryValue[1] + complementaryValue[0] * target + target * complementaryValue[1];
+        ComplexFloat ratio = numerator / denominator;
+        return Ic * ratio;
     }
 
     private static ComplexFloat CalculateInvertedResistanceSum(ComplexFloat[] R)
@@ -74,11 +110,12 @@ public static class NodeCalculationModel
         return I / count;
     }
 
-    public static (bool, ComplexFloat, ComplexFloat[]) CalculateBranchResistance(Node[] nextBranchNode, bool[] branch_connected, SignalType signalType, float frequency)
+    public static (bool, ComplexFloat, ComplexFloat[], Dictionary<int,ComplexFloat>) CalculateBranchResistance(Node[] nextBranchNode, bool[] branch_connected, SignalType signalType, float frequency)
     {
         ComplexFloat[] branch_R = new ComplexFloat[nextBranchNode.Length];
         ComplexFloat R = new ComplexFloat();
         bool shortCircuited = false;
+        Dictionary<int,ComplexFloat> validBranches = new Dictionary<int, ComplexFloat>();
         for (int i = 0; i < nextBranchNode.Length; i++)
         {
             if (nextBranchNode[i] == null)
@@ -95,13 +132,14 @@ public static class NodeCalculationModel
                 if(!shortCircuited) shortCircuited = true;
                 continue;
             }
+            validBranches.Add(i, branch_R[i]);
             R += branch_R[i].Inverse();
         }
         if(shortCircuited)
         {
             R = new ComplexFloat();
         }
-        return (shortCircuited, R.Inverse(), branch_R);
+        return (shortCircuited, R.Inverse(), branch_R, validBranches);
     }
 
     public static string FormatValue(ComplexFloat _value, ElectricalQuantityType type)

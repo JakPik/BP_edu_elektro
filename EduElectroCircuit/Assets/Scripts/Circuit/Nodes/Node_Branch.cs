@@ -6,6 +6,7 @@
  */
 
 using System;
+using System.Collections.Generic;
 using System.Runtime.InteropServices;
 using UnityEngine;
 
@@ -16,6 +17,7 @@ public class Node_Branch : Node
     [SerializeField] private ComplexFloat[] _branch_R = new ComplexFloat[3];
     [SerializeField] private bool[] _branchConnected = new bool[3];
     private BranchLightRenderer _branchLightrender;
+    [SerializeField] private Dictionary<int,ComplexFloat> _validBranches;
 
     private bool _shortCircuited = false;
     #endregion
@@ -78,7 +80,7 @@ public class Node_Branch : Node
             }
             else
             {
-                local_I = NodeCalculationModel.CalculateCurrentDivider(I, _branch_R, i);
+                local_I = NodeCalculationModel.CalculateCurrentDivider(I, _branch_R, i, _validBranches);
             }
             localValues.SetValues(U, local_I, _branch_R[i]);
             staticValues.SetValues(U, local_I, R);
@@ -91,7 +93,7 @@ public class Node_Branch : Node
         _shortCircuited = false;
         if (_type == NodeType.BRANCH_OUT)
         {
-            (_shortCircuited, R, _branch_R) = NodeCalculationModel.CalculateBranchResistance(_nextBranchNode, _branchConnected, signalType, frequency);
+            (_shortCircuited, R, _branch_R, _validBranches) = NodeCalculationModel.CalculateBranchResistance(_nextBranchNode, _branchConnected, signalType, frequency);
             Logger.LogNode(this, "Calculating Local Resistance\nLocal R: " + R, LogType.INFO);
         }
 

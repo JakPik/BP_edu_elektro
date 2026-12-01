@@ -24,6 +24,8 @@ public class GameUIControl : MonoBehaviour
     [SerializeField] private GenericEventChannel<ReloadRequestEvent> reloadRequest;
     [SerializeField] private GenericEventChannel<ReloadEvent> reload;
 
+    private LevelEndDisplay _levelEndDisplay;
+
 
     private VisualElement _pauseGUI;
     private Button _resumeButton;
@@ -36,24 +38,11 @@ public class GameUIControl : MonoBehaviour
     private VisualElement _fadePanel;
 
     private VisualElement _levelEndPanel;
-    private Label _levelName;
-    private Image _star1;
-    private Image _star2;
-    private Image _star3;
-    private Label _timeValue;
-    private Label _timeGrade;
-    private Label _timeGradeImprove;
-    private Label _roomsGrades;
-    private Label _roomFinalGrade;
-    private Label _roomGradeImprove;
-    private Label _levelGrade;
-    private Label _LevelGradeImprove;
-    private Button _menu;
-    private Button _nextLevel;
+    
 
     private InteractionControl _interactionControl;
 
-    private Coroutine coroutine;
+    
     private bool _paused;
     private bool _loading;
 
@@ -74,6 +63,8 @@ public class GameUIControl : MonoBehaviour
 
     public void SetUpGUI()
     {
+        
+
         _pauseGUI = uiDocument.rootVisualElement.Q<VisualElement>("PauseGUI");
         _playerGUI = uiDocument.rootVisualElement.Q<VisualElement>("PlayerGUI");
         _fadePanel = uiDocument.rootVisualElement.Q<VisualElement>("Fade");
@@ -84,20 +75,9 @@ public class GameUIControl : MonoBehaviour
         _settingsButton = uiDocument.rootVisualElement.Q<Button>("SettingsButton");
         _mainMenuButton = uiDocument.rootVisualElement.Q<Button>("MainMenuButton");
 
-        _levelName = uiDocument.rootVisualElement.Q<Label>("LevelName");
-        _star1 = uiDocument.rootVisualElement.Q<Image>("Star_1");
-        _star2 = uiDocument.rootVisualElement.Q<Image>("Star_2");
-        _star3 = uiDocument.rootVisualElement.Q<Image>("Star_3");
-        _timeValue = uiDocument.rootVisualElement.Q<Label>("TimeValue");
-        _timeGrade = uiDocument.rootVisualElement.Q<Label>("TimeGrade");
-        _timeGradeImprove = uiDocument.rootVisualElement.Q<Label>("TimeGradeImprove");
-        _roomsGrades = uiDocument.rootVisualElement.Q<Label>("RoomsGrades");
-        _roomFinalGrade = uiDocument.rootVisualElement.Q<Label>("RoomFinalGrade");
-        _roomGradeImprove = uiDocument.rootVisualElement.Q<Label>("RoomGradeImprove");
-        _levelGrade = uiDocument.rootVisualElement.Q<Label>("LevelGrade");
-        _LevelGradeImprove = uiDocument.rootVisualElement.Q<Label>("LevelGradeImprove");
-        _menu = uiDocument.rootVisualElement.Q<Button>("Menu");
-        _nextLevel = uiDocument.rootVisualElement.Q<Button>("NextLevel");
+        _levelEndDisplay = new LevelEndDisplay(this, _levelEndPanel);
+
+        _levelEndPanel.style.display = DisplayStyle.None;
 
         _interactionControl = new InteractionControl(_playerGUI, this);
     }
@@ -119,8 +99,7 @@ public class GameUIControl : MonoBehaviour
         _restartButton.clicked += OnRestart;
         _settingsButton.clicked += OnSettings;
         _mainMenuButton.clicked += OnMainMenu;
-        _menu.clicked += OnMainMenu;
-        _nextLevel.clicked += OnNextLevel;
+        _levelEndDisplay.OnEnable();
         reload.OnEventRaised += OnReload;
     }
 
@@ -131,8 +110,7 @@ public class GameUIControl : MonoBehaviour
         _restartButton.clicked -= OnRestart;
         _settingsButton.clicked -= OnSettings;
         _mainMenuButton.clicked -= OnMainMenu;
-        _menu.clicked -= OnMainMenu;
-        _nextLevel.clicked -= OnNextLevel;
+        _levelEndDisplay.OnDisable();
         reload.OnEventRaised -= OnReload;
     }
 
@@ -163,7 +141,7 @@ public class GameUIControl : MonoBehaviour
             return;
         }
         _paused = true;
-        _gameplayMap.Disable();
+        LockControls();
         UnityEngine.Cursor.lockState = CursorLockMode.None;
         Time.timeScale = 0f;
         SwitchVisibility(true, _pauseGUI);
@@ -177,7 +155,7 @@ public class GameUIControl : MonoBehaviour
         Time.timeScale = 1f;
         SwitchVisibility(true, _playerGUI);
         SwitchVisibility(false, _pauseGUI);
-        _gameplayMap.Enable();
+        LockControls(false);
     }
 
     private void OnRestart()
@@ -192,13 +170,13 @@ public class GameUIControl : MonoBehaviour
 
     }
 
-    private void OnMainMenu()
+    public void OnMainMenu()
     {
         Time.timeScale = 1f;
         StartCoroutine(SceneTransition(PersistanceManager.GetMainMenuID()));
     }
 
-    private void OnNextLevel()
+    public void OnNextLevel()
     {
         Time.timeScale = 1f;
         UnityEngine.Cursor.lockState = CursorLockMode.Locked;
@@ -208,64 +186,18 @@ public class GameUIControl : MonoBehaviour
 
     public void OnLevelEnd(DifficultyData levelData, LevelImprovements levelImprovements)
     {
-        _gameplayMap.Disable();
-        UnityEngine.Cursor.lockState = CursorLockMode.None;
-        _levelName.text = SceneManager.GetActiveScene().name;
-
-        _timeValue.text = levelData.GetTimeToString();
-
-        _timeGrade.text = EvaluationGradeExtensions.ToDisplayString(levelData.TimeGrade);
-
-        _roomsGrades.text = levelData.GetRoomGradesToString();
-        _roomFinalGrade.text = EvaluationGradeExtensions.ToDisplayString(levelData.RoomsGrade);
-
-        _levelGrade.text = EvaluationGradeExtensions.ToDisplayString(levelData.DifficultyGrade);
-
-        PersistanceManager.OnLevelCompletion();
-
-        coroutine = StartCoroutine(ShowLevelEndPanel(levelImprovements));
+        _levelEndDisplay.OnLevelEnd(levelData, levelImprovements);
     }
 
-    private IEnumerator ShowLevelEndPanel(LevelImprovements levelImprovements)
+    public void LockControls(bool lockControls = true)
     {
-        SwitchVisibility(false, _playerGUI);
-        _levelEndPanel.style.display = DisplayStyle.Flex;
-        SwitchVisibility(true, _levelEndPanel);
-
-        
-       /* if(levelSO.GetLevelData(LevelDifficulty.EASY).Star)
+        if(lockControls)
         {
-            yield return new WaitForSeconds(0.7f);
-            _star1.AddToClassList("star_visible");
+            _gameplayMap.Disable();
         }
-        
-        if(levelSO.GetLevelData(LevelDifficulty.NORMAL).Star)
+        else
         {
-            yield return new WaitForSeconds(0.7f);
-            _star2.AddToClassList("star_visible");
-        }
-        
-        if(levelSO.GetLevelData(LevelDifficulty.HARD).Star)
-        {
-            yield return new WaitForSeconds(0.7f);
-            _star3.AddToClassList("star_visible");
-        }*/
-        
-        if(levelImprovements.timeImporved)
-        {
-            _timeGradeImprove.RemoveFromClassList("update_tag_hidden");
-        }
-        
-        if(levelImprovements.roomsGradeImproved)
-        {
-            yield return new WaitForSeconds(0.5f);
-            _roomGradeImprove.RemoveFromClassList("update_tag_hidden");
-        }
-        
-        if(levelImprovements.difficultyGradeImproved)
-        {
-            yield return new WaitForSeconds(0.5f);
-            _LevelGradeImprove.RemoveFromClassList("update_tag_hidden");
+            _gameplayMap.Enable();
         }
     }
 
@@ -310,6 +242,18 @@ public class GameUIControl : MonoBehaviour
         SwitchVisibility(true, _playerGUI);
         SwitchVisibility(false, _pauseGUI);
         reloadRequest?.RaiseEvent(new ReloadRequestEvent(true), this.name);
+    }
+
+    public void SwitchPanels(GUI_Transition transition)
+    {
+        switch(transition)
+        {
+            case GUI_Transition.SHOW_LEVEL_END_PANEL:
+                SwitchVisibility(false, _playerGUI);
+                _levelEndPanel.style.display = DisplayStyle.Flex;
+                SwitchVisibility(true, _levelEndPanel);
+                break;
+        }
     }
 
     private void SwitchVisibility(bool visible, VisualElement element)

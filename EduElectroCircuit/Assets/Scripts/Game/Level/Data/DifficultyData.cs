@@ -36,6 +36,8 @@ public class DifficultyData
         RoomsGrade = LevelEvaluation.GetGradeAverage(roomGrades);
 
         DifficultyGrade = LevelEvaluation.GetGradeAverage(roomGrades, EvaluationGrade.S);
+
+        Star = RoomsGrade == EvaluationGrade.S;
     }
 
     public DifficultyData(

@@ -63,16 +63,15 @@ public class PlayerInteractionControl : MonoBehaviour
     {
         RayCast();
         _interactData.show = interactable == null? false: interactable.CanInteract();
+        _interactData.label = interactable?.GetInteractionLabel();
+        _grabData.label = grabbedObject.grabable?.GetGrabableLable();
         if(holding)
         {
             _interactData.show = false;
-            _grabData.show = grabbedObject.circuitComponent.CanConnectToNode();
-            _grabData.label = grabbedObject.circuitComponent.CanConnectToNode()? "Attach to Node": _grabData.label;
         }
         else
         {
             _grabData.show = grabbedObject.grabable == null? false : grabbedObject.grabable.CanGrab();
-            _grabData.label = "Grab";
         }
         GameUIControl.Instance.UpdateInteraction(
             _interactData,

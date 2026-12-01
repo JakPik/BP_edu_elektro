@@ -61,6 +61,8 @@ public class ButtonObject : MonoBehaviour, IInteractable
         interactionDisplay.UpdateDisplayInfo(isPressed ? pressOff : pressOn);
     }
 
+    public string GetInteractionLabel() => "Stisknout";
+
     private IEnumerator CollorChnage()
     {
         canInteract = false;

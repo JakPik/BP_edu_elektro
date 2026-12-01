@@ -213,50 +213,9 @@
     background-color: rgb(132, 255, 136);
 }
 
-.update_tag {
-    font-size: 20px;
-    -unity-text-align: upper-left;
-    color: rgb(7, 93, 0);
-    -unity-font-definition: resource("Fonts/TIMES");
-    margin-left: 15px;
-    rotate: -20deg;
-    margin-top: 0;
-    margin-right: 0;
-    margin-bottom: 35px;
-    padding-top: 0;
-    padding-right: 0;
-    padding-bottom: 0;
-    padding-left: 0;
-    -unity-text-outline-width: 1px;
-    -unity-text-outline-color: rgb(4, 255, 0);
-    letter-spacing: 15px;
-    word-spacing: 10px;
-    transition-timing-function: ease-out-back;
-    transition-duration: 1.2s;
-    transition-delay: 0s;
-}
 
-.update_tag_hidden {
-    opacity: 0;
-    transition-timing-function: ease-out-bounce;
-    transition-duration: 0.2s;
-    scale: 0 0 0;
-}
 
-.star_hidden {
-    width: 10px;
-    height: 10px;
-    opacity: 0;
-    position: absolute;
-}
 
-.star_visible {
-    opacity: 1;
-    width: 70px;
-    height: 70px;
-    transition-timing-function: ease-out-back;
-    transition-duration: 0.7s;
-}
 
 .UI_text_style {
     color: rgb(62, 193, 224);

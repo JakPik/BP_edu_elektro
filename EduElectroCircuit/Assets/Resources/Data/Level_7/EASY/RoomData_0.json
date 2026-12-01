@@ -203,7 +203,7 @@
                     "sourceType": "CURRENT",
                     "signalType": "AC",
                     "sourceValue": {
-                        "real": 5.0,
+                        "real": 10.0,
                         "imaginary": 0.0
                     },
                     "frequency": 500.0
@@ -213,8 +213,8 @@
                 {
                     "expectedValueType": "VOLTAGE",
                     "expectedValue": {
-                        "real": 174.06979370117188,
-                        "imaginary": -19.94076919555664
+                        "real": 120.0,
+                        "imaginary": 0.0
                     },
                     "resistance": {
                         "real": 60.0,
@@ -231,7 +231,7 @@
                         "z": 3.131916046142578
                     },
                     "resistance": {
-                        "real": 100.0,
+                        "real": 15.0,
                         "imaginary": 0.0
                     }
                 },
@@ -257,7 +257,7 @@
                         "y": 0.0,
                         "z": 4.7473907470703129
                     },
-                    "capacitance": 0.000019999999494757503
+                    "capacitance": 0.00006399999983841553
                 },
                 {
                     "name": "Capacitor (1)",
@@ -266,7 +266,7 @@
                         "y": 0.0,
                         "z": 5.803375244140625
                     },
-                    "capacitance": 0.000004999999873689376
+                    "capacitance": 0.00003199999991920777
                 },
                 {
                     "name": "Capacitor (2)",
@@ -275,7 +275,7 @@
                         "y": 0.0,
                         "z": 3.2569026947021486
                     },
-                    "capacitance": 0.000002499999936844688
+                    "capacitance": 0.00003199999991920777
                 }
             ],
             "inductors": []

@@ -46,6 +46,8 @@ public abstract class InteractiveUIPanel: UIPanel, IInteractable
         }
     }
 
+    public string GetInteractionLabel() => "Stisknout";
+
     public virtual bool CanInteract() => currentUIElement != null;
 
     public virtual void DisplayInfo(bool display, RaycastHit hit = default, Camera camera = null)

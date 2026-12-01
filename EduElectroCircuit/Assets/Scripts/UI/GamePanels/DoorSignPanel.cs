@@ -11,15 +11,26 @@ public class DoorSignPanel: MonoBehaviour
 
     private Label _label;
     private VisualElement _panel;
-
+    private VisualElement _hologramEffect;
+    private float _defaultPanelAlpha;
     private void Awake() {
         _panel = _uiDocument.rootVisualElement.Q<VisualElement>("Panel");
         _label = _uiDocument.rootVisualElement.Q<Label>("Label");
+        _hologramEffect = _uiDocument.rootVisualElement.Q<VisualElement>("HologramEffect");
         _label.text = _labelText;
         UIStyleControler.StyleLabel(_label, _labelStyle);
     }
 
     private void Start() {
+        if(PersistanceManager.IsLowVFXEnabled())
+        {
+            _hologramEffect.style.display = DisplayStyle.None;
+            Color panelColor = _panel.resolvedStyle.backgroundColor;
+            _defaultPanelAlpha = panelColor.a;
+            panelColor.a = 1f;
+            _panel.style.backgroundColor = panelColor;
+        }
+
         _panel.RegisterCallback<GeometryChangedEvent>(_ => {
             float width = _panel.resolvedStyle.width;
            /* if(width > 160)

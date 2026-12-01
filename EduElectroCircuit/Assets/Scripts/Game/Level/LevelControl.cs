@@ -42,13 +42,13 @@ public class LevelControl : MonoBehaviour
         }
         else
         {
+            PersistanceManager.InitPersistance();
             Instance = this;
         }
     }
 
     void Start()
     {
-        PersistanceManager.InitPersistance();
         PersistanceManager.LoadingLevel();
         curCoroutine = StartCoroutine(LevelLoading(true));
     }

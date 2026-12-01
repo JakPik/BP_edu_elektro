@@ -331,6 +331,10 @@ MonoBehaviour:
     levelSelectTab: {fileID: 9197481963319205126, guid: 299c1cd0d7488dd4da4b564daac5187e, type: 3}
     _lockUnlocked: {fileID: 2800000, guid: b310fbad6b970b746aaedb6962cf4969, type: 3}
     _lockLocked: {fileID: 2800000, guid: 20ceeb5afeaf45740b508c5da937b499, type: 3}
+    _levelFrameNormal: {fileID: 2800000, guid: 65eac62635775634bb01278b7f4f6e80, type: 3}
+    _levelFrameGold: {fileID: 2800000, guid: 1da2cbc0cbd2d33409db213b607a747c, type: 3}
+    _levelGradeNormal: {fileID: 2800000, guid: 8f15075dac25d2c41b5e0acf43f3ef9b, type: 3}
+    _levelGradeGold: {fileID: 2800000, guid: ca2574d707c842b47a09a60c2ceee0ed, type: 3}
     _animDuration: 0.5
   _mainMenu:
     _animDuration: 0.5
