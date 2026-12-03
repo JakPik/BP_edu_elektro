@@ -24,7 +24,6 @@ public class MainMenuUIControl : MonoBehaviour
     private VisualElement _fadePanel;    
     private void Awake() {
         _fadePanel = uiDocument.rootVisualElement.Q<VisualElement>("FadeScreen");
-        _fadePanel = uiDocument.rootVisualElement.Q<VisualElement>("FadeScreen");
 
         _levelSelect.InitLevelSelect(uiDocument.rootVisualElement.Q<VisualElement>("LevelSelectContainer"), this);
         _mainMenu.InitMainMenu(uiDocument.rootVisualElement.Q<VisualElement>("MainMenuContainer"), this);

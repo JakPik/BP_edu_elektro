@@ -1,0 +1,18 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/UI%20Toolkit/UI_USS/PanelStyle.uss?fileID=7433441132597879392&amp;guid=9c491798e8ed20e41a3716e8ca8b1d30&amp;type=3#PanelStyle"/>
+    <Style src="project://database/Assets/UI%20Toolkit/UI_USS/TextStyle.uss?fileID=7433441132597879392&amp;guid=6c2a30a343cba4947a5db234dc5f7ae3&amp;type=3#TextStyle"/>
+    <ui:VisualElement name="MeterPanel" class="display-background">
+        <ui:Label text="Ampermeter" binding-path="" name="MeterName" class="text-base text-info" style="-unity-text-align: upper-center; text-overflow: clip; white-space: normal; font-size: 9px; padding-right: 0; padding-left: 0; margin-left: 1px; margin-right: 1px; margin-top: 2px; margin-bottom: 2px; padding-bottom: 0; padding-top: 0;"/>
+        <ui:VisualElement name="RequirePanel" class="property-display" style="translate: 0 4px; margin-right: 4px; margin-left: 6px; flex-direction: row; margin-bottom: 1.5px;">
+            <ui:Label text="Mode:" name="Label" class="text-base text-info" style="font-size: 6px; -unity-text-outline-width: 0.4px;"/>
+            <ui:Label text="DC" name="SignalType" class="text-base text-parameter" style="font-size: 6px; -unity-text-outline-width: 0.4px;"/>
+        </ui:VisualElement>
+        <ui:VisualElement name="" class="info-border">
+            <ui:Label text="150 mA" binding-path="" name="Value" class="text-base text-info" style="-unity-text-align: upper-center; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0; padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0;">
+                <Bindings>
+                    <ui:DataBinding property="text" data-source-path="value" binding-mode="ToTarget"/>
+                </Bindings>
+            </ui:Label>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

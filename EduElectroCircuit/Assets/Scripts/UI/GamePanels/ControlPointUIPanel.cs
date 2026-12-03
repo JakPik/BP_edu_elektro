@@ -7,17 +7,55 @@
 
 using UnityEngine.UIElements;
 using UnityEngine;
+using System;
+
+[Serializable]
+public struct ValidationTypeLabels
+{
+    public string lockedStateLabel;
+    public string unlockedStateLabel;
+}
 
 public class ControlPointUIPanel : UIPanel
 {
-    [SerializeField] private string _lockedStateLabel;
-    [SerializeField] private string _unlockedStateLabel;
+    [SerializeField] private ValidationPanelType _validationType;
+    [SerializeField] private VisualTreeAsset _doorValidation;
+    [SerializeField] private VisualTreeAsset _sourceValidation;
+    [SerializeField] private VisualTreeAsset _generatorValidation;
+
+    [SerializeField] private ValidationTypeLabels _doorValidationLabels;
+    [SerializeField] private ValidationTypeLabels _sourceValidationLabels;
+    [SerializeField] private ValidationTypeLabels _generatorValidationLabels;
+
+    private string _lockedStateLabel;
+    private string _unlockedStateLabel;
     private Label _stateLabel;
     private Label _resistanceLabel;
     private Label _requireLabel;
 
     void Awake()
     {
+        switch(_validationType)
+        {
+            case ValidationPanelType.DOOR_VALIDATION:
+                display.visualTreeAsset = _doorValidation;
+                _lockedStateLabel = _doorValidationLabels.lockedStateLabel;
+                _unlockedStateLabel = _doorValidationLabels.unlockedStateLabel;
+            break;
+            case ValidationPanelType.SOURCE_VALIDATION:
+                display.visualTreeAsset = _sourceValidation;
+                _lockedStateLabel = _sourceValidationLabels.lockedStateLabel;
+                _unlockedStateLabel = _sourceValidationLabels.unlockedStateLabel;
+            break;
+            case ValidationPanelType.GENERATOR_VALIDATION:
+                display.visualTreeAsset = _generatorValidation;
+                _lockedStateLabel = _generatorValidationLabels.lockedStateLabel;
+                _unlockedStateLabel = _generatorValidationLabels.unlockedStateLabel;
+            break;
+            default:
+                throw new NotImplementedException("For validation type: " + _validationType.ToString() + ". No logic has been implemented!");
+        }
+        
         _stateLabel = display.rootVisualElement.Q<Label>("State");
         _resistanceLabel = display.rootVisualElement.Q<Label>("Resistance");
         _requireLabel = display.rootVisualElement.Q<Label>("Required");

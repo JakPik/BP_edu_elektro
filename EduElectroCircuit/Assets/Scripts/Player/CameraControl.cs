@@ -15,7 +15,7 @@ public class CameraControl : MonoBehaviour
     [SerializeField] private Transform orientation;
     [SerializeField] private InputActionReference lookAction;
     [SerializeField] private InputActionReference c_lookAction;
-    [SerializeField] private float sensitivity = 0.01f;
+    [SerializeField] private float _sensitivity = 0.01f;
     [SerializeField] private bool _smoothing = false;
     [SerializeField] private float _smoothness = 0.25f;
 
@@ -32,16 +32,16 @@ public class CameraControl : MonoBehaviour
 
     private void UpdateCameraLook()
     {
-        _lookDirection *= sensitivity;
+        _lookDirection *= _sensitivity;
         _xRotation -= _lookDirection.y * (_smoothing? _smoothness : 1f);
         _yRotation += _lookDirection.x * (_smoothing? _smoothness : 1f);
         
         _xRotation = Mathf.Clamp(_xRotation, -90f, 90f);
 
 
-        if(_smoothing)
+       /* if(_smoothing)
         {
-            orientation.rotation = Quaternion.Lerp(
+           /* orientation.rotation = Quaternion.Lerp(
                 orientation.rotation, 
                 Quaternion.Euler(0, _yRotation, 0),
                 _smoothness * Time.fixedDeltaTime);
@@ -49,15 +49,15 @@ public class CameraControl : MonoBehaviour
             transform.rotation = Quaternion.Lerp(
                 Quaternion.Euler(transform.eulerAngles.x, transform.eulerAngles.y, 0), 
                 Quaternion.Euler(_xRotation, _yRotation, 0),
-                _smoothness * Time.fixedDeltaTime);
+                _smoothness * Time.fixedDeltaTime);*/
             //transform.rotation = Quaternion.Euler(_xRotation, transform.rotation.y, transform.rotation.z);
-        }
+        /*}
         else
-        {
+        {*/
             _yRotation = _yRotation % 360f;
             orientation.rotation = Quaternion.Euler(0, _yRotation, 0);
             transform.rotation = Quaternion.Euler(_xRotation, _yRotation, 0);  
-        }
+       // }
     }
 
     public (bool, RaycastHit) CameraRayCast(float distance)

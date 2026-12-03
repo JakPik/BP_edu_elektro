@@ -49,13 +49,14 @@ public class Node_Interactive : Node, INodeInteraction
     #endregion
 
     private void Awake() {
-        _nodeState = NodeConectionStates.EMPTY;
+        _nodeState = _refConnected == null ? NodeConectionStates.EMPTY: NodeConectionStates.PLACED_COMPONENT;
+        if(_refConnected != null && _referenceLock) _nodeState = NodeConectionStates.PLACED_COMPONENT_LOCKED;
         _renderer = this.GetComponent<Renderer>();
         _materialPropertyBlock = new MaterialPropertyBlock();
         _decalProjector.material = new Material(_decalMaterial);
         _materialPropertyBlock.SetColor("_StripColor", InteractiveNodeStatesExt.ToColor(_nodeState));
         _decalProjector.material.SetColor("_Color", InteractiveNodeStatesExt.ToColor(_nodeState));
-        _decalProjector.material.SetFloat("_Intensity", 0f);
+        _decalProjector.material.SetFloat("_Intensity", _refConnected == null? 0f: 0.8f);
         _renderer.SetPropertyBlock(_materialPropertyBlock);
     }
 

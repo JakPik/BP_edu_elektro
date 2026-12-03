@@ -1,0 +1,31 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/UI%20Toolkit/UI_USS/PanelStyle.uss?fileID=7433441132597879392&amp;guid=9c491798e8ed20e41a3716e8ca8b1d30&amp;type=3#PanelStyle"/>
+    <Style src="project://database/Assets/UI%20Toolkit/UI_USS/TextStyle.uss?fileID=7433441132597879392&amp;guid=6c2a30a343cba4947a5db234dc5f7ae3&amp;type=3#TextStyle"/>
+    <Style src="project://database/Assets/UI%20Toolkit/UI_USS/ButtonStyle.uss?fileID=7433441132597879392&amp;guid=d1c1ee34e1d3eba44b370c73f29799e9&amp;type=3#ButtonStyle"/>
+    <ui:VisualElement name="Panel" class="display-background">
+        <ui:Label text="Napájení" class="text-base text-info" style="font-size: 10px; -unity-text-align: upper-center;"/>
+        <ui:VisualElement name="InfoPanel" class="info-border" style="flex-shrink: 1; justify-content: space-around; align-items: stretch;">
+            <ui:VisualElement class="property-panel">
+                <ui:VisualElement name="SourcePanel" class="property-item">
+                    <ui:Label text="Typ zdroje:" name="Label" class="text-base text-info" style="font-size: 6px; -unity-text-outline-width: 0.3px;"/>
+                    <ui:Label text="Voltage" name="SourceType" class="text-base text-parameter" style="font-size: 6px; -unity-text-outline-width: 0.3px;"/>
+                </ui:VisualElement>
+                <ui:VisualElement name="ValuePanel" class="property-item">
+                    <ui:Label text="Výstup:" name="Label" class="text-info text-base" style="-unity-text-outline-width: 0.3px; font-size: 6px;"/>
+                    <ui:Label text="999,99 MV" name="Value" class="text-parameter text-base" style="-unity-text-outline-width: 0.3px; font-size: 6px;"/>
+                </ui:VisualElement>
+                <ui:VisualElement name="SignalPanel" class="property-item">
+                    <ui:Label text="Typ proudu:" name="Label" class="text-info text-base" style="-unity-text-outline-width: 0.3px; font-size: 6px;"/>
+                    <ui:Label text="AC" name="SignalType" class="text-parameter text-base" style="-unity-text-outline-width: 0.3px; font-size: 6px;"/>
+                </ui:VisualElement>
+                <ui:VisualElement name="FrequencyPanel" class="property-item">
+                    <ui:Label text="Frekvence:" name="Label" class="text-info text-base" style="-unity-text-outline-width: 0.3px; font-size: 6px;"/>
+                    <ui:Label text="10 s" name="Frequency" class="text-base text-parameter" style="-unity-text-outline-width: 0.3px; font-size: 6px;"/>
+                </ui:VisualElement>
+                <ui:Label text="Panel Offline&#10;&#10;Nutné zapnou napájení panelu" name="Offline" class="text-base text-parameter" style="white-space: pre-wrap; -unity-text-align: middle-center; flex-shrink: 1; flex-grow: 1;"/>
+            </ui:VisualElement>
+            <ui:Button text="Button" name="Button" class="button-on text-base text-button interactive-button" style="top: 0;"/>
+        </ui:VisualElement>
+    </ui:VisualElement>
+    <ui:VisualElement name="" data-source="project://database/Assets/Resources/ScriptableObjects/Utils/ColorSchemeSO.asset?fileID=11400000&amp;guid=8fe9bc264959c0346b4c42aef71f7ece&amp;type=2#ColorSchemeSO" class="display-background" style="-unity-material: url(&quot;project://database/Assets/Materials/UI/UI_hologramEffect.shadergraph?fileID=-876546973899608171&amp;guid=07cd88f1b873c08409282e403befcce9&amp;type=3#UI_hologramEffect&quot;) prop(&quot;_ColorMain&quot; rgb(0, 255, 242)) prop(&quot;_Height&quot; 90); position: absolute; width: 100%; height: 100%; background-color: rgb(3, 5, 30); top: 1px; left: 0;"/>
+</ui:UXML>

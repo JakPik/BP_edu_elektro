@@ -1,7 +1,7 @@
 {
     "levelName": "Transformátory",
     "loadSceneID": "Level_10",
-    "nextSceneID": null,
+    "nextSceneID": "",
     "imagePath": "Images/Level_10",
     "locked": false,
     "fullComplete": false

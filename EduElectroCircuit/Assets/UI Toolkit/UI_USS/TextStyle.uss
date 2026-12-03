@@ -28,9 +28,6 @@
 .text-info {
     color: rgb(0, 212, 255);
     -unity-text-outline-color: rgb(0, 42, 51);
-    -unity-text-align: upper-center;
-    font-size: 80px;
-    -unity-text-outline-width: 5px;
 }
 
 .text-parameter {
