@@ -53,14 +53,12 @@ public class Node_Branch : Node
             U,
             new ComplexFloat(),
             new ComplexFloat(),
-            passValues.sourceType,
             passValues.signalType);
 
         NodeDataModel staticValues = new NodeDataModel(
             U,
             new ComplexFloat(),
             new ComplexFloat(),
-            passValues.sourceType,
             passValues.signalType);
 
         (U, I) = NodeCalculationModel.CalculateNodeValues(passValues, R);

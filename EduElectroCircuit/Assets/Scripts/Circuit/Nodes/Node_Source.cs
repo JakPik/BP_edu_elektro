@@ -181,8 +181,8 @@ public class Node_Source : Node
                 throw new Exception();
         }
 
-        NodeDataModel outData = new NodeDataModel(U, I, R, _sourceType, _signalType);
-        NodeDataModel originData = new NodeDataModel(U, I, R, _sourceType, _signalType);
+        NodeDataModel outData = new NodeDataModel(U, I, R, _signalType);
+        NodeDataModel originData = new NodeDataModel(U, I, R, _signalType);
         CalculateValues(outData, originData);
 
         Logger.LogNode(this, "U: " + U + "V, I: " + I + " mA, R: " + R, LogType.INFO);

@@ -246,8 +246,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
   cameraControl: {fileID: 2867309754542850734}
   moveSpeed: 6
-  drag: 4
-  _cinematicMove: 0
+  drag: 6
+  _cinematicMove: 1
   rb: {fileID: 6771733417102760532}
   actionMap: {fileID: -944628639613478452, guid: 2cad5061330d42f4fb20686548121a5b, type: 3}
   _moveAction: {fileID: -4608556605388281726, guid: 2cad5061330d42f4fb20686548121a5b, type: 3}
@@ -440,7 +440,7 @@ MonoBehaviour:
   orientation: {fileID: 1648670873973747761}
   lookAction: {fileID: 7390212839690022815, guid: 2cad5061330d42f4fb20686548121a5b, type: 3}
   c_lookAction: {fileID: -6274209149336369890, guid: 2cad5061330d42f4fb20686548121a5b, type: 3}
-  sensitivity: 0.15
+  _sensitivity: 0.15
   _smoothing: 0
-  _smoothness: 1
+  _smoothness: 0.4
   reload: {fileID: 11400000, guid: 4cd47b05c72df754792caddcf15d8727, type: 2}

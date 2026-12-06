@@ -15,6 +15,7 @@ public class Resistor : CircuitComponent
 
     private Renderer rend;
     private MaterialPropertyBlock propBlock;
+    private bool _canShowData = true;
 
     public void LoadResistor(ComplexFloat resistance)
     {
@@ -22,15 +23,21 @@ public class Resistor : CircuitComponent
         SetColorCode();
         SaveCurrentState();
         LockGrab(false);
-        ComponentPropertyData[] data =
-        {
-            new ComponentPropertyData
+        if(PersistanceManager.GetLevelDifficulty() == LevelDifficulty.EASY) {
+            ComponentPropertyData[] data =
             {
-                label = "Odpor",
-                value = NodeCalculationModel.FormatValue(resistance, ElectricalQuantityType.RESISTANCE)
-            }
-        };
-        _componentPropertyPanel.SetData(data, "Rezistor");
+                new ComponentPropertyData
+                {
+                    label = "Odpor",
+                    value = NodeCalculationModel.FormatValue(resistance, ElectricalQuantityType.RESISTANCE)
+                }
+            };
+            _componentPropertyPanel.SetData(data, "Rezistor");
+        }
+        else
+        {
+            _canShowData = false;
+        }
     }
 
     private void SetColorCode()
@@ -61,4 +68,6 @@ public class Resistor : CircuitComponent
     public override ComponentData GetComponentData() => resistorData;
 
     public override bool CanConnectToNode() => nodeInteraction?.CanConnect(resistorData.type) ?? false;
+
+    public override bool CanInteract() => _canShowData;
 }

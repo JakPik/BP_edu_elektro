@@ -31389,18 +31389,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 2825879240256957306, guid: 1c922318497034f4698bf723d336836c, type: 3}
-      propertyPath: _cinematicMove
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2867309754542850734, guid: 1c922318497034f4698bf723d336836c, type: 3}
-      propertyPath: _smoothness
-      value: 5
-      objectReference: {fileID: 0}
-    - target: {fileID: 2867309754542850734, guid: 1c922318497034f4698bf723d336836c, type: 3}
-      propertyPath: _sensitivity
-      value: 0.15
-      objectReference: {fileID: 0}
     - target: {fileID: 5147904886855180843, guid: 1c922318497034f4698bf723d336836c, type: 3}
       propertyPath: m_Name
       value: Player

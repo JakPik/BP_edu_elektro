@@ -28,8 +28,8 @@ public class Node_Buffer : Node
         I = U / R;
         Logger.LogNode(this, "U: " + U + "V, I: " + I + " mA, R: " + R, LogType.INFO);
 
-        NodeDataModel outData = new NodeDataModel(U, I, R, passValues.sourceType, passValues.signalType);
-        NodeDataModel originData = new NodeDataModel(U, I, R, passValues.sourceType, passValues.signalType);
+        NodeDataModel outData = new NodeDataModel(U, I, R, passValues.signalType);
+        NodeDataModel originData = new NodeDataModel(U, I, R, passValues.signalType);
 
         if (_nextNode == null) return;
         _nextNode.CalculateValues(outData, originData);

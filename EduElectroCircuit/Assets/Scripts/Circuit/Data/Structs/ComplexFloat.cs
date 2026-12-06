@@ -37,6 +37,9 @@ public struct ComplexFloat
     public static ComplexFloat operator *(ComplexFloat a, ComplexFloat b)
         => new ComplexFloat(a.real * b.real - a.imaginary * b.imaginary, a.real * b.imaginary + a.imaginary * b.real, a.infinite || b.infinite);
 
+    public static ComplexFloat operator *(ComplexFloat a, float b)
+        => new ComplexFloat(a.real * b, a.imaginary * b, a.infinite);
+
     public static ComplexFloat operator /(ComplexFloat a, ComplexFloat b)
     {
         float denominator = b.real * b.real + b.imaginary * b.imaginary;

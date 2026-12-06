@@ -61,16 +61,6 @@ public class Node_Interactive : Node, INodeInteraction
     }
 
     private void ReferenceLock(ReloadEvent @event) {
-       /* if(@event.LoadingState == LevelLoadingStates.LOADING_START &&
-            _referenceLock)
-        {
-            CircuitComponent circuitComponent = _refConnected.GetComponent<CircuitComponent>();
-            if(circuitComponent != null) {
-                SetComponentData(circuitComponent.GetComponentData(), _refConnected);
-                NodeStateChange(NodeConectionStates.PLACED_COMPONENT_LOCKED);
-                circuitComponent.ForcePermanentNodeConnection(transform.position + _positionOffset, transform);
-            }
-        }*/
         if( @event.LoadingState == LevelLoadingStates.LOADING_FINISHED &&
             _referenceLock)
         {
@@ -106,7 +96,15 @@ public class Node_Interactive : Node, INodeInteraction
         Logger.LogNode(this, "U: " + U + "V, I: " + I + " mA, R: " + R, LogType.INFO);
         _circuitComponent?.SetData(ComponentControlState.ACTIVE, U, I, originValues.Rc, passValues.signalType == SignalType.DC);
 
-        if (_nextNode != null) _nextNode.CalculateValues(passValues, originValues);
+        if (_nextNode == null) return;
+        if (_nextNode.GetNodeType() == NodeType.TRANSFORMER)
+        {
+             _nextNode.CalculateValues(new NodeDataModel(U, I, R, passValues.signalType), originValues);
+        }
+        else
+        {
+            _nextNode.CalculateValues(passValues, originValues);
+        }
     }
 
     public override ComplexFloat GetResistanceSum(SignalType signalType, float frequency)
@@ -146,7 +144,16 @@ public class Node_Interactive : Node, INodeInteraction
             return;
         }
         try
-        {
+        {   
+            if (_nextNode?.GetNodeType() == NodeType.TRANSFORMER)
+            {
+                _nextNode.BuildConections(branchInRef, branchId, containerName);
+                if(branchInRef != null)
+                {
+                    LineRenderer.BuildLine(this, GetOutPortPosition(0), branchInRef.GetInPortPosition(branchId), containerName);
+                }
+                return;
+            }
             if (_nextNode != null)
             {
                 LineRenderer.BuildLine(this, GetOutPortPosition(0), _nextNode.GetInPortPosition(0), containerName);
@@ -220,6 +227,8 @@ public class Node_Interactive : Node, INodeInteraction
             _componentData = null;
         }
     }
+
+    public ComponentData GetComponentData() => _componentData;
     #endregion
 
     #region Event Handling Logic

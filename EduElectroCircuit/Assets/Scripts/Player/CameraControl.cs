@@ -25,6 +25,12 @@ public class CameraControl : MonoBehaviour
     private Vector2 _lookDirection;
     private float _xRotation = 0f;
     private float _yRotation = 0f;
+
+    private float _currentXRotation;
+    private float _currentYRotation;
+
+    private float _xVelocity;
+    private float _yVelocity;
     private void Update()
     {
         UpdateCameraLook();
@@ -33,13 +39,14 @@ public class CameraControl : MonoBehaviour
     private void UpdateCameraLook()
     {
         _lookDirection *= _sensitivity;
+        
         _xRotation -= _lookDirection.y * (_smoothing? _smoothness : 1f);
         _yRotation += _lookDirection.x * (_smoothing? _smoothness : 1f);
         
         _xRotation = Mathf.Clamp(_xRotation, -90f, 90f);
 
 
-       /* if(_smoothing)
+        if(_smoothing)
         {
            /* orientation.rotation = Quaternion.Lerp(
                 orientation.rotation, 
@@ -50,14 +57,30 @@ public class CameraControl : MonoBehaviour
                 Quaternion.Euler(transform.eulerAngles.x, transform.eulerAngles.y, 0), 
                 Quaternion.Euler(_xRotation, _yRotation, 0),
                 _smoothness * Time.fixedDeltaTime);*/
+
+            _currentXRotation = Mathf.SmoothDampAngle(
+                _currentXRotation,
+                _xRotation,
+                ref _xVelocity,
+                _smoothness
+            );
+
+            _currentYRotation = Mathf.SmoothDampAngle(
+                _currentYRotation,
+                _yRotation,
+                ref _yVelocity,
+                _smoothness
+            );
             //transform.rotation = Quaternion.Euler(_xRotation, transform.rotation.y, transform.rotation.z);
-        /*}
+        }
         else
-        {*/
+        {
             _yRotation = _yRotation % 360f;
-            orientation.rotation = Quaternion.Euler(0, _yRotation, 0);
-            transform.rotation = Quaternion.Euler(_xRotation, _yRotation, 0);  
-       // }
+            _currentXRotation = _xRotation;
+            _currentYRotation = _yRotation;
+        }
+        orientation.rotation = Quaternion.Euler(0, _currentYRotation, 0);
+            transform.rotation = Quaternion.Euler(_currentXRotation, _currentYRotation, 0); 
     }
 
     public (bool, RaycastHit) CameraRayCast(float distance)

@@ -197,7 +197,7 @@ public abstract class CircuitComponent : MonoBehaviour, IGrabable, IInteractable
             _componentPropertyPanel.Interact();
         }
     }
-    public bool CanInteract() => true;
+    public virtual bool CanInteract() => true;
     public void DisplayInfo(bool display, RaycastHit hit = default, Camera camera = null)
     {  
     }

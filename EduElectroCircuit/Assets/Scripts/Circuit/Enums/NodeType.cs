@@ -11,4 +11,5 @@ public enum NodeType
     BRANCH_OUT,
     BRANCH_IN,
     GND,
+    TRANSFORMER
 }

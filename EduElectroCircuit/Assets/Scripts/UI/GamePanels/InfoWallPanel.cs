@@ -18,6 +18,9 @@ public class InfoWallPanel: MonoBehaviour
     private Label _labelTop;
     private Label _labelBottom;
 
+    private VisualElement _hologramEffect;
+    private float _defaultPanelAlpha;
+
     private void Awake() {
         UpdateUI();
     }
@@ -43,6 +46,7 @@ public class InfoWallPanel: MonoBehaviour
         _image = _uiDocument.rootVisualElement.Q<Image>("Image");
         _labelTop = _uiDocument.rootVisualElement.Q<Label>("Label_top");
         _labelBottom = _uiDocument.rootVisualElement.Q<Label>("Label_bottom");
+        _hologramEffect = _uiDocument.rootVisualElement.Q<VisualElement>("HologramEffect");
         _labelBottom.text = _textBottom;
         _labelTop.text = _textTop;
         if(_panelImage == null)

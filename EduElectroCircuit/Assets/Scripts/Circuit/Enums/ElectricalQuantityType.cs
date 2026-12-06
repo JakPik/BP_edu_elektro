@@ -5,5 +5,6 @@ public enum ElectricalQuantityType
     RESISTANCE,
     CAPACITANCE,
     INDUCTANCE,
-    FREQUENCY
+    FREQUENCY,
+    POWER
 }

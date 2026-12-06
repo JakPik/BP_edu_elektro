@@ -11,19 +11,17 @@
 /// </summary>
 public class NodeDataModel
 {
-    public ElectricalQuantityType sourceType;
     public SignalType signalType;
     public ComplexFloat Uc;
     public ComplexFloat Ic;
     public ComplexFloat Rc;
 
-    public NodeDataModel(ComplexFloat Uc, ComplexFloat Ic, ComplexFloat Rc, ElectricalQuantityType sType, SignalType cType)
+    public NodeDataModel(ComplexFloat Uc, ComplexFloat Ic, ComplexFloat Rc, SignalType cType)
     {
         this.Uc = Uc;
         this.Ic = Ic;
         this.Rc = Rc;
 
-        sourceType = sType;
         signalType = cType;
     }
 

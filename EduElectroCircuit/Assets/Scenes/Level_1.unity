@@ -1645,7 +1645,7 @@ PrefabInstance:
       objectReference: {fileID: 253697136}
     - target: {fileID: 2954979578958686272, guid: 89969badac35ffa4dbd18aa18c1aaecc, type: 3}
       propertyPath: m_VersionIndex
-      value: 1025
+      value: 1028
       objectReference: {fileID: 0}
     - target: {fileID: 3606785273559819309, guid: 89969badac35ffa4dbd18aa18c1aaecc, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1725,7 +1725,7 @@ PrefabInstance:
       objectReference: {fileID: 1773559381}
     - target: {fileID: 7859530484448448068, guid: 89969badac35ffa4dbd18aa18c1aaecc, type: 3}
       propertyPath: m_VersionIndex
-      value: 937
+      value: 940
       objectReference: {fileID: 0}
     - target: {fileID: 8359041169813567027, guid: 89969badac35ffa4dbd18aa18c1aaecc, type: 3}
       propertyPath: m_IsActive
@@ -3215,7 +3215,7 @@ MonoBehaviour:
   m_PreserveMeshAssetOnDestroy: 0
   assetGuid: 
   m_Mesh: {fileID: 1930909766}
-  m_VersionIndex: 1758
+  m_VersionIndex: 1761
   m_IsSelectable: 1
   m_SelectedFaces: 
   m_SelectedEdges: []
@@ -4237,8 +4237,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ControlPointUIPanel
   display: {fileID: 365938903}
-  _lockedStateLabel: 
-  _unlockedStateLabel: 
+  _validationType: 0
+  _doorValidation: {fileID: 0}
+  _sourceValidation: {fileID: 0}
+  _generatorValidation: {fileID: 0}
+  _doorValidationLabels:
+    lockedStateLabel: 
+    unlockedStateLabel: 
+  _sourceValidationLabels:
+    lockedStateLabel: 
+    unlockedStateLabel: 
+  _generatorValidationLabels:
+    lockedStateLabel: 
+    unlockedStateLabel: 
 --- !u!114 &365938903
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4598,7 +4609,7 @@ MonoBehaviour:
   m_PreserveMeshAssetOnDestroy: 0
   assetGuid: 
   m_Mesh: {fileID: 1851705529}
-  m_VersionIndex: 1094
+  m_VersionIndex: 1097
   m_IsSelectable: 1
   m_SelectedFaces: 
   m_SelectedEdges: []
@@ -5040,7 +5051,7 @@ MonoBehaviour:
   m_PreserveMeshAssetOnDestroy: 0
   assetGuid: 
   m_Mesh: {fileID: 750759362}
-  m_VersionIndex: 1149
+  m_VersionIndex: 1152
   m_IsSelectable: 1
   m_SelectedFaces: 
   m_SelectedEdges: []
@@ -8024,7 +8035,7 @@ MonoBehaviour:
   m_PreserveMeshAssetOnDestroy: 0
   assetGuid: 
   m_Mesh: {fileID: 1754925372}
-  m_VersionIndex: 1301
+  m_VersionIndex: 1304
   m_IsSelectable: 1
   m_SelectedFaces: 
   m_SelectedEdges: []
@@ -9324,7 +9335,7 @@ MonoBehaviour:
   m_PreserveMeshAssetOnDestroy: 0
   assetGuid: 
   m_Mesh: {fileID: 2075026712}
-  m_VersionIndex: 1593
+  m_VersionIndex: 1596
   m_IsSelectable: 1
   m_SelectedFaces: 
   m_SelectedEdges: []
@@ -10854,7 +10865,7 @@ MonoBehaviour:
   m_PreserveMeshAssetOnDestroy: 0
   assetGuid: 
   m_Mesh: {fileID: 599962942}
-  m_VersionIndex: 2073
+  m_VersionIndex: 2076
   m_IsSelectable: 1
   m_SelectedFaces: 
   m_SelectedEdges: []
@@ -12148,8 +12159,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ControlPointUIPanel
   display: {fileID: 880554942}
-  _lockedStateLabel: 
-  _unlockedStateLabel: 
+  _validationType: 0
+  _doorValidation: {fileID: 0}
+  _sourceValidation: {fileID: 0}
+  _generatorValidation: {fileID: 0}
+  _doorValidationLabels:
+    lockedStateLabel: 
+    unlockedStateLabel: 
+  _sourceValidationLabels:
+    lockedStateLabel: 
+    unlockedStateLabel: 
+  _generatorValidationLabels:
+    lockedStateLabel: 
+    unlockedStateLabel: 
 --- !u!114 &880554942
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15113,7 +15135,7 @@ MonoBehaviour:
   m_PreserveMeshAssetOnDestroy: 0
   assetGuid: 
   m_Mesh: {fileID: 782717300}
-  m_VersionIndex: 1301
+  m_VersionIndex: 1304
   m_IsSelectable: 1
   m_SelectedFaces: 
   m_SelectedEdges: []
@@ -15743,10 +15765,6 @@ PrefabInstance:
       propertyPath: _smoothing
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 2867309754542850734, guid: 1c922318497034f4698bf723d336836c, type: 3}
-      propertyPath: _smoothness
-      value: 0.5
-      objectReference: {fileID: 0}
     - target: {fileID: 5147904886855180843, guid: 1c922318497034f4698bf723d336836c, type: 3}
       propertyPath: m_Name
       value: Player
@@ -16275,7 +16293,7 @@ MonoBehaviour:
   m_PreserveMeshAssetOnDestroy: 0
   assetGuid: 
   m_Mesh: {fileID: 1467142858}
-  m_VersionIndex: 1608
+  m_VersionIndex: 1611
   m_IsSelectable: 1
   m_SelectedFaces: 
   m_SelectedEdges: []
@@ -23944,8 +23962,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ControlPointUIPanel
   display: {fileID: 1859506936}
-  _lockedStateLabel: 
-  _unlockedStateLabel: 
+  _validationType: 0
+  _doorValidation: {fileID: 0}
+  _sourceValidation: {fileID: 0}
+  _generatorValidation: {fileID: 0}
+  _doorValidationLabels:
+    lockedStateLabel: 
+    unlockedStateLabel: 
+  _sourceValidationLabels:
+    lockedStateLabel: 
+    unlockedStateLabel: 
+  _generatorValidationLabels:
+    lockedStateLabel: 
+    unlockedStateLabel: 
 --- !u!114 &1859506936
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -24549,7 +24578,7 @@ MonoBehaviour:
   m_PreserveMeshAssetOnDestroy: 0
   assetGuid: 
   m_Mesh: {fileID: 618824942}
-  m_VersionIndex: 1593
+  m_VersionIndex: 1596
   m_IsSelectable: 1
   m_SelectedFaces: 
   m_SelectedEdges: []
@@ -28206,7 +28235,7 @@ PrefabInstance:
       objectReference: {fileID: 1168783490}
     - target: {fileID: 2009624158889241516, guid: 5e3d4c8a6424be84c8e73a033186d791, type: 3}
       propertyPath: m_VersionIndex
-      value: 1982
+      value: 1985
       objectReference: {fileID: 0}
     - target: {fileID: 2128510455454030700, guid: 5e3d4c8a6424be84c8e73a033186d791, type: 3}
       propertyPath: m_Mesh
@@ -28266,7 +28295,7 @@ PrefabInstance:
       objectReference: {fileID: 1943682664}
     - target: {fileID: 5222714207901178511, guid: 5e3d4c8a6424be84c8e73a033186d791, type: 3}
       propertyPath: m_VersionIndex
-      value: 1946
+      value: 1949
       objectReference: {fileID: 0}
     - target: {fileID: 6282628194053547205, guid: 5e3d4c8a6424be84c8e73a033186d791, type: 3}
       propertyPath: m_Mesh

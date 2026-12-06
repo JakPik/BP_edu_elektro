@@ -60,7 +60,7 @@ public class Lightbulb : CircuitComponent
 
     private IEnumerator BreakLight()
     {
-        yield return new WaitForSeconds(0.5f);
+        yield return new WaitForSeconds(2.5f);
         broken = true;
         isConnected = false;
         LockGrab(false);
@@ -162,24 +162,44 @@ public class Lightbulb : CircuitComponent
     public void LoadLightbulb(LightbulbData lightbulbData)
     {
         this.lightbulbData = lightbulbData;
-        ComponentPropertyData[] data =
+        ComponentPropertyData[] data;
+        if(PersistanceManager.GetLevelDifficulty() == LevelDifficulty.EASY) {
+            data = new ComponentPropertyData[]
+            {
+                new ComponentPropertyData
+                {
+                    label = "Odpor",
+                    value = NodeCalculationModel.FormatValue(lightbulbData.Resistance, ElectricalQuantityType.RESISTANCE)
+                },
+                new ComponentPropertyData
+                {
+                    label = "Pracovní Napětí",
+                    value = NodeCalculationModel.FormatValue(lightbulbData.RatedVoltage, ElectricalQuantityType.VOLTAGE)
+                },
+                new ComponentPropertyData
+                {
+                    label = "Maximální Napětí",
+                    value = NodeCalculationModel.FormatValue(lightbulbData.MaxVoltage, ElectricalQuantityType.VOLTAGE)
+                }
+            };
+        }
+        else
         {
-            new ComponentPropertyData
+            ComplexFloat I = lightbulbData.MaxVoltage / lightbulbData.Resistance;
+            data = new ComponentPropertyData[]
             {
-                label = "Odpor",
-                value = NodeCalculationModel.FormatValue(lightbulbData.Resistance, ElectricalQuantityType.RESISTANCE)
-            },
-            new ComponentPropertyData
-            {
-                label = "Pracovní Napětí",
-                value = NodeCalculationModel.FormatValue(lightbulbData.RatedVoltage, ElectricalQuantityType.VOLTAGE)
-            },
-            new ComponentPropertyData
-            {
-                label = "Maximální Napětí",
-                value = NodeCalculationModel.FormatValue(lightbulbData.MaxVoltage, ElectricalQuantityType.VOLTAGE)
-            }
-        };
+                new ComponentPropertyData
+                {
+                    label = "Odpor",
+                    value = NodeCalculationModel.FormatValue(lightbulbData.Resistance, ElectricalQuantityType.RESISTANCE)
+                },
+                new ComponentPropertyData
+                {
+                    label = "Maximální Výkon",
+                    value = NodeCalculationModel.FormatValue(lightbulbData.MaxVoltage * I, ElectricalQuantityType.VOLTAGE)
+                }
+            };
+        }
         _componentPropertyPanel.SetData(data, "Žárovka");
     }
     public LightbulbData GetLightbulbData() => lightbulbData;

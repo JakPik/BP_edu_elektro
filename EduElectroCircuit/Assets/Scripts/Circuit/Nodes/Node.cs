@@ -86,5 +86,7 @@ public abstract class Node : MonoBehaviour
         I.Refresh();
         R.Refresh();
     }
+
+    public NodeType GetNodeType() => _type;
     #endregion
 }

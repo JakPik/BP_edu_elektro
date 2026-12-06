@@ -78,7 +78,7 @@ public class PlayerMovement : MonoBehaviour
     {
         float speed = _speedCorrection * _curMoveSpeed * Time.deltaTime;
         Transform movementTransform = cameraControl.GetOrientation();
-        Vector3 move = movementTransform.transform.forward * _moveDirection.y + movementTransform.transform.right * _moveDirection.x + movementTransform.transform.up * _verticalChange;
+        Vector3 move = movementTransform.transform.forward * _moveDirection.y + movementTransform.transform.right * _moveDirection.x;
         move = move.normalized * speed;
         float y_velocity = rb.linearVelocity.y;
         rb.linearVelocity += new Vector3(move.x, move.y, move.z);
@@ -86,8 +86,9 @@ public class PlayerMovement : MonoBehaviour
         if (rb.linearVelocity.magnitude > _curMoveSpeed)
         {
             rb.linearVelocity = Vector3.ClampMagnitude(rb.linearVelocity, _curMoveSpeed);
-            rb.linearVelocity = new Vector3(rb.linearVelocity.x, y_velocity, rb.linearVelocity.z);
+            
         }
+        rb.linearVelocity += new Vector3(0f, _verticalChange * 0.25f, 0f);
 
         if (move.magnitude == 0)
         {
@@ -113,14 +114,14 @@ public class PlayerMovement : MonoBehaviour
         _moveAction.action.performed += OnMoveInput;
         _moveAction.action.canceled += OnMoveInput;
         _curMoveSpeed = moveSpeed;
-        c_moveAction.action.performed += OnMoveInput;
-        c_moveAction.action.canceled += OnMoveInput;
+       // c_moveAction.action.performed += OnMoveInput;
+       // c_moveAction.action.canceled += OnMoveInput;
 
 
         _respawnAction.action.started += OnRespawn;
         reload.OnEventRaised += OnRoomReload;
 
-        CinematicSwitch(new InputAction.CallbackContext());
+        /*CinematicSwitch(new InputAction.CallbackContext());
 
         _cinematicOnAction.action.started += CinematicSwitch;
         c_cinematicOffAction.action.started += CinematicSwitch;
@@ -128,7 +129,7 @@ public class PlayerMovement : MonoBehaviour
         c_moveUpAction.action.performed += MoveUp;
         c_moveDownAction.action.performed += MoveDown;
         c_moveUpAction.action.canceled += MoveUp;
-        c_moveDownAction.action.canceled += MoveDown;        
+        c_moveDownAction.action.canceled += MoveDown; */       
     }
 
 
@@ -174,6 +175,7 @@ public class PlayerMovement : MonoBehaviour
             _gameplayMap.Disable();
             _curMoveSpeed = 3f;
             rb.useGravity = false;
+            GameUIControl.Instance.PlayerGUION(false);
         }
         else
         {
@@ -182,6 +184,7 @@ public class PlayerMovement : MonoBehaviour
             _verticalChange = 0f;
             _curMoveSpeed = moveSpeed;
             rb.useGravity = true;
+            GameUIControl.Instance.PlayerGUION(true);
         }
     }
 

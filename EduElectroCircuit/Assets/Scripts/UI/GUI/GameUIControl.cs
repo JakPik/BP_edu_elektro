@@ -82,6 +82,11 @@ public class GameUIControl : MonoBehaviour
         _interactionControl = new InteractionControl(_playerGUI, this);
     }
 
+    public void PlayerGUION(bool active)
+    {
+        SwitchVisibility(active, _playerGUI);
+    }
+
     public Coroutine RunCoroutine(IEnumerator enumerator)
     {
         return StartCoroutine(enumerator);
