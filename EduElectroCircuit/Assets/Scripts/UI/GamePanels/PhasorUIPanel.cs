@@ -16,8 +16,11 @@ public class PhasorUIPanel : UIPanel
     private Label _currentLabel;
     private RadialPhasorViewer _radialPhasorViewer;
 
+    private VisualElement _hologramEffect;
+
     void Awake()
     {
+        _hologramEffect = display.rootVisualElement.Q<VisualElement>("HologramEffect");
         var panel = display.rootVisualElement.Q<VisualElement>("VoltageAmplitude");
         _voltageLabel = panel.Q<Label>("Value");
         panel = display.rootVisualElement.Q<VisualElement>("CurrentAmplitude");
@@ -41,5 +44,15 @@ public class PhasorUIPanel : UIPanel
         }
         Logger.LogUI(this, "Data could not be loaded. ", typeof(T) + " != MeasurePointData");
         return false;
+    }
+
+    protected override void SetHighVFX()
+    {
+        _hologramEffect.style.display = DisplayStyle.Flex;
+    }
+
+    protected override void SetLowVFX()
+    {
+        _hologramEffect.style.display = DisplayStyle.None;
     }
 }

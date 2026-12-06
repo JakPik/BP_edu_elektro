@@ -23,6 +23,7 @@ public class GameUIControl : MonoBehaviour
     [SerializeField] private InputActionReference pauseAction;
     [SerializeField] private GenericEventChannel<ReloadRequestEvent> reloadRequest;
     [SerializeField] private GenericEventChannel<ReloadEvent> reload;
+    [SerializeField] private GenericEventChannel<VFXLevelChange> vfxLevelChangeChannel;
 
     private LevelEndDisplay _levelEndDisplay;
 
@@ -61,10 +62,12 @@ public class GameUIControl : MonoBehaviour
         _actionMap.FindActionMap("GUI").Enable();
     }
 
+    private void Start() {
+        vfxLevelChangeChannel.RaiseEvent(new VFXLevelChange(PersistanceManager.IsLowVFXEnabled() ? VFXLevel.LOW_VFX: VFXLevel.HIGH_VFX), this.name);
+    }
+
     public void SetUpGUI()
     {
-        
-
         _pauseGUI = uiDocument.rootVisualElement.Q<VisualElement>("PauseGUI");
         _playerGUI = uiDocument.rootVisualElement.Q<VisualElement>("PlayerGUI");
         _fadePanel = uiDocument.rootVisualElement.Q<VisualElement>("Fade");
@@ -125,11 +128,12 @@ public class GameUIControl : MonoBehaviour
         {
             _loading = true;
         }
-        if(@event.LoadingState == LevelLoadingStates.LOADING_FINISHED ||
-            @event.LoadingState == LevelLoadingStates.RELOAD_FINISHED)
+        if(@event.LoadingState == LevelLoadingStates.LOADING_FINISHED)
         {
+            vfxLevelChangeChannel.RaiseEvent(new VFXLevelChange(PersistanceManager.IsLowVFXEnabled() ? VFXLevel.LOW_VFX: VFXLevel.HIGH_VFX), this.name);
             _loading = false;
         }
+        if(@event.LoadingState == LevelLoadingStates.RELOAD_FINISHED) _loading = false;
     }
 
     public void UpdateInteraction(InteractionControlData interact, InteractionControlData grab)

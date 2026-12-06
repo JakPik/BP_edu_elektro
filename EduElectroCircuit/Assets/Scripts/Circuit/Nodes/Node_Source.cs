@@ -157,7 +157,7 @@ public class Node_Source : Node
 
     public void Calculate(bool isOn)
     {
-        _circuitActiveStateEventChannel.RaiseEvent(new CircuitActiveStateEvent(isOn, _nodeCircuit_ID), this.name);
+        if(_locked != isOn) _circuitActiveStateEventChannel.RaiseEvent(new CircuitActiveStateEvent(isOn, _nodeCircuit_ID), this.name);
         _locked = isOn;
         if (!isOn) return;
         if (!_connected)

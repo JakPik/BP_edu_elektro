@@ -32,6 +32,7 @@ public class ControlPointUIPanel : UIPanel
     private Label _stateLabel;
     private Label _resistanceLabel;
     private Label _requireLabel;
+    private VisualElement _hologramEffect;
 
     void Awake()
     {
@@ -56,6 +57,7 @@ public class ControlPointUIPanel : UIPanel
                 throw new NotImplementedException("For validation type: " + _validationType.ToString() + ". No logic has been implemented!");
         }
         
+        _hologramEffect = display.rootVisualElement.Q<VisualElement>("HologramEffect");
         _stateLabel = display.rootVisualElement.Q<Label>("State");
         _resistanceLabel = display.rootVisualElement.Q<Label>("Resistance");
         _requireLabel = display.rootVisualElement.Q<Label>("Required");
@@ -93,5 +95,15 @@ public class ControlPointUIPanel : UIPanel
             UIStyleControler.StyleLabel(_stateLabel, LabelStyles.SUCCESS);
             UIStyleControler.StyleLabel(_requireLabel, LabelStyles.SUCCESS);
         }
+    }
+
+    protected override void SetHighVFX()
+    {
+        _hologramEffect.style.display = DisplayStyle.Flex;
+    }
+
+    protected override void SetLowVFX()
+    {
+        _hologramEffect.style.display = DisplayStyle.None;
     }
 }

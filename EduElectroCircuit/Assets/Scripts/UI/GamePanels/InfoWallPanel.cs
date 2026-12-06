@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.UIElements;
 
-public class InfoWallPanel: MonoBehaviour
+public class InfoWallPanel: VFXLevelEventHandler
 {
     [SerializeField] private UIDocument _uiDocument;
 
@@ -19,7 +19,7 @@ public class InfoWallPanel: MonoBehaviour
     private Label _labelBottom;
 
     private VisualElement _hologramEffect;
-    private float _defaultPanelAlpha;
+    private VisualElement _panel;
 
     private void Awake() {
         UpdateUI();
@@ -43,6 +43,7 @@ public class InfoWallPanel: MonoBehaviour
     [ContextMenu("Update UI")]
     public void UpdateUI()
     {
+        _panel = _uiDocument.rootVisualElement.Q<VisualElement>("Display");
         _image = _uiDocument.rootVisualElement.Q<Image>("Image");
         _labelTop = _uiDocument.rootVisualElement.Q<Label>("Label_top");
         _labelBottom = _uiDocument.rootVisualElement.Q<Label>("Label_bottom");
@@ -66,5 +67,17 @@ public class InfoWallPanel: MonoBehaviour
             UIStyleControler.StyleLabel(_labelBottom, _bottomLabelStyle);
         }
         UIStyleControler.StyleLabel(_labelTop, _topLabelStyle);
+    }
+
+    protected override void SetHighVFX()
+    {
+        _hologramEffect.style.display = DisplayStyle.Flex;
+        SetPanelsAlpha(true, _panel);
+    }
+
+    protected override void SetLowVFX()
+    {
+        _hologramEffect.style.display = DisplayStyle.None;
+        SetPanelsAlpha(false, _panel);
     }
 }

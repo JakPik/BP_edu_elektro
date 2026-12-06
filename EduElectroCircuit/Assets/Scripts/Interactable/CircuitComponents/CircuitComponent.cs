@@ -27,7 +27,10 @@ public abstract class CircuitComponent : MonoBehaviour, IGrabable, IInteractable
     private bool _permanentlyLockedToNode;
     [SerializeField] protected ComponentPropertyPanel _componentPropertyPanel;
 
-    protected abstract void SendData(INodeInteraction node, bool placed = true);
+    protected void SendData(INodeInteraction node, bool placed = true)
+    {
+        node?.LinkCircuitComponent(placed, this.gameObject);
+    }
     public virtual void SetData(ComponentControlState controlState, ComplexFloat voltage, ComplexFloat current, ComplexFloat R, bool isDC) { return; }
     public abstract ComponentData GetComponentData();
     protected Quaternion FindTargetRotation(Transform local, Transform target)

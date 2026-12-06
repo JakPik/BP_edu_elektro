@@ -68,6 +68,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9b82492ef297e164a9c03087f4775548, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ComponentPropertyPanel
+  _vfxLevelChangeChannel: {fileID: 11400000, guid: 8f53094757e46b042a2b4030e50db7f8, type: 2}
   _uiDocument: {fileID: 150916194108148587}
   _container: {fileID: 8310206160153145843}
   _animDuration: 0.5
@@ -211,15 +212,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Resistor
   animationSpeed: 1.5
   rb: {fileID: 3451584570530327797}
-  _componentPropertyPanel: {fileID: 239951418433292926}
   canGrab: 1
-  grabInfo: 
+  _componentPropertyPanel: {fileID: 239951418433292926}
   resistorData:
     type: 0
     resistance:
       real: 0
       imaginary: 0
-  grabInteraction: {fileID: 11400000, guid: ddb5712ebab18bc4dbadee5ef808589d, type: 2}
+    colorCode: []
 --- !u!65 &2988132583311527574
 BoxCollider:
   m_ObjectHideFlags: 0

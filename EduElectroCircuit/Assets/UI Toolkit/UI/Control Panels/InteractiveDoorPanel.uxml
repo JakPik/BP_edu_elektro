@@ -9,5 +9,5 @@
         </ui:VisualElement>
         <ui:Button text="Unlock" name="LockButton" class="interactive-button text-button" style="top: 0; display: flex;"/>
     </ui:VisualElement>
-    <ui:VisualElement name="VisualElement" data-source="project://database/Assets/Resources/ScriptableObjects/Utils/ColorSchemeSO.asset?fileID=11400000&amp;guid=8fe9bc264959c0346b4c42aef71f7ece&amp;type=2#ColorSchemeSO" style="-unity-material: url(&quot;project://database/Assets/Materials/UI/UI_hologramEffect.shadergraph?fileID=-876546973899608171&amp;guid=07cd88f1b873c08409282e403befcce9&amp;type=3#UI_hologramEffect&quot;) prop(&quot;_ColorMain&quot; rgb(0, 255, 242)) prop(&quot;_Height&quot; 40); position: absolute; background-color: rgb(3, 5, 30); width: 100%; height: 100%;"/>
+    <ui:VisualElement name="HologramEffect" data-source="project://database/Assets/Resources/ScriptableObjects/Utils/ColorSchemeSO.asset?fileID=11400000&amp;guid=8fe9bc264959c0346b4c42aef71f7ece&amp;type=2#ColorSchemeSO" style="-unity-material: url(&quot;project://database/Assets/Materials/UI/UI_hologramEffect.shadergraph?fileID=-876546973899608171&amp;guid=07cd88f1b873c08409282e403befcce9&amp;type=3#UI_hologramEffect&quot;) prop(&quot;_ColorMain&quot; rgb(0, 255, 242)) prop(&quot;_Height&quot; 40); position: absolute; background-color: rgb(3, 5, 30); width: 100%; height: 100%;"/>
 </ui:UXML>

@@ -23,10 +23,12 @@ public class ConditionalValidationUIPanel : UIPanel
     private Label _condition2Label;
     private Label _condition3Label;
     private Label _condition4Label;
+    private VisualElement _hologramEffect;
 
 
     void Awake()
     {
+        _hologramEffect = display.rootVisualElement.Q<VisualElement>("HologramEffect");
         _stateLabel = display.rootVisualElement.Q<Label>("State");
         VisualElement panel = display.rootVisualElement.Q<VisualElement>("Condition_1");
         _condition1Label = panel.Q<Label>("Status");
@@ -70,5 +72,15 @@ public class ConditionalValidationUIPanel : UIPanel
         }
         Logger.LogUI(this, "Data could not be loaded. ", typeof(T) + " != ControlPointData");
         return false;
+    }
+
+    protected override void SetHighVFX()
+    {
+        _hologramEffect.style.display = DisplayStyle.Flex;
+    }
+
+    protected override void SetLowVFX()
+    {
+        _hologramEffect.style.display = DisplayStyle.None;
     }
 }

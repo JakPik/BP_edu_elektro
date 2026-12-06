@@ -2,7 +2,7 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-public class ComponentPropertyPanel : MonoBehaviour
+public class ComponentPropertyPanel : VFXLevelEventHandler
 {
     [SerializeField] private UIDocument _uiDocument;
     [SerializeField] private GameObject _container;
@@ -13,15 +13,18 @@ public class ComponentPropertyPanel : MonoBehaviour
     private Label _title;
 
     private ComponentPropertyBlock[] _visualElement;
-    private VisualElement _root;
+    private VisualElement _panel;
+    private VisualElement _hologramEffect;
 
     private Coroutine _curCoroutine;
     private Coroutine _updateCoroutine;
 
     void Awake()
     {
-        _root = _uiDocument.rootVisualElement.Q<VisualElement>("Display");
-        _root.style.opacity = 0.0f;
+        _panel = _uiDocument.rootVisualElement.Q<VisualElement>("Display");
+        _hologramEffect = _uiDocument.rootVisualElement.Q<VisualElement>("HologramEffect");
+        _panel.style.opacity = 0.0f;
+        _panel.style.display = DisplayStyle.None;
         _title = _uiDocument.rootVisualElement.Q<Label>("Title");
 
         _visualElement = new ComponentPropertyBlock[4];
@@ -33,13 +36,13 @@ public class ComponentPropertyPanel : MonoBehaviour
             _visualElement[i]._value = _visualElement[i]._block.Q<Label>("Value");
             _visualElement[i]._block.style.display = DisplayStyle.None;
         }
-        this.enabled = false;
+        //this.enabled = false;
         _mainCamera = GameObject.FindGameObjectWithTag("MainCamera");
     }
 
     public void SetData(ComponentPropertyData[] componentPropertyDatas, string title)
     {
-        if(_root == null) return;
+        if(_panel == null) return;
         _title.text = title;
         int id = 0;
         foreach(ComponentPropertyData data in componentPropertyDatas)
@@ -57,7 +60,7 @@ public class ComponentPropertyPanel : MonoBehaviour
         if(_curCoroutine != null) StopCoroutine(_curCoroutine);
         if(Visible)
         {
-            this.enabled = true;
+           // this.enabled = true;
             _updateCoroutine = StartCoroutine(UpdatePanelOrientation());
             _curCoroutine = StartCoroutine(ShowPanelAnim());
         }
@@ -78,7 +81,8 @@ public class ComponentPropertyPanel : MonoBehaviour
     }
     private IEnumerator ShowPanelAnim()
     {
-        float startOpacity = _root.resolvedStyle.opacity;
+        _panel.style.display = DisplayStyle.Flex;
+        float startOpacity = _panel.resolvedStyle.opacity;
         float elapsed = 0f;
 
         while (elapsed < _animDuration)
@@ -86,17 +90,17 @@ public class ComponentPropertyPanel : MonoBehaviour
             elapsed += Time.deltaTime;
             float t = Mathf.Clamp01(elapsed / _animDuration);
 
-            _root.style.opacity = Mathf.Lerp(startOpacity, 1.0f, t);
+            _panel.style.opacity = Mathf.Lerp(startOpacity, 1.0f, t);
 
             yield return null;
         }
-        _root.style.opacity = 1.0f;
+        _panel.style.opacity = 1.0f;
         _curCoroutine = null;
     }
 
     private IEnumerator HidePanelAnim()
     {
-        float startOpacity = _root.resolvedStyle.opacity;
+        float startOpacity = _panel.resolvedStyle.opacity;
         float elapsed = 0f;
 
         while (elapsed < _animDuration)
@@ -104,12 +108,12 @@ public class ComponentPropertyPanel : MonoBehaviour
             elapsed += Time.deltaTime;
             float t = Mathf.Clamp01(elapsed / _animDuration);
 
-            _root.style.opacity = Mathf.Lerp(startOpacity, 0.0f, t);
+            _panel.style.opacity = Mathf.Lerp(startOpacity, 0.0f, t);
 
             yield return null;
         }
-        _root.style.opacity = 0.0f;
-        this.enabled = false;
+        _panel.style.opacity = 0.0f;
+        _panel.style.display = DisplayStyle.None;
         _curCoroutine = null;
     }
 
@@ -133,5 +137,17 @@ public class ComponentPropertyPanel : MonoBehaviour
         }
         _updateCoroutine = null;
         ResetInteraction();
+    }
+
+    protected override void SetHighVFX()
+    {
+        _hologramEffect.style.display = DisplayStyle.Flex;
+        SetPanelsAlpha(true, _panel);
+    }
+
+    protected override void SetLowVFX()
+    {
+        _hologramEffect.style.display = DisplayStyle.None;
+        SetPanelsAlpha(false, _panel);
     }
 }

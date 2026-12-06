@@ -80,6 +80,7 @@ public class Node_Branch : Node
             {
                 local_I = NodeCalculationModel.CalculateCurrentDivider(I, _branch_R, i, _validBranches);
             }
+            
             localValues.SetValues(U, local_I, _branch_R[i]);
             staticValues.SetValues(U, local_I, R);
             _nextBranchNode[i].CalculateValues(localValues, staticValues);

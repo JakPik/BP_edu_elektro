@@ -69,6 +69,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: aa7d6efd9316f7b469263bc866cb082c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SourceUIPanel
+  _vfxLevelChangeChannel: {fileID: 11400000, guid: 8f53094757e46b042a2b4030e50db7f8, type: 2}
   display: {fileID: 3107853079682261398}
   _roomID: 0
   _isOfflineDefault: 0

@@ -42,9 +42,6 @@ public class Node_Interactive : Node, INodeInteraction
     private NodeConectionStates _nodeState;
     private CircuitComponent _circuitComponent;
     private Coroutine _coroutine;
-    private ComponentData _componentData;
-    private ComplexFloat _chargingCapacitorRezistance;
-    private bool _chargingCapacitorStarted;
 
     #endregion
 
@@ -66,7 +63,7 @@ public class Node_Interactive : Node, INodeInteraction
         {
             CircuitComponent circuitComponent = _refConnected.GetComponent<CircuitComponent>();
             if(circuitComponent != null) {
-                SetComponentData(circuitComponent.GetComponentData(), _refConnected);
+                LinkCircuitComponent(true, _refConnected);
                 NodeStateChange(NodeConectionStates.PLACED_COMPONENT_LOCKED);
                 circuitComponent.ForcePermanentNodeConnection(transform.position + _positionOffset, transform, this);
             }
@@ -86,14 +83,13 @@ public class Node_Interactive : Node, INodeInteraction
     /// <inheritdoc />
     public override void CalculateValues(NodeDataModel passValues, NodeDataModel originValues)
     {
-        if(passValues.Ic.GetMagnitude() != 0)
-        {
-            NodeStateChange(NodeConectionStates.ACTIVE_CLOSED_CIRCUIT);
-        }
+        if(passValues.Ic.GetMagnitude() != 0) NodeStateChange(NodeConectionStates.ACTIVE_CLOSED_CIRCUIT);
+
         if(!_locked) return;
 
         (U, I) = NodeCalculationModel.CalculateNodeValues(passValues, R);
         Logger.LogNode(this, "U: " + U + "V, I: " + I + " mA, R: " + R, LogType.INFO);
+
         _circuitComponent?.SetData(ComponentControlState.ACTIVE, U, I, originValues.Rc, passValues.signalType == SignalType.DC);
 
         if (_nextNode == null) return;
@@ -109,16 +105,8 @@ public class Node_Interactive : Node, INodeInteraction
 
     public override ComplexFloat GetResistanceSum(SignalType signalType, float frequency)
     {
-        R = NodeCalculationModel.GetImpedance(_componentData, frequency, signalType == SignalType.DC);
-       /* switch(_componentData.type)
-        {
-            case ComponentType.RESISTOR:
-                R = ((ResistorData)_componentData).GetResistance();
-                break;
-            case ComponentType.LIGHTBULB:
-                R = ((LightbulbData)_componentData).GetResistance();
-                break;
-        }*/
+        R = NodeCalculationModel.GetImpedance(_circuitComponent.GetComponentData(), frequency, signalType == SignalType.DC);
+
         Logger.LogNode(this, "Local R: " + R, LogType.INFO);
         return _nextNode == null? R : R + _nextNode.GetResistanceSum(signalType, frequency);
     }
@@ -129,7 +117,7 @@ public class Node_Interactive : Node, INodeInteraction
     {
         if(_nextNode == null) return _connected;
 
-        var nextConnected = _nextNode.CheckConection();
+        bool nextConnected = _nextNode.CheckConection();
 
         return nextConnected ? _connected : nextConnected;
     }
@@ -154,6 +142,7 @@ public class Node_Interactive : Node, INodeInteraction
                 }
                 return;
             }
+
             if (_nextNode != null)
             {
                 LineRenderer.BuildLine(this, GetOutPortPosition(0), _nextNode.GetInPortPosition(0), containerName);
@@ -176,29 +165,19 @@ public class Node_Interactive : Node, INodeInteraction
     #region INodeInteraction
     public (Vector3, Transform) GetTransform() => (transform.position + _positionOffset, transform);
 
-    public void SetComponentData(ComponentData componentData, GameObject obj)
+    public void LinkCircuitComponent(bool connected, GameObject obj)
     {
-        if (componentData == null)
+        if (!connected)
         {
             _nodeStateChange?.RaiseEvent(new NodeStateChange(_nodeCircuit_ID, false), this.name);
             ClearNode(obj);
             return;
         }
 
-        _componentData = componentData;
 
         NodeStateChange(NodeConectionStates.PLACED_COMPONENT);
         _refConnected = obj;
         _connected = true;
-        /*switch(componentData.type)
-        {
-            case ComponentType.RESISTOR:
-                R = ((ResistorData)componentData).GetResistance();
-                break;
-            case ComponentType.LIGHTBULB:
-                R = ((LightbulbData)componentData).GetResistance();
-                break;
-        }*/
         _circuitComponent = obj.GetComponent<CircuitComponent>();
         _nodeStateChange?.RaiseEvent(new NodeStateChange(_nodeCircuit_ID, true), this.name);
     }
@@ -224,11 +203,10 @@ public class Node_Interactive : Node, INodeInteraction
             _circuitComponent?.SetData(ComponentControlState.INACTIVE, U, I, R, false);
             _circuitComponent = null;
             _nodeStateChange?.RaiseEvent(new NodeStateChange(_nodeCircuit_ID, false), this.name);
-            _componentData = null;
         }
     }
 
-    public ComponentData GetComponentData() => _componentData;
+    public ComponentData GetComponentData() => _circuitComponent.GetComponentData();
     #endregion
 
     #region Event Handling Logic
@@ -248,10 +226,8 @@ public class Node_Interactive : Node, INodeInteraction
     {
         if(_nodeCircuit_ID != @event.nodeCircuit_ID) return;
         _locked = @event.circuitActive;
-        _chargingCapacitorStarted = false;
         if(_locked)
         {
-            _chargingCapacitorRezistance = new ComplexFloat();
             NodeStateChange(NodeConectionStates.ACTIVE_OPEN_CIRCUIT);
         }
         else

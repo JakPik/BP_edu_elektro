@@ -15,12 +15,18 @@ public class InteractiveDoorUIPanel : InteractiveUIPanel
     [SerializeField] private GenericEventChannel<RoomCommandEvent> _roomCommandEventChannel;
     private Label _stateLabel;
     private DoorLockControl _control;
+    private VisualElement _hologramEffect;
+
+    private void Awake() {
+        _hologramEffect = display.rootVisualElement.Q<VisualElement>("HologramEffect");
+        _stateLabel = display.rootVisualElement.Q<Label>("State");
+        _uIButton.SetUpButton(display);
+    }
 
     public void InitDoorUIPanel(DoorLockControl control)
     {
         _control = control;
-        _stateLabel = display.rootVisualElement.Q<Label>("State");
-        _uIButton.SetUpButton(display);
+        
         UpdatePanelStyle();
         
         SetLocalCoordConverion();
@@ -90,13 +96,13 @@ public class InteractiveDoorUIPanel : InteractiveUIPanel
         UpdatePanelStyle();
     }
 
-    public void OnEnable()
+    protected override void OnEnableCall()
     {
         if(_roomCommandEventChannel == null) return;
         _roomCommandEventChannel.OnEventRaised += OnRoomCommand;
     }
 
-    public void OnDisable()
+    protected override void OnDisableCall()
     {
         if(_roomCommandEventChannel == null) return;
         _roomCommandEventChannel.OnEventRaised -= OnRoomCommand;
@@ -135,5 +141,15 @@ public class InteractiveDoorUIPanel : InteractiveUIPanel
         {
             StyleAsClosed();
         }
+    }
+
+    protected override void SetHighVFX()
+    {
+        _hologramEffect.style.display = DisplayStyle.Flex;
+    }
+
+    protected override void SetLowVFX()
+    {
+        _hologramEffect.style.display = DisplayStyle.None;
     }
 }

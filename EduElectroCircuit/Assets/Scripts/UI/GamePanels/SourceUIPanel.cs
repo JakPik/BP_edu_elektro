@@ -30,10 +30,12 @@ public class SourceUIPanel : InteractiveUIPanel
     private VisualElement _sourcePanel;
     private VisualElement _valuePanel;
     private VisualElement _signalPanel;
+    private VisualElement _hologramEffect;
     private bool _isDC;
 
     void Awake()
     {
+        _hologramEffect = display.rootVisualElement.Q<VisualElement>("HologramEffect");
         _sourceTypeLabel = display.rootVisualElement.Q<Label>("SourceType");
         _signalTypeLabel = display.rootVisualElement.Q<Label>("SignalType");
         _valueLabel = display.rootVisualElement.Q<Label>("Value");
@@ -124,14 +126,14 @@ public class SourceUIPanel : InteractiveUIPanel
         }
     }
 
-    public void OnEnable()
+    protected override void OnEnableCall()
     {
         _roomCommandEventChannel.OnEventRaised += OnRoomCommand;
         if(_validationChannel == null) return;
         _validationChannel.OnEventRaised += OnValidation;
     }
 
-    public void OnDisable()
+    protected override void OnDisableCall()
     {
         _roomCommandEventChannel.OnEventRaised -= OnRoomCommand;
         if(_validationChannel == null) return;
@@ -161,11 +163,6 @@ public class SourceUIPanel : InteractiveUIPanel
         }
     }
 
-    private void UpdateOfflineStatus(bool isOffline)
-    {
-        _isOffline = isOffline;
-    }
-
     private void DisplayChange()
     {
         if(_isOffline)
@@ -193,5 +190,15 @@ public class SourceUIPanel : InteractiveUIPanel
     public void DisplayChangeState()
     {
         DisplayChange();
+    }
+
+    protected override void SetHighVFX()
+    {
+        _hologramEffect.style.display = DisplayStyle.Flex;
+    }
+
+    protected override void SetLowVFX()
+    {
+        _hologramEffect.style.display = DisplayStyle.None;
     }
 }

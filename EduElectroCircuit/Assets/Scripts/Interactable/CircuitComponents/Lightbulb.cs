@@ -60,7 +60,7 @@ public class Lightbulb : CircuitComponent
 
     private IEnumerator BreakLight()
     {
-        yield return new WaitForSeconds(2.5f);
+        yield return new WaitForSeconds(0.5f);
         broken = true;
         isConnected = false;
         LockGrab(false);
@@ -120,18 +120,6 @@ public class Lightbulb : CircuitComponent
         rend.SetPropertyBlock(propertyBlock);
     }
     
-    protected override void SendData(INodeInteraction node, bool placed = true)
-    {
-        if (placed)
-        {
-            node?.SetComponentData(lightbulbData, this.gameObject);
-        }
-        else
-        {
-            node?.SetComponentData(null, this.gameObject);
-        }
-    }
-
     public override ComponentData GetComponentData() => lightbulbData;
 
     public override void SetData(ComponentControlState controlState, ComplexFloat voltage, ComplexFloat current, ComplexFloat R, bool isDC)

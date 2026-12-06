@@ -22,17 +22,15 @@ public interface INodeInteraction
     public (Vector3 AnchorPosition, Transform NodeTransform) GetTransform();
 
     /// <summary>
-    /// Sets the component data used for calculations on the node.
-    /// Accepts instances of <see cref="ComponentData"/> or its derived types.
+    /// Connects or disconnects a circuit component from the node.
     /// </summary>
-    /// <param name="componentData">
-    /// The component data to assign to the node, such as
-    /// <see cref="ComponentData"/> or a derived type.
+    /// <param name="connected">
+    /// Indicates whether the component should be connected to the node.
     /// </param>
     /// <param name="circuitComponent">
-    /// A reference to the circuit component providing the data.
+    /// GameObject representing the circuit component.
     /// </param>
-    public void SetComponentData(ComponentData componentData, GameObject circuitComponent);
+    public void LinkCircuitComponent(bool connected, GameObject circuitComponent);
 
     /// <summary>
     /// Determines whether a component can connect to the node.

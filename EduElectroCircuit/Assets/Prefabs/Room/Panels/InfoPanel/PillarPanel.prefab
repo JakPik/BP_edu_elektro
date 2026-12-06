@@ -102,6 +102,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2aa22f660139c5b4a990b4ae3fd5170d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InfoWallPanel
+  _vfxLevelChangeChannel: {fileID: 11400000, guid: 8f53094757e46b042a2b4030e50db7f8, type: 2}
   _uiDocument: {fileID: 2161305131146131701}
   _textTop: "Jak si m\u016F\u017Eete v\u0161imnout, v paraleln\xEDm zapojen\xED se
     proud rozd\u011Bluje do jednotliv\xFDch v\u011Btv\xED. V\u011Bt\u0161\xED proud

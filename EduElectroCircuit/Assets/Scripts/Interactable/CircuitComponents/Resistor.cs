@@ -53,18 +53,6 @@ public class Resistor : CircuitComponent
         rend.SetPropertyBlock(propBlock);
     }
 
-    protected override void SendData(INodeInteraction node, bool placed = true)
-    {
-        if (placed)
-        {
-            node?.SetComponentData(resistorData, this.gameObject);
-        }
-        else
-        {
-            node?.SetComponentData(null, this.gameObject);
-        }
-    }
-
     public override ComponentData GetComponentData() => resistorData;
 
     public override bool CanConnectToNode() => nodeInteraction?.CanConnect(resistorData.type) ?? false;

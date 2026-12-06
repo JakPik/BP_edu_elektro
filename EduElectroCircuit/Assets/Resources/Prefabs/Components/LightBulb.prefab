@@ -1002,6 +1002,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9b82492ef297e164a9c03087f4775548, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ComponentPropertyPanel
+  _vfxLevelChangeChannel: {fileID: 11400000, guid: 8f53094757e46b042a2b4030e50db7f8, type: 2}
   _uiDocument: {fileID: 9055080781515648401}
   _container: {fileID: 7096183061483166488}
   _animDuration: 0.5

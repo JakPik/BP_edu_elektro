@@ -141,11 +141,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Capacitor
   animationSpeed: 1.5
   rb: {fileID: 7499294153664129514}
-  _componentPropertyPanel: {fileID: 5811473156386452860}
   canGrab: 1
+  _componentPropertyPanel: {fileID: 5811473156386452860}
   _capacitorData:
     type: 1
-    _capacitance: 0
+    capacitance: 0
+    ChargingRezistanceChange:
+      real: 0
+      imaginary: 0
 --- !u!65 &6231974704491598561
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -283,6 +286,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9b82492ef297e164a9c03087f4775548, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ComponentPropertyPanel
+  _vfxLevelChangeChannel: {fileID: 11400000, guid: 8f53094757e46b042a2b4030e50db7f8, type: 2}
   _uiDocument: {fileID: 3427049688733370360}
   _container: {fileID: 740558854144005097}
   _animDuration: 0.5

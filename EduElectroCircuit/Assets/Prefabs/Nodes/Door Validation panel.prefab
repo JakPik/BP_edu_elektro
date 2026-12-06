@@ -130,6 +130,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7583d6a3b9a47c2419e9b38deab7d959, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ControlPointUIPanel
+  _vfxLevelChangeChannel: {fileID: 11400000, guid: 8f53094757e46b042a2b4030e50db7f8, type: 2}
   display: {fileID: 1846273921695414633}
   _validationType: 0
   _doorValidation: {fileID: 9197481963319205126, guid: 21c3aa4794ccbd0449320c5d80c62d61, type: 3}

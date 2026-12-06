@@ -130,6 +130,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 235f2a09e75b0ce4b8e6729d52463090, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PhasorUIPanel
+  _vfxLevelChangeChannel: {fileID: 11400000, guid: 8f53094757e46b042a2b4030e50db7f8, type: 2}
   display: {fileID: 4336773555800989740}
 --- !u!1 &6459992559686308522
 GameObject:

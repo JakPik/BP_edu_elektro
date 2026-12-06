@@ -8,7 +8,7 @@
 using UnityEngine;
 using UnityEngine.UIElements;
 
-public abstract class UIPanel : MonoBehaviour
+public abstract class UIPanel : VFXLevelEventHandler
 {
     [SerializeField] protected UIDocument display;
     public abstract bool SetData<T>(T data);    

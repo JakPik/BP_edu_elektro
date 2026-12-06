@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.UIElements;
 
-public class DoorSignPanel: MonoBehaviour
+public class DoorSignPanel: VFXLevelEventHandler
 {
     [SerializeField] private UIDocument _uiDocument;
     [SerializeField] private string _labelText;
@@ -12,7 +12,19 @@ public class DoorSignPanel: MonoBehaviour
     private Label _label;
     private VisualElement _panel;
     private VisualElement _hologramEffect;
-    private float _defaultPanelAlpha;
+
+    protected override void SetHighVFX()
+    {
+        _hologramEffect.style.display = DisplayStyle.Flex;
+        SetPanelsAlpha(true, _panel);
+    }
+
+    protected override void SetLowVFX()
+    {
+        _hologramEffect.style.display = DisplayStyle.None;
+        SetPanelsAlpha(false, _panel);
+    }
+
     private void Awake() {
         _panel = _uiDocument.rootVisualElement.Q<VisualElement>("Panel");
         _label = _uiDocument.rootVisualElement.Q<Label>("Label");
@@ -22,15 +34,6 @@ public class DoorSignPanel: MonoBehaviour
     }
 
     private void Start() {
-        if(PersistanceManager.IsLowVFXEnabled())
-        {
-            _hologramEffect.style.display = DisplayStyle.None;
-            Color panelColor = _panel.resolvedStyle.backgroundColor;
-            _defaultPanelAlpha = panelColor.a;
-            panelColor.a = 1f;
-            _panel.style.backgroundColor = panelColor;
-        }
-
         _panel.RegisterCallback<GeometryChangedEvent>(_ => {
             float width = _panel.resolvedStyle.width;
            /* if(width > 160)

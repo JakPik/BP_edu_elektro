@@ -61192,6 +61192,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4cc314e4ec117fd4f8b63aa567e4f82f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ConditionalValidationUIPanel
+  _vfxLevelChangeChannel: {fileID: 11400000, guid: 8f53094757e46b042a2b4030e50db7f8, type: 2}
   display: {fileID: 5973781577748143108}
   _lockedStateLabel: "Zam\u010Deny"
   _unlockedStateLabel: "Odem\u010Deny"

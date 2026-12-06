@@ -182,6 +182,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cac636d030743d941b32181c79fee1f1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InteractiveDoorUIPanel
+  _vfxLevelChangeChannel: {fileID: 11400000, guid: 8f53094757e46b042a2b4030e50db7f8, type: 2}
   display: {fileID: 896645484981670176}
   _roomID: 0
   _uIButton:
@@ -461,6 +462,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cac636d030743d941b32181c79fee1f1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InteractiveDoorUIPanel
+  _vfxLevelChangeChannel: {fileID: 11400000, guid: 8f53094757e46b042a2b4030e50db7f8, type: 2}
   display: {fileID: 670856467516780683}
   _roomID: 0
   _uIButton:

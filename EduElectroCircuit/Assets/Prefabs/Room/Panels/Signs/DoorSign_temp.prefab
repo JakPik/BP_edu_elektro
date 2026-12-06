@@ -251,6 +251,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 79df0bf63a9937b4889f8bf99d3cf26e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DoorSignPanel
+  _vfxLevelChangeChannel: {fileID: 11400000, guid: 8f53094757e46b042a2b4030e50db7f8, type: 2}
   _uiDocument: {fileID: 4984110321978835365}
   _labelText: 
   _labelStyle: 3

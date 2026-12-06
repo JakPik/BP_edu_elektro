@@ -34,18 +34,6 @@ public class Capacitor : CircuitComponent
         _componentPropertyPanel.SetData(data, "Kondenzátor");
     }
 
-    protected override void SendData(INodeInteraction node, bool placed = true)
-    {
-        if (placed)
-        {
-            node?.SetComponentData(_capacitorData, this.gameObject);
-        }
-        else
-        {
-            node?.SetComponentData(null, this.gameObject);
-        }
-    }
-
     public override void SetData(ComponentControlState controlState, ComplexFloat voltage, ComplexFloat current, ComplexFloat R, bool isDC)
     {
         if(isDC && !_capacitorChargingStarted && controlState == ComponentControlState.ACTIVE)
@@ -58,7 +46,6 @@ public class Capacitor : CircuitComponent
             if(_DC_CapacitorRoutine != null) StopCoroutine(_DC_CapacitorRoutine);
             _capacitorData.UpdatChargingResistance(new ComplexFloat(), false);
             _capacitorChargingStarted = false;
-            //SendData(nodeInteraction);
         }
     }
     private IEnumerator StartCapacitorCharging()

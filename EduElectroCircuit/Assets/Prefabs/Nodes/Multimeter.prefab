@@ -130,8 +130,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 40b36cbe942f3c2458a89f86a3dae21a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MeterUIPanel
+  _vfxLevelChangeChannel: {fileID: 11400000, guid: 8f53094757e46b042a2b4030e50db7f8, type: 2}
   display: {fileID: 4336773555800989740}
-  node: {fileID: 0}
 --- !u!1 &6459992559686308522
 GameObject:
   m_ObjectHideFlags: 0

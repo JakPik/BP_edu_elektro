@@ -35,18 +35,6 @@ public class Inductor : CircuitComponent
         _componentPropertyPanel.SetData(data, "Cívka");
     }
 
-    protected override void SendData(INodeInteraction node, bool placed = true)
-    {
-        if (placed)
-        {
-            node?.SetComponentData(_inductorData, this.gameObject);
-        }
-        else
-        {
-            node?.SetComponentData(null, this.gameObject);
-        }
-    }
-
     public override void SetData(ComponentControlState controlState, ComplexFloat voltage, ComplexFloat current, ComplexFloat R, bool isDC)
     {
         if(!isDC && controlState == ComponentControlState.ACTIVE)
