@@ -61,19 +61,11 @@ public class RoomControl: MonoBehaviour
         lightbulbs = RoomDataManager.LoadComponentSetUp<Lightbulb, LightbulbDTO>(roomConfigurationDTO.lightbulbs, componentsContainer);
         capacitors = RoomDataManager.LoadComponentSetUp<Capacitor, CapacitorDTO>(roomConfigurationDTO.capacitors, componentsContainer);
         inductors = RoomDataManager.LoadComponentSetUp<Inductor, InductorDTO>(roomConfigurationDTO.inductors, componentsContainer);
-    }
-
-   /* private void ClearComponents()
-    {
-        foreach(Resistor resistor in resistors)
-        {
-            resistor.Des();            
-        }
         foreach(Lightbulb lightbulb in lightbulbs)
         {
-            lightbulb.SaveCurrentState();
+            lightbulb.SetData(ComponentControlState.REPAIR, new ComplexFloat(),new ComplexFloat(),new ComplexFloat(), false);    
         }
-    }*/
+    }
 
     public void ReloadComponets(bool circuitActive)
     {
@@ -129,24 +121,6 @@ public class RoomControl: MonoBehaviour
         RoomDataManager.SaveComponentsCurrentState(lightbulbs);
         RoomDataManager.SaveComponentsCurrentState(capacitors);
         RoomDataManager.SaveComponentsCurrentState(inductors);
-        
-        
-        /*foreach(Resistor resistor in resistors)
-        {
-            resistor.SaveCurrentState();            
-        }
-        foreach(Lightbulb lightbulb in lightbulbs)
-        {
-            lightbulb.SaveCurrentState();
-        }
-        foreach(Capacitor capacitor in capacitors)
-        {
-            capacitor.SaveCurrentState();            
-        }
-        foreach(Inductor inductor in inductors)
-        {
-            inductor.SaveCurrentState();
-        }*/
     }
 
     public void UpdateGradeValues(int numberOfActivations, int numberOfReloads)

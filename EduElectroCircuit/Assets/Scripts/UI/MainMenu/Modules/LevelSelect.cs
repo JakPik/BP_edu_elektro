@@ -127,7 +127,7 @@ public class LevelSelect
 
     private void OnLevelStart()
     {
-        PersistanceManager.SetLoadLevel(_selectedLevel, Enum.Parse<LevelDifficulty>(_difficultyField.value));
+        PersistanceManager.SetLevelToLoad(_selectedLevel, Enum.Parse<LevelDifficulty>(_difficultyField.value));
         _mainMenuControl.Transition(MainMenuTransitions.TO_GAME);
     }
 
@@ -164,17 +164,17 @@ public class LevelSelect
             int index = i;
             lv_num.text = "Lv." + index.ToString();
             lv_name.text = _levelData[i].LevelStaticData.LevelName;
-            lv_lock.image = _levelData[i].LevelStaticData.Locked? _lockLocked: _lockUnlocked;
+            lv_lock.image = _levelData[i].LevelStaticData.LevelStateFlags.locked? _lockLocked: _lockUnlocked;
 
             button.RemoveFromClassList("levelTabButton_silver");
 
-            if(_levelData[i].LevelStaticData.Locked)
+            if(_levelData[i].LevelStaticData.LevelStateFlags.locked)
             {
                 button.AddToClassList("levelTabButton_locked");
             }
             else
             {
-                if(_levelData[i].LevelStaticData.FullComplete)
+                if(_levelData[i].LevelStaticData.LevelStateFlags.fullComplete)
                 {
                     button.AddToClassList("levelTabButton_gold");
                 }
@@ -201,7 +201,7 @@ public class LevelSelect
 
     private void OnLevelTabClicked(int index, Button button)
     {
-        if(_levelData[index].LevelStaticData.Locked || button == _selectedButton) return;
+        if(_levelData[index].LevelStaticData.LevelStateFlags.locked || button == _selectedButton) return;
         button.AddToClassList("selected");
         _selectedButton.RemoveFromClassList("selected");
         _selectedButton = button;
@@ -219,10 +219,10 @@ public class LevelSelect
         _levelName.text = levelData.LevelStaticData.LevelName;
         _difficultyField.value = LevelDifficulty.EASY.ToString();
 
-        _levelDetailFrame.style.backgroundImage = levelData.LevelDynamicData.FullComplete? _levelFrameGold : _levelFrameNormal;
+        _levelDetailFrame.style.backgroundImage = levelData.LevelStaticData.LevelStateFlags.fullComplete? _levelFrameGold : _levelFrameNormal;
 
         _levelGrade.text = EvaluationGradeExtensions.ToDisplayString(levelData.LevelDynamicData.LevelGrade);
-        _levelGrade.style.backgroundImage = levelData.LevelDynamicData.FullComplete? _levelGradeGold : _levelGradeNormal;
+        _levelGrade.style.backgroundImage = levelData.LevelStaticData.LevelStateFlags.fullComplete? _levelGradeGold : _levelGradeNormal;
         LoadDifficultyDetail(_easyPanel, levelData.LevelDynamicData.BestEasyDifficultyScrore);
         LoadDifficultyDetail(_normalPanel, levelData.LevelDynamicData.BestNormalDifficultyScore);
         LoadDifficultyDetail(_hardPanel, levelData.LevelDynamicData.BestHardDifficultyScore);

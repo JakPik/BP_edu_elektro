@@ -20,6 +20,7 @@ public class Door_single : DoorControl
     }
     public override IEnumerator OpenDoor()
     {
+        _audioPlayer.PlaySound(_doorOpenKey);
         while (_door.transform.position.y < OPEN_HEIGHT)
         {
             _door.transform.localPosition += new Vector3(0.0f, _animSpeed * Time.deltaTime, 0.0f);
@@ -31,6 +32,7 @@ public class Door_single : DoorControl
 
     public override IEnumerator CloseDoor()
     {
+        if(_door.transform.position.y > CLOSED_HEIGHT) _audioPlayer.PlaySound(_doorCloseKey);
         while (_door.transform.position.y > CLOSED_HEIGHT)
         {
             _door.transform.localPosition += new Vector3(0.0f, -_animSpeed * Time.deltaTime, 0.0f);

@@ -1454,7 +1454,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8776816741680114568, guid: 1c922318497034f4698bf723d336836c, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -10
+      value: -15
       objectReference: {fileID: 0}
     - target: {fileID: 8776816741680114568, guid: 1c922318497034f4698bf723d336836c, type: 3}
       propertyPath: m_LocalPosition.y
@@ -6552,6 +6552,22 @@ PrefabInstance:
         dosa\u017Een\xED \u017E\xE1rovka praskne. Proto je nutn\xE9 p\u0159em\xFD\u0161let
         o nap\u011Bt\xED v cel\xE9m obvodu."
       objectReference: {fileID: 0}
+    - target: {fileID: 4043663321572822023, guid: e5cb894113e77504b85a42ab6ad48bb5, type: 3}
+      propertyPath: _easyDifficultyData.textTop
+      value: "Nyn\xED si p\u0159edstav\xEDme \u017E\xE1rovku. Na rozd\xEDl od rezistoru
+        m\xE1 n\u011Bkolik d\u016Fle\u017Eit\xFDch parametr\u016F:\nOdpor, Pracovn\xED
+        nap\u011Bt\xED, Maxim\xE1ln\xED nap\u011Bt\xED. "
+      objectReference: {fileID: 0}
+    - target: {fileID: 4043663321572822023, guid: e5cb894113e77504b85a42ab6ad48bb5, type: 3}
+      propertyPath: _easyDifficultyData.textBottom
+      value: "Maxim\xE1ln\xED nap\u011Bt\xED ud\xE1v\xE1 hranici, p\u0159i jej\xEDm\u017E
+        dosa\u017Een\xED \u017E\xE1rovka praskne. Proto je nutn\xE9 p\u0159em\xFD\u0161let
+        o nap\u011Bt\xED v cel\xE9m obvodu."
+      objectReference: {fileID: 0}
+    - target: {fileID: 4043663321572822023, guid: e5cb894113e77504b85a42ab6ad48bb5, type: 3}
+      propertyPath: _easyDifficultyData.topLabelStyle
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 5290699525810360688, guid: e5cb894113e77504b85a42ab6ad48bb5, type: 3}
       propertyPath: m_LocalPosition.x
       value: -2.5
@@ -9346,7 +9362,7 @@ PrefabInstance:
       objectReference: {fileID: 1554318293}
     - target: {fileID: 2009624158889241516, guid: 5e3d4c8a6424be84c8e73a033186d791, type: 3}
       propertyPath: m_VersionIndex
-      value: 1865
+      value: 1886
       objectReference: {fileID: 0}
     - target: {fileID: 2128510455454030700, guid: 5e3d4c8a6424be84c8e73a033186d791, type: 3}
       propertyPath: m_Mesh
@@ -9406,7 +9422,7 @@ PrefabInstance:
       objectReference: {fileID: 1162823648}
     - target: {fileID: 5222714207901178511, guid: 5e3d4c8a6424be84c8e73a033186d791, type: 3}
       propertyPath: m_VersionIndex
-      value: 936
+      value: 957
       objectReference: {fileID: 0}
     - target: {fileID: 6282628194053547205, guid: 5e3d4c8a6424be84c8e73a033186d791, type: 3}
       propertyPath: m_Mesh
@@ -11740,6 +11756,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4782256649004484023, guid: bc5d99e7a67e65246a65bddf68ea7806, type: 3}
       propertyPath: _bottomLabelStyle
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4782256649004484023, guid: bc5d99e7a67e65246a65bddf68ea7806, type: 3}
+      propertyPath: _easyDifficultyData.textTop
+      value: " ! Upozorn\u011Bn\xED !"
+      objectReference: {fileID: 0}
+    - target: {fileID: 4782256649004484023, guid: bc5d99e7a67e65246a65bddf68ea7806, type: 3}
+      propertyPath: _easyDifficultyData.textBottom
+      value: "V t\xE9to m\xEDstnosti vedou kabely skrz st\u011Bny z vedlej\u0161\xED
+        m\xEDstnosti."
+      objectReference: {fileID: 0}
+    - target: {fileID: 4782256649004484023, guid: bc5d99e7a67e65246a65bddf68ea7806, type: 3}
+      propertyPath: _easyDifficultyData.bottomLabelStyle
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 7605340713007128683, guid: bc5d99e7a67e65246a65bddf68ea7806, type: 3}
@@ -27891,7 +27920,7 @@ PrefabInstance:
       objectReference: {fileID: 1808327628}
     - target: {fileID: 2954979578958686272, guid: 89969badac35ffa4dbd18aa18c1aaecc, type: 3}
       propertyPath: m_VersionIndex
-      value: 962
+      value: 998
       objectReference: {fileID: 0}
     - target: {fileID: 3288273061353656329, guid: 89969badac35ffa4dbd18aa18c1aaecc, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
@@ -27975,7 +28004,7 @@ PrefabInstance:
       objectReference: {fileID: 1549615499}
     - target: {fileID: 7859530484448448068, guid: 89969badac35ffa4dbd18aa18c1aaecc, type: 3}
       propertyPath: m_VersionIndex
-      value: 874
+      value: 910
       objectReference: {fileID: 0}
     - target: {fileID: 8359041169813567027, guid: 89969badac35ffa4dbd18aa18c1aaecc, type: 3}
       propertyPath: m_IsActive

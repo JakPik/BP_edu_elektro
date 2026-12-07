@@ -5,8 +5,6 @@ public class LevelStaticDTO
     public string loadSceneID;
     public string nextSceneID;
     public string imagePath;
-    public bool locked;
-    public bool fullComplete;
 
     public LevelStaticData DTO_ToLevelStaticData()
     {
@@ -14,9 +12,7 @@ public class LevelStaticDTO
             levelName,
             loadSceneID,
             TextureResourceManager.LoadTextureResource(imagePath),
-            nextSceneID,
-            locked,
-            fullComplete
+            nextSceneID
         );
     }
 }

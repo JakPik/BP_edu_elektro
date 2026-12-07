@@ -4,30 +4,24 @@ public class LevelDynamicData
     public bool RoomsGradeImproved {get; private set;}
     public bool DifficultyGradeImproved {get; private set;}
 
-    public bool FullComplete {get; private set;}
-    public bool Locked {get; private set;}
     public EvaluationGrade LevelGrade {get; private set;}
     public DifficultyData BestEasyDifficultyScrore {get; private set;}
     public DifficultyData BestNormalDifficultyScore {get; private set;}
     public DifficultyData BestHardDifficultyScore {get; private set;}
 
     public LevelDynamicData(
-        bool fullComplete,
-        bool locked,
         EvaluationGrade levelGrade,
         DifficultyData bestEasyDifficultyScrore,
         DifficultyData bestNormalDifficultyScore,
         DifficultyData bestHardDifficultyScore
     ) {
-        FullComplete = fullComplete;
-        Locked = locked;
         LevelGrade = levelGrade;
         BestEasyDifficultyScrore = bestEasyDifficultyScrore;
         BestNormalDifficultyScore = bestNormalDifficultyScore;
         BestHardDifficultyScore = bestHardDifficultyScore;
     }
 
-    public void UpdateLevelData(LevelDifficulty levelDifficulty, DifficultyData currentLevelData, string dataID)
+    public void UpdateLevelData(LevelDifficulty levelDifficulty, DifficultyData currentLevelData, string dataID, bool fullComplete)
     {
         switch(levelDifficulty)
         {
@@ -47,12 +41,11 @@ public class LevelDynamicData
             BestHardDifficultyScore.DifficultyGrade
         };
         LevelGrade = LevelEvaluation.GetGradeAverage(difficultyGrades);
-        if(LevelGrade == EvaluationGrade.S && !FullComplete)
+        if(LevelGrade == EvaluationGrade.S && !fullComplete)
         {
-            FullComplete = true;
-            LevelStaticDTO levelStaticDTO = JsonManager.LoadLevelStaticData(dataID);
-            levelStaticDTO.fullComplete = true;
-            JsonManager.SaveLevelStaticData(levelStaticDTO, dataID);
+            LevelStateFlagsDTO levelStateFlags = JsonManager.LoadLevelStateFlags(dataID);
+            levelStateFlags.fullComplete = true;
+            JsonManager.SaveLevelStateFlags(levelStateFlags, dataID);
         }
 
         JsonManager.SaveLevelPersistenceData(

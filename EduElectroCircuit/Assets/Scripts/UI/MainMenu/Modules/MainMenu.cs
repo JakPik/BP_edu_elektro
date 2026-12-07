@@ -32,6 +32,7 @@ public class MainMenu
         _playButton.clicked += OnPlayButtonClicked;
         _quitButton.clicked += OnQuitButtonClicked;
         _levelSelectButton.clicked += OnLevelSelectClicked;
+
     }
 
    private void OnPlayButtonClicked()

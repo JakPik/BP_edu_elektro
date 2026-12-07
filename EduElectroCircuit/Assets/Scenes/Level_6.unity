@@ -721,6 +721,17 @@ PrefabInstance:
       propertyPath: _topLabelStyle
       value: 3
       objectReference: {fileID: 0}
+    - target: {fileID: 4782256649004484023, guid: bc5d99e7a67e65246a65bddf68ea7806, type: 3}
+      propertyPath: _easyDifficultyData.textTop
+      value: "Vynech\xE1n\xED kondenz\xE1toru p\u0159i anal\xFDze ust\xE1len\xE9ho
+        stavu m\u016F\u017Eeme pova\u017Eovat za p\u0159\xEDpustn\xE9.\n\nJe tomu
+        tak proto, \u017Ee nabit\xFD kondenz\xE1tor se v obvodu se stejnosm\u011Brn\xFDm
+        proudem (DC) chov\xE1 jako rozpojen\xFD obvod."
+      objectReference: {fileID: 0}
+    - target: {fileID: 4782256649004484023, guid: bc5d99e7a67e65246a65bddf68ea7806, type: 3}
+      propertyPath: _easyDifficultyData.topLabelStyle
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 5434535439725211111, guid: bc5d99e7a67e65246a65bddf68ea7806, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.8
@@ -2702,6 +2713,20 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4782256649004484023, guid: bc5d99e7a67e65246a65bddf68ea7806, type: 3}
       propertyPath: _topLabelStyle
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 4782256649004484023, guid: bc5d99e7a67e65246a65bddf68ea7806, type: 3}
+      propertyPath: _easyDifficultyData.textTop
+      value: "Jak si m\u016F\u017Eete v\u0161imnout, b\u011Bhem nab\xEDjen\xED kondenz\xE1toru
+        se m\u011Bn\xED nejen proud, kter\xFD j\xEDm prot\xE9k\xE1, ale tak\xE9 rozlo\u017Een\xED
+        nap\u011Bt\xED v cel\xE9m obvodu.\n\nV ust\xE1len\xE9m stavu, kdy je kondenz\xE1tor
+        pln\u011B nabit\xFD, ji\u017E jeho v\u011Btv\xED neprot\xE9k\xE1 \u017E\xE1dn\xFD
+        proud.\n\nNap\u011Bt\xED na ostatn\xEDch sou\u010D\xE1stk\xE1ch se proto
+        ust\xE1l\xED na hodnot\xE1ch, kter\xE9 odpov\xEDdaj\xED stavu obvodu, jako
+        by byl kondenz\xE1tor odpojen."
+      objectReference: {fileID: 0}
+    - target: {fileID: 4782256649004484023, guid: bc5d99e7a67e65246a65bddf68ea7806, type: 3}
+      propertyPath: _easyDifficultyData.topLabelStyle
       value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 5434535439725211111, guid: bc5d99e7a67e65246a65bddf68ea7806, type: 3}
@@ -34133,6 +34158,20 @@ PrefabInstance:
       propertyPath: _topLabelStyle
       value: 3
       objectReference: {fileID: 0}
+    - target: {fileID: 4782256649004484023, guid: bc5d99e7a67e65246a65bddf68ea7806, type: 3}
+      propertyPath: _easyDifficultyData.textTop
+      value: "Jak si m\u016F\u017Eete v\u0161imnout, v ust\xE1len\xE9m stavu se ide\xE1ln\xED
+        c\xEDvka chov\xE1 jako vodi\u010D.\nNem\xE1 \u017E\xE1dn\xFD \u010Dinn\xFD
+        odpor, a proto je nap\u011Bt\xED na jej\xEDch svork\xE1ch rovno 0 V.\n\nD\xEDky
+        t\xE9to vlastnosti m\u016F\u017Eeme c\xEDvku v ust\xE1len\xE9m DC obvodu
+        nahradit zkratem. Jej\xED p\u0159\xEDtomnost tak m\u016F\u017Eeme p\u0159i
+        anal\xFDze obvodu zanedbat a nahradit ji p\u0159\xEDm\xFDm propojen\xEDm
+        jej\xEDch svorek."
+      objectReference: {fileID: 0}
+    - target: {fileID: 4782256649004484023, guid: bc5d99e7a67e65246a65bddf68ea7806, type: 3}
+      propertyPath: _easyDifficultyData.topLabelStyle
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 5434535439725211111, guid: bc5d99e7a67e65246a65bddf68ea7806, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.8
@@ -55162,6 +55201,20 @@ PrefabInstance:
       propertyPath: _topLabelStyle
       value: 3
       objectReference: {fileID: 0}
+    - target: {fileID: 4782256649004484023, guid: bc5d99e7a67e65246a65bddf68ea7806, type: 3}
+      propertyPath: _easyDifficultyData.textTop
+      value: "V t\xE9to m\xEDstnosti si uk\xE1\u017Eeme chov\xE1n\xED c\xEDvky v
+        obvodu se stejnosm\u011Brn\xFDm proudem (DC)."
+      objectReference: {fileID: 0}
+    - target: {fileID: 4782256649004484023, guid: bc5d99e7a67e65246a65bddf68ea7806, type: 3}
+      propertyPath: _easyDifficultyData.textBottom
+      value: "Pro n\xE1zornost je c\xEDvka pevn\u011B p\u0159ipojena k p\u0159\xEDpojn\xE9
+        desce. Nelze ji tedy odpojit ani odstranit z obvodu."
+      objectReference: {fileID: 0}
+    - target: {fileID: 4782256649004484023, guid: bc5d99e7a67e65246a65bddf68ea7806, type: 3}
+      propertyPath: _easyDifficultyData.topLabelStyle
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 5434535439725211111, guid: bc5d99e7a67e65246a65bddf68ea7806, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.8
@@ -57925,6 +57978,20 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4782256649004484023, guid: bc5d99e7a67e65246a65bddf68ea7806, type: 3}
       propertyPath: _topLabelStyle
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 4782256649004484023, guid: bc5d99e7a67e65246a65bddf68ea7806, type: 3}
+      propertyPath: _easyDifficultyData.textTop
+      value: "V t\xE9to m\xEDstnosti si uk\xE1\u017Eeme chov\xE1n\xED kondenz\xE1toru
+        v obvodu se stejnosm\u011Brn\xFDm proudem (DC)."
+      objectReference: {fileID: 0}
+    - target: {fileID: 4782256649004484023, guid: bc5d99e7a67e65246a65bddf68ea7806, type: 3}
+      propertyPath: _easyDifficultyData.textBottom
+      value: "Pro n\xE1zornost je kondenz\xE1tor pevn\u011B p\u0159ipojen k p\u0159\xEDpojn\xE9
+        desce. Nelze jej tedy odpojit ani odstranit z obvodu."
+      objectReference: {fileID: 0}
+    - target: {fileID: 4782256649004484023, guid: bc5d99e7a67e65246a65bddf68ea7806, type: 3}
+      propertyPath: _easyDifficultyData.topLabelStyle
       value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 5434535439725211111, guid: bc5d99e7a67e65246a65bddf68ea7806, type: 3}

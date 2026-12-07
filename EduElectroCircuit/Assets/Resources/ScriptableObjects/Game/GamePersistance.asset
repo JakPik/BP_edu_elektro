@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: GamePersistance
   m_EditorClassIdentifier: Assembly-CSharp::GamePersistanceSO
   _mainMenu: MainMenu
-  _nextLevelSceneID: Level_1
+  _latestUnlockedLevelID: 
   _LevelDifficulty: 0
-  _lowVFXEnabled: 0
+  _lowVFXEnabled: 1

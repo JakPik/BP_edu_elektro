@@ -24,7 +24,10 @@ public class Lightbulb : CircuitComponent
     [SerializeField] private Color ON_33P;
     [SerializeField] private Color ON_66P;
     [SerializeField] private Color ON_MAX;
-    [SerializeField] private AudioSource _audioSource;
+
+    [Header("Audio refferences")]
+    [SerializeField] private AudioPlayer _audioPlayer;
+    [SerializeField] private string _breakingGlassKey;
     private Vector3[] shardPositions;
     private Quaternion[] shardRotations;
     private MaterialPropertyBlock propertyBlock;
@@ -77,7 +80,7 @@ public class Lightbulb : CircuitComponent
         TurnLightOFF();
 
         meshFilter.mesh = broken_base;
-        _audioSource.Play();
+        _audioPlayer.PlaySound(_breakingGlassKey);
         
         SendData(nodeInteraction, false);
     }

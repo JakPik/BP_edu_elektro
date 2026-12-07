@@ -5,14 +5,12 @@ public class InfoWallPanel: VFXLevelEventHandler
 {
     [SerializeField] private UIDocument _uiDocument;
 
-    [TextArea]
-    [SerializeField] private string _textTop;
-    [SerializeField] private LabelStyles _topLabelStyle;
+    [SerializeField] private InfoPanelData _easyDifficultyData;
+    [SerializeField] private InfoPanelData _normalDifficultyData;
 
-    [TextArea]
-    [SerializeField] private string _textBottom;
-    [SerializeField] private LabelStyles _bottomLabelStyle;
-    [SerializeField] private Texture2D _panelImage;
+    [SerializeField] private InfoPanelData _hardDifficultyData;
+
+    private InfoPanelData _curData;
 
     private Image _image;
     private Label _labelTop;
@@ -22,14 +20,22 @@ public class InfoWallPanel: VFXLevelEventHandler
     private VisualElement _panel;
 
     private void Awake() {
+        _panel = _uiDocument.rootVisualElement.Q<VisualElement>("Display");
+        _image = _uiDocument.rootVisualElement.Q<Image>("Image");
+        _labelTop = _uiDocument.rootVisualElement.Q<Label>("Label_top");
+        _labelBottom = _uiDocument.rootVisualElement.Q<Label>("Label_bottom");
+        _hologramEffect = _uiDocument.rootVisualElement.Q<VisualElement>("HologramEffect");
+    }
+
+    private void Start() {
         UpdateUI();
     }
 
     public void UpdateTextBottom(string text, LabelStyles labelStyle)
     {
-        _textBottom = text;
-        _labelBottom.text = _textBottom;
-        if(_textBottom == "")
+        _curData.textBottom = text;
+        _labelBottom.text = _curData.textBottom;
+        if(_curData.textBottom == "")
         {
             _labelBottom.style.display = DisplayStyle.None;
         }
@@ -43,30 +49,38 @@ public class InfoWallPanel: VFXLevelEventHandler
     [ContextMenu("Update UI")]
     public void UpdateUI()
     {
-        _panel = _uiDocument.rootVisualElement.Q<VisualElement>("Display");
-        _image = _uiDocument.rootVisualElement.Q<Image>("Image");
-        _labelTop = _uiDocument.rootVisualElement.Q<Label>("Label_top");
-        _labelBottom = _uiDocument.rootVisualElement.Q<Label>("Label_bottom");
-        _hologramEffect = _uiDocument.rootVisualElement.Q<VisualElement>("HologramEffect");
-        _labelBottom.text = _textBottom;
-        _labelTop.text = _textTop;
-        if(_panelImage == null)
+        switch(PersistanceManager.GetLevelDifficulty())
+        {
+            case LevelDifficulty.EASY:
+                _curData = _easyDifficultyData;
+            break;
+            case LevelDifficulty.NORMAL:
+                _curData = _normalDifficultyData;
+            break;
+            case LevelDifficulty.HARD:
+                _curData = _hardDifficultyData;
+            break;
+        }
+
+        _labelBottom.text = _curData.textBottom;
+        _labelTop.text = _curData.textTop;
+        if(_curData.panelImage == null)
         {
             _image.style.display = DisplayStyle.None;
         }
         else
         {
-            _image.image = _panelImage;
+            _image.image = _curData.panelImage;
         }
-        if(_textBottom == "")
+        if(_curData.textBottom == "")
         {
             _labelBottom.style.display = DisplayStyle.None;
         }
         else
         {
-            UIStyleControler.StyleLabel(_labelBottom, _bottomLabelStyle);
+            UIStyleControler.StyleLabel(_labelBottom, _curData.bottomLabelStyle);
         }
-        UIStyleControler.StyleLabel(_labelTop, _topLabelStyle);
+        UIStyleControler.StyleLabel(_labelTop, _curData.topLabelStyle);
     }
 
     protected override void SetHighVFX()

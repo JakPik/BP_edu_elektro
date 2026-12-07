@@ -16,8 +16,6 @@ public class MainMenuUIControl : MonoBehaviour
     [SerializeField] private UIDocument uiDocument;
     [SerializeField] private string mainGameSceneName = "DemoScene";
 
-    
-
     [SerializeField] private LevelSelect _levelSelect;
     [SerializeField] private MainMenu _mainMenu;
 
@@ -25,14 +23,35 @@ public class MainMenuUIControl : MonoBehaviour
     private void Awake() {
         _fadePanel = uiDocument.rootVisualElement.Q<VisualElement>("FadeScreen");
 
+        if(!JsonManager.GetDirectoryStateFlagsExists())
+        {
+            FirstGameLoad();
+        }
+
         _levelSelect.InitLevelSelect(uiDocument.rootVisualElement.Q<VisualElement>("LevelSelectContainer"), this);
         _mainMenu.InitMainMenu(uiDocument.rootVisualElement.Q<VisualElement>("MainMenuContainer"), this);
 
-        StartCoroutine(FadeOut());
-        
+        PersistanceManager.InitPersistance();
+
         _levelSelect.PopulateLevelSelect();
 
-        PersistanceManager.InitPersistance();
+        StartCoroutine(FadeOut());
+    }
+
+    private void FirstGameLoad()
+    {
+        List<LevelStaticDTO> levelStaticDTOs = JsonManager.LoadLevelsStaticData();
+        bool first = true;
+        foreach(LevelStaticDTO levelStaticDTO in levelStaticDTOs)
+        {
+            if(first)
+            {
+                JsonManager.SaveLevelStateFlags(new LevelStateFlagsDTO(false), levelStaticDTO.loadSceneID);
+                first = false;
+                continue;
+            }
+            JsonManager.SaveLevelStateFlags(new LevelStateFlagsDTO(), levelStaticDTO.loadSceneID);
+        }
     }
 
     public void Transition(MainMenuTransitions transition)
@@ -80,22 +99,5 @@ public class MainMenuUIControl : MonoBehaviour
         _fadePanel.RemoveFromClassList("fade-in");
     }
 
-    [ContextMenu("ClearGameData")]
-    public void ClearGameData()
-    {
-        List<LevelStaticDTO> levelStaticDTOs = JsonManager.LoadLevelsStaticData();
-        LevelDynamicDTO levelDynamicDTO = new LevelDynamicDTO(true);
-        bool first = true;
-        foreach(LevelStaticDTO levelStaticDTO in levelStaticDTOs)
-        {
-            Logger.LogUI(this, levelStaticDTO.loadSceneID + " Is being cleared", LogType.INFO);
-            if(first)
-            {
-                JsonManager.SaveLevelPersistenceData(new LevelDynamicDTO(false), levelStaticDTO.loadSceneID);
-                first = false;
-                continue;
-            }
-            JsonManager.SaveLevelPersistenceData(levelDynamicDTO, levelStaticDTO.loadSceneID);
-        }
-    }
+
 }

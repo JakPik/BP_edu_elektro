@@ -11472,6 +11472,22 @@ PrefabInstance:
         pro v\xFDpo\u010Dty v AC obvodech vyu\u017E\xEDv\xE1na p\u0159ibli\u017En\xE1
         hodnota - 2\u03C0 \u2248 6,25."
       objectReference: {fileID: 0}
+    - target: {fileID: 4043663321572822023, guid: e5cb894113e77504b85a42ab6ad48bb5, type: 3}
+      propertyPath: _easyDifficultyData.textTop
+      value: "V t\xE9to m\xEDstnosti si uk\xE1\u017Eeme jak pracovat s c\xEDvkou
+        v AC obvodu.\nD\u016Fle\u017Eit\xE9 pro n\xE1s budou parametry zdroje a c\xEDvky,
+        p\u0159esn\u011Bji frekvence zdroje a induktance c\xEDvky."
+      objectReference: {fileID: 0}
+    - target: {fileID: 4043663321572822023, guid: e5cb894113e77504b85a42ab6ad48bb5, type: 3}
+      propertyPath: _easyDifficultyData.textBottom
+      value: "D\u016Fle\u017Eit\xE9 upozorn\u011Bn\xED: V r\xE1mci t\xE9to hry je
+        pro v\xFDpo\u010Dty v AC obvodech vyu\u017E\xEDv\xE1na p\u0159ibli\u017En\xE1
+        hodnota - 2\u03C0 \u2248 6,25."
+      objectReference: {fileID: 0}
+    - target: {fileID: 4043663321572822023, guid: e5cb894113e77504b85a42ab6ad48bb5, type: 3}
+      propertyPath: _easyDifficultyData.topLabelStyle
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 5290699525810360688, guid: e5cb894113e77504b85a42ab6ad48bb5, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.94
@@ -12665,6 +12681,27 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4043663321572822023, guid: e5cb894113e77504b85a42ab6ad48bb5, type: 3}
       propertyPath: _bottomLabelStyle
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 4043663321572822023, guid: e5cb894113e77504b85a42ab6ad48bb5, type: 3}
+      propertyPath: _easyDifficultyData.textTop
+      value: "Impedance c\xEDvky ZL se po\u010D\xEDt\xE1 n\xE1sleduj\xEDc\xEDm vztahem:"
+      objectReference: {fileID: 0}
+    - target: {fileID: 4043663321572822023, guid: e5cb894113e77504b85a42ab6ad48bb5, type: 3}
+      propertyPath: _easyDifficultyData.panelImage
+      value: 
+      objectReference: {fileID: 2800000, guid: 7b238909af80a764cb16fdb07566264b, type: 3}
+    - target: {fileID: 4043663321572822023, guid: e5cb894113e77504b85a42ab6ad48bb5, type: 3}
+      propertyPath: _easyDifficultyData.textBottom
+      value: "Ide\xE1ln\xED c\xEDvka m\xE1 impedanci tvo\u0159enou pouze imagin\xE1rn\xED
+        slo\u017Ekou.\n"
+      objectReference: {fileID: 0}
+    - target: {fileID: 4043663321572822023, guid: e5cb894113e77504b85a42ab6ad48bb5, type: 3}
+      propertyPath: _easyDifficultyData.topLabelStyle
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 4043663321572822023, guid: e5cb894113e77504b85a42ab6ad48bb5, type: 3}
+      propertyPath: _easyDifficultyData.bottomLabelStyle
       value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 5290699525810360688, guid: e5cb894113e77504b85a42ab6ad48bb5, type: 3}
@@ -20870,6 +20907,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4782256649004484023, guid: bc5d99e7a67e65246a65bddf68ea7806, type: 3}
       propertyPath: _bottomLabelStyle
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 4782256649004484023, guid: bc5d99e7a67e65246a65bddf68ea7806, type: 3}
+      propertyPath: _easyDifficultyData.textTop
+      value: "Jak si m\u016F\u017Eete v\u0161imnout, f\xE1zory proudu a nap\u011Bt\xED
+        na c\xEDvce sv\xEDraj\xED \xFAhel 90\xB0.\nU c\xEDvky nap\u011B\u0165ov\xFD
+        f\xE1zor p\u0159edb\xEDh\xE1 proudov\xFD f\xE1zor. Tento f\xE1zov\xFD posun
+        90\xB0 plat\xED pro ide\xE1ln\xED c\xEDvku, jej\xED\u017E impedance m\xE1
+        nulovou re\xE1lnou slo\u017Eku.\nNaopak u rezistoru jsou proud a nap\u011Bt\xED
+        ve f\xE1zi, tedy jejich f\xE1zory maj\xED shodn\xFD sm\u011Br."
+      objectReference: {fileID: 0}
+    - target: {fileID: 4782256649004484023, guid: bc5d99e7a67e65246a65bddf68ea7806, type: 3}
+      propertyPath: _easyDifficultyData.topLabelStyle
       value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 5434535439725211111, guid: bc5d99e7a67e65246a65bddf68ea7806, type: 3}

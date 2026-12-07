@@ -47,17 +47,22 @@ public static class JsonManager
         return JsonUtility.FromJson<LevelStaticDTO>(file.text);
     }
 
-    public static List<LevelDynamicDTO> LoadLevelsPersistenceData()
+    public static LevelStateFlagsDTO LoadLevelStateFlags(string dataID)
     {
-        TextAsset[] files = LoadFiles<TextAsset>("Data/SaveFile/LevelPersistenceData");
-        if(files == null) return null;
+        string filePath = Path.Combine(
+        Application.persistentDataPath,
+        "LevelPersistenceData",
+        "StateFlags",
+        dataID +".json"
+        );
+        if (!File.Exists(filePath))
+            return new LevelStateFlagsDTO();
 
-        List<LevelDynamicDTO> levelDynamicDTOs = new List<LevelDynamicDTO>();
-        foreach(TextAsset json in files)
-        {
-            levelDynamicDTOs.Add(JsonUtility.FromJson<LevelDynamicDTO>(json.text));
-        }
-        return levelDynamicDTOs;
+        string json = File.ReadAllText(filePath);
+
+        LevelStateFlagsDTO levelDynamicDTO = JsonUtility.FromJson<LevelStateFlagsDTO>(json);
+
+        return levelDynamicDTO != null ? levelDynamicDTO : new LevelStateFlagsDTO();
     }
 
     public static LevelDynamicDTO LoadLevelPersistenceData(string dataID)
@@ -66,13 +71,15 @@ public static class JsonManager
         Application.persistentDataPath,
         "LevelPersistenceData",
         dataID +".json"
-    );
+        );
         if (!File.Exists(filePath))
             return new LevelDynamicDTO();
 
         string json = File.ReadAllText(filePath);
 
-        return JsonUtility.FromJson<LevelDynamicDTO>(json);
+        LevelDynamicDTO levelDynamicDTO = JsonUtility.FromJson<LevelDynamicDTO>(json);
+
+        return levelDynamicDTO != null ? levelDynamicDTO : new LevelDynamicDTO();
 
 
        /* TextAsset file = LoadFile<TextAsset>("Data/SaveFile/LevelPersistenceData/" + dataID);
@@ -156,10 +163,40 @@ public static class JsonManager
         SaveJson("Data/SaveFile/LevelPersistenceData/", json, dataID, "Level detail for " + dataID + ", successfully saved");*/
     }
 
-    public static void SaveLevelStaticData(LevelStaticDTO levelDetail, string dataID)
+    public static void SaveLevelStateFlags(LevelStateFlagsDTO levelStateFlags, string dataID)
+    {
+        string directory = Path.Combine(
+            Application.persistentDataPath,
+            "LevelPersistenceData",
+            "StateFlags"
+        );
+
+        Directory.CreateDirectory(directory);
+
+        string filePath = Path.Combine(directory, dataID + ".json");
+
+        string json = JsonUtility.ToJson(levelStateFlags, true);
+
+        File.WriteAllText(filePath, json);
+
+       /*string json = JsonUtility.ToJson(levelDetail, true);
+        SaveJson("Data/SaveFile/LevelPersistenceData/", json, dataID, "Level detail for " + dataID + ", successfully saved");*/
+    }
+
+    /*public static void SaveLevelStaticData(LevelStaticDTO levelDetail, string dataID)
     {
         string json = JsonUtility.ToJson(levelDetail, true);
         SaveJson("Data/SaveFile/LevelStaticData/", json, dataID, "Level detail for " + dataID + ", successfully saved");
+    }*/
+
+    public static bool GetDirectoryStateFlagsExists()
+    {
+        string directory = Path.Combine(
+            Application.persistentDataPath,
+            "LevelPersistenceData",
+            "StateFlags"
+        );
+        return Directory.Exists(directory);
     }
 
     private static void SaveJson(string resourcePath, string json, string fileName, string logMessage)

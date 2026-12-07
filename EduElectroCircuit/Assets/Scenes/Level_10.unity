@@ -6278,6 +6278,21 @@ PrefabInstance:
       propertyPath: _bottomLabelStyle
       value: 2
       objectReference: {fileID: 0}
+    - target: {fileID: 4043663321572822023, guid: e5cb894113e77504b85a42ab6ad48bb5, type: 3}
+      propertyPath: _easyDifficultyData.textTop
+      value: "Nyn\xED si uk\xE1\u017Eeme dal\u0161\xED vyu\u017Eit\xED c\xEDvek.\n\nC\xEDvkou,
+        kterou proch\xE1z\xED elektrick\xFD proud, vznik\xE1 magnetick\xE9 pole.
+        Pokud c\xEDvkou proch\xE1z\xED st\u0159\xEDdav\xFD proud, magnetick\xE9 pole
+        se m\u011Bn\xED v \u010Dase.\n\nTato zm\u011Bna m\u016F\u017Ee v bl\xEDzk\xE9
+        druh\xE9 c\xEDvce indukovat elektrick\xE9 nap\u011Bt\xED. Pokud je druh\xE1
+        c\xEDvka zapojena do uzav\u0159en\xE9ho obvodu, za\u010Dne j\xED prot\xE9kat
+        proud.\n\nTohoto jevu, kter\xFD naz\xFDv\xE1me vz\xE1jemn\xE1 indukce, lze
+        vyu\u017E\xEDt dv\u011Bma zp\u016Fsoby:"
+      objectReference: {fileID: 0}
+    - target: {fileID: 4043663321572822023, guid: e5cb894113e77504b85a42ab6ad48bb5, type: 3}
+      propertyPath: _easyDifficultyData.topLabelStyle
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 5290699525810360688, guid: e5cb894113e77504b85a42ab6ad48bb5, type: 3}
       propertyPath: m_LocalPosition.x
       value: 5
@@ -15859,6 +15874,29 @@ PrefabInstance:
       propertyPath: _bottomLabelStyle
       value: 2
       objectReference: {fileID: 0}
+    - target: {fileID: 4043663321572822023, guid: e5cb894113e77504b85a42ab6ad48bb5, type: 3}
+      propertyPath: _easyDifficultyData.textTop
+      value: "Nyn\xED si poj\u010Fme uk\xE1zat transforma\u010Dn\xED vzorec"
+      objectReference: {fileID: 0}
+    - target: {fileID: 4043663321572822023, guid: e5cb894113e77504b85a42ab6ad48bb5, type: 3}
+      propertyPath: _easyDifficultyData.panelImage
+      value: 
+      objectReference: {fileID: 2800000, guid: 3149cbd6684b3c744aa56abb8eee4c26, type: 3}
+    - target: {fileID: 4043663321572822023, guid: e5cb894113e77504b85a42ab6ad48bb5, type: 3}
+      propertyPath: _easyDifficultyData.textBottom
+      value: "N - po\u010Det z\xE1vit\u016F c\xEDvky\nU - nap\u011Bt\xED na c\xEDvce\n\nD\u016Fle\u017Eit\xE1
+        pozn\xE1mka: Indukovan\xE9 nap\u011Bt\xED se v druh\xE9m uzav\u0159en\xE9m
+        obvodu rozd\u011Bl\xED mezi sou\u010D\xE1stky podle jejich jednotliv\xFDch
+        impedanc\xED. "
+      objectReference: {fileID: 0}
+    - target: {fileID: 4043663321572822023, guid: e5cb894113e77504b85a42ab6ad48bb5, type: 3}
+      propertyPath: _easyDifficultyData.topLabelStyle
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 4043663321572822023, guid: e5cb894113e77504b85a42ab6ad48bb5, type: 3}
+      propertyPath: _easyDifficultyData.bottomLabelStyle
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 5290699525810360688, guid: e5cb894113e77504b85a42ab6ad48bb5, type: 3}
       propertyPath: m_LocalPosition.x
       value: -6
@@ -16908,6 +16946,18 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4043663321572822023, guid: e5cb894113e77504b85a42ab6ad48bb5, type: 3}
       propertyPath: _bottomLabelStyle
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4043663321572822023, guid: e5cb894113e77504b85a42ab6ad48bb5, type: 3}
+      propertyPath: _easyDifficultyData.textTop
+      value: "1) C\xEDvky se spole\u010Dn\xFDm j\xE1drem \u2013 magnetick\xE9 pole
+        obou c\xEDvek je vedeno spole\u010Dn\xFDm magnetick\xFDm j\xE1drem, co\u017E
+        umo\u017E\u0148uje \xFA\u010Dinn\xFD p\u0159enos energie.\n\n2) C\xEDvky
+        bez spole\u010Dn\xE9ho j\xE1dra \u2013 c\xEDvky jsou um\xEDst\u011Bny dostate\u010Dn\u011B
+        bl\xEDzko sebe, aby se jejich magnetick\xE1 pole vz\xE1jemn\u011B ovliv\u0148ovala."
+      objectReference: {fileID: 0}
+    - target: {fileID: 4043663321572822023, guid: e5cb894113e77504b85a42ab6ad48bb5, type: 3}
+      propertyPath: _easyDifficultyData.topLabelStyle
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 5290699525810360688, guid: e5cb894113e77504b85a42ab6ad48bb5, type: 3}

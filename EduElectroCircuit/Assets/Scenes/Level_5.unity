@@ -8519,6 +8519,30 @@ PrefabInstance:
       propertyPath: _textTop
       value: "Po\u010Det z\xEDskan\xFDch sou\u010D\xE1stek z labyrintu:"
       objectReference: {fileID: 0}
+    - target: {fileID: 4043663321572822023, guid: e5cb894113e77504b85a42ab6ad48bb5, type: 3}
+      propertyPath: _easyDifficultyData.textTop
+      value: "Po\u010Det z\xEDskan\xFDch sou\u010D\xE1stek z labyrintu:"
+      objectReference: {fileID: 0}
+    - target: {fileID: 4043663321572822023, guid: e5cb894113e77504b85a42ab6ad48bb5, type: 3}
+      propertyPath: _hardDifficultyData.textTop
+      value: "Po\u010Det z\xEDskan\xFDch sou\u010D\xE1stek z labyrintu:"
+      objectReference: {fileID: 0}
+    - target: {fileID: 4043663321572822023, guid: e5cb894113e77504b85a42ab6ad48bb5, type: 3}
+      propertyPath: _normalDifficultyData.textTop
+      value: "Po\u010Det z\xEDskan\xFDch sou\u010D\xE1stek z labyrintu:"
+      objectReference: {fileID: 0}
+    - target: {fileID: 4043663321572822023, guid: e5cb894113e77504b85a42ab6ad48bb5, type: 3}
+      propertyPath: _easyDifficultyData.topLabelStyle
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 4043663321572822023, guid: e5cb894113e77504b85a42ab6ad48bb5, type: 3}
+      propertyPath: _hardDifficultyData.topLabelStyle
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 4043663321572822023, guid: e5cb894113e77504b85a42ab6ad48bb5, type: 3}
+      propertyPath: _normalDifficultyData.topLabelStyle
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 5290699525810360688, guid: e5cb894113e77504b85a42ab6ad48bb5, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.25

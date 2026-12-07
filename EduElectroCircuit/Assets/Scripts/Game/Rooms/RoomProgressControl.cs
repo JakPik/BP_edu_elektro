@@ -11,7 +11,7 @@ public class RoomProgressControl : MonoBehaviour
     [SerializeField] private RoomControl[] rooms;
     public IEnumerator LoadRoomData(int? loadID = null)
     {
-        roomData = RoomJsonManager.LoadJsonFile(SceneManager.GetActiveScene().name, loadID, loadID == null? PersistanceManager.GetLevelDifficulty() : _levelDifficulty);
+        roomData = JsonManager.LoadRoomDTOJson(SceneManager.GetActiveScene().name, loadID, loadID == null? PersistanceManager.GetLevelDifficulty() : _levelDifficulty);
         if(roomData != null)
         {
             int roomLoadId = 0;
@@ -78,7 +78,7 @@ public class RoomProgressControl : MonoBehaviour
             roomData.roomConfigurations[roomSaveId] = room.SaveComponentSetUp();
             roomSaveId++;
         }
-        RoomJsonManager.SaveJsonFile(SceneManager.GetActiveScene().name, roomData, saveID, _levelDifficulty);
+        JsonManager.SaveRoomDTOJson(SceneManager.GetActiveScene().name, roomData, saveID, _levelDifficulty);
     }
 
     public EvaluationGrade[] GetRoomsGrades()

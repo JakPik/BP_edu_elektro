@@ -6,23 +6,19 @@ public class LevelStaticData
     public string LoadSceneID {get; private set;}
     public Texture2D Image {get; private set;}
     public string NextSceneID {get; private set;}
-    public bool Locked {get; private set;}
-    public bool FullComplete {get; private set;}
+    public LevelStateFlagsDTO LevelStateFlags {get; private set;}
 
     public LevelStaticData(
         string levelName,
         string loadSceneID,
         Texture2D image, 
-        string nextSceneID,
-        bool locked,
-        bool fullComplete
+        string nextSceneID
     ) {
         LevelName = levelName;
         LoadSceneID = loadSceneID;
         Image = image;
         NextSceneID = nextSceneID;
-        Locked = locked;
-        FullComplete = fullComplete;
+        LevelStateFlags = JsonManager.LoadLevelStateFlags(LoadSceneID);
     }
 
     public void LoadData()
@@ -33,6 +29,7 @@ public class LevelStaticData
            NextSceneID = levelStaticDTO.nextSceneID;
            LevelName = levelStaticDTO.levelName;
         }
+        LevelStateFlags = JsonManager.LoadLevelStateFlags(LoadSceneID);
     }
 
     public void NewSceneTransition(string loadID)

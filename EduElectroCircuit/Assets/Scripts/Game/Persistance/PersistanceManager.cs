@@ -14,9 +14,9 @@ public static class PersistanceManager
         _gamePersistance = Resources.Load<GamePersistanceSO>("ScriptableObjects/Game/GamePersistance");
     }
 
-    public static void LoadingLevel()
+    public static IEnumerator LoadingLevel()
     {
-        _gamePersistance.LoadingLevel();
+        yield return _gamePersistance.LoadingLevel();
     }
 
     public static bool IsLowVFXEnabled() => _gamePersistance.IsLowVFXEnabled();
@@ -28,14 +28,14 @@ public static class PersistanceManager
 
     public static LevelImprovements GetLevelImprovements() => _gamePersistance.GetLevelImprovements();
 
-    public static void SetLoadLevel(LevelData levelData, LevelDifficulty levelDifficulty)
+    public static void SetLevelToLoad(LevelData levelData, LevelDifficulty levelDifficulty)
     {
-        _gamePersistance.SetLoadLevel(levelData, levelDifficulty);
+        _gamePersistance.SetLevelToLoad(levelData, levelDifficulty);
     }
 
     public static void SetLoadLevel()
     {
-        _gamePersistance.SetLoadLevel();
+        _gamePersistance.SetLatestUnlockedLevelToLoad();
     }
 
     public static string GetLevelIDToLoad()
@@ -45,7 +45,7 @@ public static class PersistanceManager
         {
             _gamePersistance.SetLevelDifficutly(LevelDifficulty.EASY);
         }*/
-        return _gamePersistance.GetCurLevelID();
+        return _gamePersistance.GetLevelIDToLoad();
     }
 
     public static LevelDifficulty GetLevelDifficulty() => _gamePersistance.GetLevelDifficulty();

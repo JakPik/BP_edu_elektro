@@ -74,9 +74,15 @@ public class LevelEndDisplay
 
         _levelGrade.text = EvaluationGradeExtensions.ToDisplayString(levelData.DifficultyGrade);
 
-        PersistanceManager.OnLevelCompletion();
+        _gameUIControl.StartCoroutine(LevelCompletion());
 
         _gameUIControl.StartCoroutine(ShowLevelEndPanel(levelData.Star ,levelImprovements));
+    }
+
+    private IEnumerator LevelCompletion()
+    {
+        PersistanceManager.OnLevelCompletion();
+        yield return null;
     }
 
     private IEnumerator ShowLevelEndPanel(bool fullComplete, LevelImprovements levelImprovements)
@@ -106,5 +112,7 @@ public class LevelEndDisplay
             yield return new WaitForSeconds(0.5f);
             _LevelGradeImprove.RemoveFromClassList("update_tag_hidden");
         }
+
+        
     }
 }

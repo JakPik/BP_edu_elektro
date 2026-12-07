@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -5,19 +6,23 @@ using UnityEngine.SceneManagement;
 public class GamePersistanceSO: ScriptableObject
 {
     [SerializeField] private string _mainMenu;
-    [SerializeField] private string _nextLevelSceneID;
+    [SerializeField] private string _latestUnlockedLevelID;
     [SerializeField] private LevelData _curLevel;
-   // [SerializeField] private string _continueLevel;
     [SerializeField] private LevelDifficulty _LevelDifficulty;
     [SerializeField] private bool _lowVFXEnabled = false;
+    private string _nextLoadID;
+    private string _continueLevel;
 
-    public void LoadingLevel()
+    private const string _defaultLevelToLoad = "Level_1";
+
+
+    public IEnumerator LoadingLevel()
     {
         if(_curLevel == null)
         {
             _curLevel = new LevelData(JsonManager.LoadLevelStaticData(SceneManager.GetActiveScene().name).DTO_ToLevelStaticData());
         }
-        _curLevel.LoadLevelData();
+        yield return _curLevel.LoadLevelData();
     }
 
     public bool IsLowVFXEnabled() => _lowVFXEnabled;
@@ -29,24 +34,20 @@ public class GamePersistanceSO: ScriptableObject
 
     public LevelImprovements GetLevelImprovements() => _curLevel.LevelDynamicData.GetLevelImprovements();
 
-    public void SetLoadLevel(LevelData level, LevelDifficulty levelDifficulty)
+    public void SetLevelToLoad(LevelData level, LevelDifficulty levelDifficulty)
     {
         _LevelDifficulty = levelDifficulty;
         _curLevel = level;
+        _nextLoadID = level.LevelStaticData.LoadSceneID;
     }
 
-    public void SetLoadLevel()
+    public void SetLatestUnlockedLevelToLoad()
     {
         _LevelDifficulty = LevelDifficulty.EASY;
-      //  _curLevel = _nextLevelSceneID;
+        _nextLoadID = _latestUnlockedLevelID;
     }
 
-    public void SetLevelDifficutly(LevelDifficulty levelDifficulty)
-    {
-        _LevelDifficulty = levelDifficulty;
-    }
-
-    public string GetCurLevelID() => _curLevel.LevelStaticData.LoadSceneID;
+    public string GetLevelIDToLoad() => _nextLoadID != "" ? _nextLoadID : _defaultLevelToLoad/*_curLevel.LevelStaticData.LoadSceneID*/;
     public string GetNextLevelID() => "_nextLevelSceneID?.levelID";
     public LevelDifficulty GetLevelDifficulty() => _LevelDifficulty;
 
@@ -54,22 +55,25 @@ public class GamePersistanceSO: ScriptableObject
     {
         string nextLevelLoadID = _curLevel.LevelStaticData.NextSceneID;
 
-        if(_curLevel.LevelStaticData.LoadSceneID == _nextLevelSceneID && nextLevelLoadID == null)
+        if(_curLevel.LevelStaticData.LoadSceneID == _latestUnlockedLevelID && nextLevelLoadID == null)
         {
-            _curLevel.NewSceneTransition(_mainMenu);
+            _nextLoadID = _mainMenu;
             return;
         }
 
+        _nextLoadID = nextLevelLoadID;
         _curLevel.NewSceneTransition(nextLevelLoadID);
-        LevelDynamicDTO levelDynamicDTO = JsonManager.LoadLevelPersistenceData(nextLevelLoadID);
-        if(levelDynamicDTO.locked)
+        //LevelDynamicDTO levelDynamicDTO = JsonManager.LoadLevelPersistenceData(nextLevelLoadID);
+        LevelStateFlagsDTO levelStateFlags = JsonManager.LoadLevelStateFlags(nextLevelLoadID);
+        if(levelStateFlags.locked)
         {
-            LevelStaticDTO levelStaticDTO = JsonManager.LoadLevelStaticData(nextLevelLoadID);
-            levelStaticDTO.locked = false;
-            JsonManager.SaveLevelStaticData(levelStaticDTO, nextLevelLoadID);
+            //LevelStaticDTO levelStaticDTO = JsonManager.LoadLevelStaticData(nextLevelLoadID);
+            _latestUnlockedLevelID = nextLevelLoadID;
+            levelStateFlags.locked = false;
+            JsonManager.SaveLevelStateFlags(levelStateFlags, nextLevelLoadID);
         }
-        levelDynamicDTO.locked = false;
-        JsonManager.SaveLevelPersistenceData(levelDynamicDTO, nextLevelLoadID);
+        //levelDynamicDTO.locked = false;
+        //JsonManager.SaveLevelPersistenceData(levelDynamicDTO, nextLevelLoadID);
     }
 
     public string GetMainMenuID() => _mainMenu;

@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 7474781052926653399}
   - component: {fileID: 7109414522287608301}
   - component: {fileID: 33982372387450074}
+  - component: {fileID: 8327656905421819655}
   - component: {fileID: 1893200505673192250}
   m_Layer: 6
   m_Name: LightBulb
@@ -187,7 +188,27 @@ MonoBehaviour:
   ON_33P: {r: 0.6509804, g: 0.3797386, b: 0, a: 1}
   ON_66P: {r: 0.7490196, g: 0.5617647, b: 0, a: 1}
   ON_MAX: {r: 1, g: 0.9207921, b: 0, a: 1}
+  _audioPlayer: {fileID: 8327656905421819655}
+  _breakingGlassKey: GlassBreak
+--- !u!114 &8327656905421819655
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 349310773221467786}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d704e3c7c3b85c94f97d540958f86f85, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AudioPlayer
   _audioSource: {fileID: 1893200505673192250}
+  _audioFiles:
+  - audioClip: {fileID: 8300000, guid: dd20537fd548e204b81aaa41fba8ba4f, type: 3}
+    pitchMin: 0.7
+    pitchMax: 1.25
+    volume: 1
+    key: GlassBreak
 --- !u!82 &1893200505673192250
 AudioSource:
   m_ObjectHideFlags: 0
@@ -197,7 +218,7 @@ AudioSource:
   m_GameObject: {fileID: 349310773221467786}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: -7958570813926769394, guid: d09a064bce5248f4986ddb7654f2455f, type: 2}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: dd20537fd548e204b81aaa41fba8ba4f, type: 3}
   m_PlayOnAwake: 0

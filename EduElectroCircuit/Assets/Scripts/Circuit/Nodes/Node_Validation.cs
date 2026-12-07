@@ -147,7 +147,8 @@ public class Node_Validation : Node
         R = nodeData.resistance;
         _expectedValue = nodeData.expectedValue;
         _expectedValueType = nodeData.expectedValueType;
-        _uiPanel.SetData(nodeData.locked = _locked);
+        nodeData.locked = _locked;
+        _uiPanel.SetData(nodeData);
     }
     #endregion
 

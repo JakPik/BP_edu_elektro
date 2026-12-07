@@ -13,6 +13,8 @@ public class Door_segmented : DoorControl
 
     public override IEnumerator OpenDoor()
     {
+        _audioPlayer.PlaySound(_doorOpenKey);
+
         while (_doorR.transform.localPosition.x < OPEN_OFFSET)
         {
             float anim = _animSpeed * Time.deltaTime;
@@ -28,6 +30,7 @@ public class Door_segmented : DoorControl
 
     public override IEnumerator CloseDoor()
     {
+        if(_doorR.transform.localPosition.x > CLOSED_OFFSET) _audioPlayer.PlaySound(_doorCloseKey);
         while (_doorR.transform.localPosition.x > CLOSED_OFFSET)
         {
             float anim = _animSpeed * Time.deltaTime;

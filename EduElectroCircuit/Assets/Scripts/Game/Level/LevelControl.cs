@@ -49,7 +49,7 @@ public class LevelControl : MonoBehaviour
 
     void Start()
     {
-        PersistanceManager.LoadingLevel();
+        StartCoroutine(PersistanceManager.LoadingLevel());
         curCoroutine = StartCoroutine(LevelLoading(true));
     }
     public void EndLevel()

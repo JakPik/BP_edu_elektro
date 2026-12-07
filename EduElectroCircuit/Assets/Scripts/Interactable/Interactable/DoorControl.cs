@@ -18,6 +18,10 @@ public abstract class DoorControl : ColliderDrawUtil
     [Tooltip("Determins if components can be carried through the door. True => can be carried, Flase => can not be carried.")]
     [SerializeField] private bool _transportComponents = true;
     [SerializeField] private GenericEventChannel<NodeValidationEvent> _nodeValidation;
+    [Header("Audio refferences")]
+    [SerializeField] protected AudioPlayer _audioPlayer;
+    [SerializeField] protected string _doorOpenKey;
+    [SerializeField] protected string _doorCloseKey;
     protected Coroutine _curCoroutine = null;
     protected Vector3 _forward;
     private PlayerInteractionControl _playerInteraction = null;

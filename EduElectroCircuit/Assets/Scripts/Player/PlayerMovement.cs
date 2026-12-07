@@ -26,6 +26,10 @@ public class PlayerMovement : MonoBehaviour
 
     [SerializeField] private InputActionAsset actionMap;
 
+    [Header("Audio refferences")]
+    [SerializeField] protected AudioPlayer _audioPlayer;
+    [SerializeField] protected string _walkKey;
+
 
     [Header("Player actions")]
     [SerializeField] private InputActionReference _moveAction;
@@ -82,6 +86,7 @@ public class PlayerMovement : MonoBehaviour
         move = move.normalized * speed;
         float y_velocity = rb.linearVelocity.y;
         rb.linearVelocity += new Vector3(move.x, move.y, move.z);
+        if(rb.linearVelocity.magnitude > 0) _audioPlayer.PlaySound(_walkKey);
 
         if (rb.linearVelocity.magnitude > _curMoveSpeed)
         {
@@ -93,6 +98,7 @@ public class PlayerMovement : MonoBehaviour
         if (move.magnitude == 0)
         {
             MoveDrag();
+            _audioPlayer.StopSound();
         }
     }
 
