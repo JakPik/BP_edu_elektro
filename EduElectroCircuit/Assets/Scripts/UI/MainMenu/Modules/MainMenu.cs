@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using Unity.Burst.Intrinsics;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -14,11 +15,12 @@ public class MainMenu
     private Button _playButton;
     private Button _quitButton;
     private Button _levelSelectButton;
+    private Button _settingsButton;
 
-    private MainMenuUIControl _mainMenuControl;
-    public void InitMainMenu(VisualElement mainMenuContainer, MainMenuUIControl mainMenuControl)
+    private Action<MenuTransitions> _transitonAction;
+    public void InitMainMenu(VisualElement mainMenuContainer, Action<MenuTransitions> transitionAction)
     {
-        _mainMenuControl = mainMenuControl;
+        _transitonAction = transitionAction;
         _mainMenuContainer = mainMenuContainer;
 
         _mainMenuPanel = _mainMenuContainer.Q<VisualElement>("MainMenuPanel");
@@ -28,17 +30,19 @@ public class MainMenu
         _playButton = _mainMenuContainer.Q<Button>("Play_Button");
         _quitButton = _mainMenuContainer.Q<Button>("Quit_Button");
         _levelSelectButton = _mainMenuContainer.Q<Button>("Levels");
+        _settingsButton = _mainMenuContainer.Q<Button>("Settings");
         
         _playButton.clicked += OnPlayButtonClicked;
         _quitButton.clicked += OnQuitButtonClicked;
         _levelSelectButton.clicked += OnLevelSelectClicked;
+        _settingsButton.clicked += OnSettingsButtonClicked;
 
     }
 
    private void OnPlayButtonClicked()
     {
         PersistanceManager.SetLoadLevel();
-        _mainMenuControl.Transition(MainMenuTransitions.TO_GAME);
+        _transitonAction.Invoke(MenuTransitions.TO_GAME);
     }
 
     private void OnQuitButtonClicked()
@@ -48,7 +52,12 @@ public class MainMenu
 
     private void OnLevelSelectClicked()
     {
-        _mainMenuControl.Transition(MainMenuTransitions.MAIN_MENU_TO_LEVELS);
+        _transitonAction.Invoke(MenuTransitions.MAIN_MENU_TO_LEVELS);
+    }
+
+    private void OnSettingsButtonClicked()
+    {
+        _transitonAction.Invoke(MenuTransitions.MENU_TO_SETTINGS);
     }
 
     private void OnGeometryChanged(GeometryChangedEvent evt)

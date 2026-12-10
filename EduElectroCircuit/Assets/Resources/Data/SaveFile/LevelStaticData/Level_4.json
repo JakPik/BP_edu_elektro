@@ -2,7 +2,5 @@
     "levelName": "Žárovky",
     "loadSceneID": "Level_4",
     "nextSceneID": "Level_5",
-    "imagePath": "Images/Level_4",
-    "locked": false,
-    "fullComplete": true
+    "imagePath": "Images/Level_4"
 }

@@ -45,14 +45,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 52042fef05732ba489a50d54fe5ba1a6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameUIControl
-  uiDocument: {fileID: 876185908978904854}
+  _uiDocument: {fileID: 876185908978904854}
   animSpeedIn: 3.5
   animSpeedOut: 1
   _actionMap: {fileID: -944628639613478452, guid: 2cad5061330d42f4fb20686548121a5b, type: 3}
-  pauseAction: {fileID: -4293377934452264070, guid: 2cad5061330d42f4fb20686548121a5b, type: 3}
-  reloadRequest: {fileID: 11400000, guid: 3ae08cb5737bef9409040cf4dac168f7, type: 2}
-  reload: {fileID: 11400000, guid: 4cd47b05c72df754792caddcf15d8727, type: 2}
-  vfxLevelChangeChannel: {fileID: 11400000, guid: 8f53094757e46b042a2b4030e50db7f8, type: 2}
+  _pauseAction: {fileID: -4293377934452264070, guid: 2cad5061330d42f4fb20686548121a5b, type: 3}
+  _reloadRequest: {fileID: 11400000, guid: 3ae08cb5737bef9409040cf4dac168f7, type: 2}
+  _reload: {fileID: 11400000, guid: 4cd47b05c72df754792caddcf15d8727, type: 2}
+  _vfxLevelChangeChannel: {fileID: 11400000, guid: 8f53094757e46b042a2b4030e50db7f8, type: 2}
+  _settingsMenu:
+    _vfxLevelChangeChannel: {fileID: 11400000, guid: 8f53094757e46b042a2b4030e50db7f8, type: 2}
+    _audioMixer: {fileID: 24100000, guid: d09a064bce5248f4986ddb7654f2455f, type: 2}
+    _animDuration: 0.5
+  _animDuration: 0.5
 --- !u!114 &876185908978904854
 MonoBehaviour:
   m_ObjectHideFlags: 0

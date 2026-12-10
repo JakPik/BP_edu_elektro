@@ -88,6 +88,30 @@ public static class JsonManager
         return JsonUtility.FromJson<LevelDynamicDTO>(file.text);*/
     }
 
+    public static GameDataDTO LoadGameData()
+    {
+        string filePath = Path.Combine(
+        Application.persistentDataPath,
+        "GamePersistance",
+        "GameSaveData.json"
+        );
+        GameDataDTO gameDataDTO;
+        if (!File.Exists(filePath))
+        {
+            gameDataDTO = new GameDataDTO();
+            gameDataDTO.LoadNewObject();
+            return gameDataDTO;
+        }
+            
+
+        string json = File.ReadAllText(filePath);
+
+        gameDataDTO = JsonUtility.FromJson<GameDataDTO>(json);
+        gameDataDTO.SetDataLoaded();
+
+        return gameDataDTO;
+    }
+
     private static T[] LoadFiles<T>(string resourcePath)
     where T: Object
     {
@@ -156,6 +180,25 @@ public static class JsonManager
         string filePath = Path.Combine(directory, dataID + ".json");
 
         string json = JsonUtility.ToJson(levelDetail, true);
+
+        File.WriteAllText(filePath, json);
+
+       /*string json = JsonUtility.ToJson(levelDetail, true);
+        SaveJson("Data/SaveFile/LevelPersistenceData/", json, dataID, "Level detail for " + dataID + ", successfully saved");*/
+    }
+
+    public static void SaveGameData(GameDataDTO gameData)
+    {
+        string directory = Path.Combine(
+            Application.persistentDataPath,
+            "GamePersistance"
+        );
+
+        Directory.CreateDirectory(directory);
+
+        string filePath = Path.Combine(directory, "GameSaveData.json");
+
+        string json = JsonUtility.ToJson(gameData, true);
 
         File.WriteAllText(filePath, json);
 

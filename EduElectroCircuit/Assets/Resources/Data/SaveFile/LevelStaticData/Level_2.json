@@ -2,7 +2,5 @@
     "levelName": "Napěťové obvody",
     "loadSceneID": "Level_2",
     "nextSceneID": "Level_3",
-    "imagePath": "Images/Level_2",
-    "locked": false,
-    "fullComplete": false
+    "imagePath": "Images/Level_2"
 }

@@ -15,15 +15,17 @@ public class GameUIControl : MonoBehaviour
 {
     public static GameUIControl Instance;
 
-    [SerializeField] private UIDocument uiDocument;
+    [SerializeField] private UIDocument _uiDocument;
     [SerializeField] private float animSpeedIn = 3.5f;
     [SerializeField] private float animSpeedOut = 1.0f;
     [SerializeField] private InputActionAsset _actionMap;
     private InputActionMap _gameplayMap;
-    [SerializeField] private InputActionReference pauseAction;
-    [SerializeField] private GenericEventChannel<ReloadRequestEvent> reloadRequest;
-    [SerializeField] private GenericEventChannel<ReloadEvent> reload;
-    [SerializeField] private GenericEventChannel<VFXLevelChange> vfxLevelChangeChannel;
+    [SerializeField] private InputActionReference _pauseAction;
+    [SerializeField] private GenericEventChannel<ReloadRequestEvent> _reloadRequest;
+    [SerializeField] private GenericEventChannel<ReloadEvent> _reload;
+    [SerializeField] private GenericVoidEventChannel _vfxLevelChangeChannel;
+    [SerializeField] private SettingsMenu _settingsMenu;
+    [SerializeField] private float _animDuration = 0.5f;
 
     private LevelEndDisplay _levelEndDisplay;
 
@@ -39,6 +41,8 @@ public class GameUIControl : MonoBehaviour
     private VisualElement _fadePanel;
 
     private VisualElement _levelEndPanel;
+
+    private VisualElement _settingsMenuPanel;
     
 
     private InteractionControl _interactionControl;
@@ -63,26 +67,86 @@ public class GameUIControl : MonoBehaviour
     }
 
     private void Start() {
-        vfxLevelChangeChannel.RaiseEvent(new VFXLevelChange(PersistanceManager.IsLowVFXEnabled() ? VFXLevel.LOW_VFX: VFXLevel.HIGH_VFX), this.name);
+        _settingsMenu.InitSettingsMenu(this, _uiDocument.rootVisualElement.Q<VisualElement>("SettingsPanel"), Transition, OnDataChange);
+        _vfxLevelChangeChannel.RaiseEvent(this.name);
     }
 
     public void SetUpGUI()
     {
-        _pauseGUI = uiDocument.rootVisualElement.Q<VisualElement>("PauseGUI");
-        _playerGUI = uiDocument.rootVisualElement.Q<VisualElement>("PlayerGUI");
-        _fadePanel = uiDocument.rootVisualElement.Q<VisualElement>("Fade");
-        _levelEndPanel = uiDocument.rootVisualElement.Q<VisualElement>("LevelEnd");
+        _pauseGUI = _uiDocument.rootVisualElement.Q<VisualElement>("PauseGUI");
+        _playerGUI = _uiDocument.rootVisualElement.Q<VisualElement>("PlayerGUI");
+        _fadePanel = _uiDocument.rootVisualElement.Q<VisualElement>("Fade");
+        _levelEndPanel = _uiDocument.rootVisualElement.Q<VisualElement>("LevelEnd");
+        _settingsMenuPanel = _uiDocument.rootVisualElement.Q<VisualElement>("SettingsPanel");
 
-        _resumeButton = uiDocument.rootVisualElement.Q<Button>("ResumeButton");
-        _restartButton = uiDocument.rootVisualElement.Q<Button>("RestartButton");
-        _settingsButton = uiDocument.rootVisualElement.Q<Button>("SettingsButton");
-        _mainMenuButton = uiDocument.rootVisualElement.Q<Button>("MainMenuButton");
+        _resumeButton = _uiDocument.rootVisualElement.Q<Button>("ResumeButton");
+        _restartButton = _uiDocument.rootVisualElement.Q<Button>("RestartButton");
+        _settingsButton = _uiDocument.rootVisualElement.Q<Button>("SettingsButton");
+        _mainMenuButton = _uiDocument.rootVisualElement.Q<Button>("MainMenuButton");
 
         _levelEndDisplay = new LevelEndDisplay(this, _levelEndPanel);
 
         _levelEndPanel.style.display = DisplayStyle.None;
 
         _interactionControl = new InteractionControl(_playerGUI, this);
+    }
+
+    public void Transition(MenuTransitions transition)
+    {
+        StartCoroutine(AnimateTransition(transition));
+    }
+
+    private IEnumerator AnimateTransition(MenuTransitions transition)
+    {
+        switch(transition)
+        {
+            case MenuTransitions.SETTINGS_TO_MENU:
+                yield return StartCoroutine(_settingsMenu.AnimateTransition());
+                yield return new WaitForSeconds(0.1f);
+                yield return StartCoroutine(AnimatePauseMenuTransition());
+            break;
+            case MenuTransitions.MENU_TO_SETTINGS:
+                yield return StartCoroutine(AnimatePauseMenuTransition());
+                yield return new WaitForSeconds(0.1f);
+                yield return StartCoroutine(_settingsMenu.AnimateTransition());
+            break;
+            default:
+                break;
+        }
+    }
+
+    private void OnDataChange()
+    {
+        StartCoroutine(UpdateData());
+    }
+
+    private IEnumerator UpdateData()
+    {
+        yield return StartCoroutine(Fade(true));
+        _settingsMenu.UpdateData();
+        yield return new WaitForSeconds(0.2f);
+        yield return StartCoroutine(Fade(false));
+    }
+
+    private IEnumerator AnimatePauseMenuTransition()
+    {
+        float start = _pauseGUI.resolvedStyle.translate.y;
+        float end = start == 0f? -_pauseGUI.resolvedStyle.height: 0f;
+        float elapsed = 0f;
+        float t = 0f;
+
+        yield return null;
+        while(t < 1f)
+        {
+            elapsed += Time.deltaTime;
+            t = Mathf.Clamp01(elapsed / _animDuration);
+
+            _pauseGUI.style.translate = new Translate(
+            0,
+            Mathf.Lerp(start, end, t),
+            0);
+            yield return null;
+        }
     }
 
     public void PlayerGUION(bool active)
@@ -102,24 +166,24 @@ public class GameUIControl : MonoBehaviour
 
     void OnEnable()
     {
-        pauseAction.action.started += OnPause;
+        _pauseAction.action.started += OnPause;
         _resumeButton.clicked += OnResume;
         _restartButton.clicked += OnRestart;
         _settingsButton.clicked += OnSettings;
         _mainMenuButton.clicked += OnMainMenu;
         _levelEndDisplay.OnEnable();
-        reload.OnEventRaised += OnReload;
+        _reload.OnEventRaised += OnReload;
     }
 
     void OnDisable()
     {
-        pauseAction.action.started -= OnPause;
+        _pauseAction.action.started -= OnPause;
         _resumeButton.clicked -= OnResume;
         _restartButton.clicked -= OnRestart;
         _settingsButton.clicked -= OnSettings;
         _mainMenuButton.clicked -= OnMainMenu;
         _levelEndDisplay.OnDisable();
-        reload.OnEventRaised -= OnReload;
+        _reload.OnEventRaised -= OnReload;
     }
 
     private void OnReload(ReloadEvent @event)
@@ -130,7 +194,7 @@ public class GameUIControl : MonoBehaviour
         }
         if(@event.LoadingState == LevelLoadingStates.LOADING_FINISHED)
         {
-            vfxLevelChangeChannel.RaiseEvent(new VFXLevelChange(PersistanceManager.IsLowVFXEnabled() ? VFXLevel.LOW_VFX: VFXLevel.HIGH_VFX), this.name);
+            _vfxLevelChangeChannel.RaiseEvent(this.name);
             _loading = false;
         }
         if(@event.LoadingState == LevelLoadingStates.RELOAD_FINISHED) _loading = false;
@@ -138,6 +202,7 @@ public class GameUIControl : MonoBehaviour
 
     public void UpdateInteraction(InteractionControlData interact, InteractionControlData grab)
     {
+        //UnityEngine.Cursor.lockState = CursorLockMode.None;
         _interactionControl.UpdateInteraction(interact, grab);
     }
 
@@ -152,7 +217,6 @@ public class GameUIControl : MonoBehaviour
         _paused = true;
         LockControls();
         UnityEngine.Cursor.lockState = CursorLockMode.None;
-        Time.timeScale = 0f;
         SwitchVisibility(true, _pauseGUI);
         SwitchVisibility(false, _playerGUI);
     }
@@ -161,7 +225,6 @@ public class GameUIControl : MonoBehaviour
     {
         _paused = false;
         UnityEngine.Cursor.lockState = CursorLockMode.Locked;
-        Time.timeScale = 1f;
         SwitchVisibility(true, _playerGUI);
         SwitchVisibility(false, _pauseGUI);
         LockControls(false);
@@ -169,25 +232,21 @@ public class GameUIControl : MonoBehaviour
 
     private void OnRestart()
     {
-        Time.timeScale = 1f;
-
         StartCoroutine(Restart());
     }
 
     private void OnSettings()
     {
-
+        Transition(MenuTransitions.MENU_TO_SETTINGS);
     }
 
     public void OnMainMenu()
     {
-        Time.timeScale = 1f;
         StartCoroutine(SceneTransition(PersistanceManager.GetMainMenuID()));
     }
 
     public void OnNextLevel()
     {
-        Time.timeScale = 1f;
         UnityEngine.Cursor.lockState = CursorLockMode.Locked;
 
         StartCoroutine(SceneTransition(PersistanceManager.GetLevelIDToLoad()));
@@ -233,13 +292,15 @@ public class GameUIControl : MonoBehaviour
         {
             yield return null;
         }
-        if (fadeIn)
-        {
-            _gameplayMap.Disable();
-        }
-        else
-        {
-            _gameplayMap.Enable();
+        if(!_paused) {
+            if (fadeIn)
+            {
+                _gameplayMap.Disable();
+            }
+            else
+            {
+                _gameplayMap.Enable();
+            }
         }
     }
 
@@ -250,7 +311,7 @@ public class GameUIControl : MonoBehaviour
         UnityEngine.Cursor.lockState = CursorLockMode.Locked;
         SwitchVisibility(true, _playerGUI);
         SwitchVisibility(false, _pauseGUI);
-        reloadRequest?.RaiseEvent(new ReloadRequestEvent(true), this.name);
+        _reloadRequest?.RaiseEvent(new ReloadRequestEvent(true), this.name);
     }
 
     public void SwitchPanels(GUI_Transition transition)

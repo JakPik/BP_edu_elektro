@@ -2,7 +2,5 @@
     "levelName": "Proudové obvody",
     "loadSceneID": "Level_3",
     "nextSceneID": "Level_4",
-    "imagePath": "Images/Level_3",
-    "locked": false,
-    "fullComplete": false
+    "imagePath": "Images/Level_3"
 }

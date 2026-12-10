@@ -3,13 +3,17 @@
     <Style src="project://database/Assets/UI%20Toolkit/UI_USS/PanelStyle.uss?fileID=7433441132597879392&amp;guid=9c491798e8ed20e41a3716e8ca8b1d30&amp;type=3#PanelStyle"/>
     <Style src="project://database/Assets/UI%20Toolkit/UI_USS/InfoLabelStyle.uss?fileID=7433441132597879392&amp;guid=1db002b2b8aecf849afc78b48086d734&amp;type=3#InfoLabelStyle"/>
     <Style src="project://database/Assets/UI%20Toolkit/UI_USS/TextStyle.uss?fileID=7433441132597879392&amp;guid=6c2a30a343cba4947a5db234dc5f7ae3&amp;type=3#TextStyle"/>
+    <Style src="project://database/Assets/UI%20Toolkit/UI_USS/DropDownStyle.uss?fileID=7433441132597879392&amp;guid=5ba8420240685e142908a6062c8a6f6a&amp;type=3#DropDownStyle"/>
+    <Style src="project://database/Assets/UI%20Toolkit/UI_USS/SliderStyle.uss?fileID=7433441132597879392&amp;guid=ffa9540bd8c18fc4cb0982d2da94efb5&amp;type=3#SliderStyle"/>
+    <Style src="project://database/Assets/UI%20Toolkit/UI_USS/TextFieldStyle.uss?fileID=7433441132597879392&amp;guid=393f37860e2879940b1fd95fc5c4b9b5&amp;type=3#TextFieldStyle"/>
+    <Style src="project://database/Assets/UI%20Toolkit/UI_USS/ToggleStyle.uss?fileID=7433441132597879392&amp;guid=91f8dc01a2dd82e43a34a551a7830dec&amp;type=3#ToggleStyle"/>
     <ui:VisualElement name="PauseGUI" class="panel-hidden" style="position: absolute; width: 100%; height: 100%; align-items: center; justify-content: center; background-color: rgba(0, 0, 0, 0.7);">
         <ui:VisualElement style="flex-grow: 0; flex-shrink: 0; width: 50%; height: 80%; background-color: rgba(4, 0, 113, 0.7); align-items: center; justify-content: center; background-size: 100% 100%;">
             <ui:Label text="Pause" class="menu-title"/>
             <ui:VisualElement style="flex-grow: 1; align-content: auto; align-items: center; justify-content: space-evenly; margin-top: 20px; margin-bottom: 40px; width: 100%;">
                 <ui:Button text="Resume" name="ResumeButton" class="menu-button" style="width: 300px; height: 100px;"/>
                 <ui:Button text="Restart" name="RestartButton" class="menu-button" style="width: 300px; height: 100px;"/>
-                <ui:Button text="Settings" name="SettingsButton" enabled="false" focusable="false" picking-mode="Ignore" class="menu-button" style="width: 300px; height: 100px;"/>
+                <ui:Button text="Settings" name="SettingsButton" class="menu-button" style="width: 300px; height: 100px;"/>
                 <ui:Button text="Main Menu" name="MainMenuButton" class="menu-button" style="width: 300px; height: 100px;"/>
             </ui:VisualElement>
             <Bindings>
@@ -34,7 +38,7 @@
         </ui:VisualElement>
         <ui:VisualElement style="flex-grow: 0; background-size: 1% 1%; background-color: rgb(255, 255, 255); width: 10px; height: 10px; align-items: auto; justify-content: center; align-self: auto; align-content: auto; flex-basis: auto; flex-direction: column; -unity-background-scale-mode: stretch-to-fill; background-position-y: center; aspect-ratio: auto; margin-top: 0%; margin-right: 0%; margin-bottom: 0%; margin-left: 0%; padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0; flex-wrap: nowrap; flex-shrink: 0; position: absolute; border-top-width: 3px; border-right-width: 3px; border-bottom-width: 3px; border-left-width: 3px; border-left-color: rgb(0, 0, 0); border-right-color: rgb(0, 0, 0); border-top-color: rgb(0, 0, 0); border-bottom-color: rgb(0, 0, 0);"/>
     </ui:VisualElement>
-    <ui:VisualElement name="LevelEnd" style="flex-grow: 1; align-items: center; justify-content: center; display: flex;">
+    <ui:VisualElement name="LevelEnd" style="flex-grow: 1; align-items: center; justify-content: center; display: flex; width: 100%; height: 100%;">
         <ui:VisualElement style="flex-grow: 1; background-color: rgba(0, 0, 57, 0.7); width: 55%; justify-content: flex-start; background-image: url(&quot;project://database/Assets/Textures/Floor/Tile_3_diffuse.png?fileID=2800000&amp;guid=b393ec4afd9a0cd4a8870db08c197abb&amp;type=3#Tile_3_diffuse&quot;); -unity-background-image-tint-color: rgba(116, 116, 116, 0.2); border-left-color: rgb(255, 255, 255); border-right-color: rgb(255, 255, 255); border-top-color: rgb(255, 255, 255); border-bottom-color: rgb(255, 255, 255); border-top-width: 5px; border-right-width: 5px; border-bottom-width: 5px; border-left-width: 5px; border-top-left-radius: 25px; border-top-right-radius: 25px; border-bottom-right-radius: 25px; border-bottom-left-radius: 25px; align-items: stretch; max-height: 90%;">
             <ui:VisualElement name="VisualElement" style="flex-direction: row; justify-content: center; margin-top: 30px; border-bottom-color: rgb(255, 255, 255); border-bottom-width: 2px; margin-bottom: 50px;">
                 <ui:Label text="Level 1" name="LevelName" class="text-base text-info" style="font-size: 75px; -unity-text-outline-width: 4px;"/>
@@ -78,6 +82,46 @@
             <ui:VisualElement name="VisualElement" style="flex-direction: row; justify-content: space-around; align-items: center; flex-grow: 0; align-self: auto; align-content: center; margin-bottom: 50px;">
                 <ui:Button text="Hlavní nabídka" name="Menu" class="menu-button" style="width: 400px;"/>
                 <ui:Button text="Pokračovat" name="NextLevel" class="menu-button" style="width: 400px;"/>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+    <ui:VisualElement name="SettingsPanel" style="flex-grow: 1; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0; display: flex; position: absolute; width: 100%; height: 100%;">
+        <ui:VisualElement style="flex-grow: 1; margin-top: 30px; margin-right: 30px; margin-bottom: 30px; margin-left: 30px; background-image: url(&quot;project://database/Assets/Textures/UI/UI_frame.png?fileID=2800000&amp;guid=7eff7310742389b46a058d9eb5b8e53f&amp;type=3#UI_frame&quot;);">
+            <ui:Label text="Nastavení" class="text-base text-info" style="font-size: 80px; flex-shrink: 1; align-self: center; align-items: center; translate: -95% 0; transform-origin: center; -unity-text-outline-width: 5px; margin-top: 6px;"/>
+            <ui:VisualElement style="flex-grow: 1; margin-right: 65px; margin-left: 65px; margin-bottom: 83px;">
+                <ui:VisualElement name="Graphics" style="flex-grow: 1;">
+                    <ui:Label text="Grafika" name="" class="text-base text-info" style="font-size: 45px; -unity-text-outline-width: 2px;"/>
+                    <ui:DropdownField label="Rozlišení" choices="A,B" index="0" focusable="false" name="ResolutionField" class="unity-base-popup-field__item" style="margin-top: 15px; margin-bottom: 15px; margin-right: 40px; margin-left: 40px; width: 50%;"/>
+                    <ui:DropdownField label="Kvalita vizuálních efektů" focusable="false" choices="C" index="0" name="VFXField" style="margin-right: 40px; margin-left: 40px; margin-bottom: 15px; margin-top: 15px; width: 50%;"/>
+                    <ui:Toggle label="Režim celé obrazovky" value="true" name="FullScreenToggle" focusable="false"/>
+                </ui:VisualElement>
+                <ui:VisualElement name="Sound" style="flex-grow: 1;">
+                    <ui:Label text="Audio" name="" class="text-base text-info" style="font-size: 45px; -unity-text-outline-width: 2px;"/>
+                    <ui:VisualElement name="MasterVolume" style="flex-direction: row;">
+                        <ui:Slider label="Hlasitost" value="0.5" high-value="1" name="Slider" style="flex-grow: 1;"/>
+                        <ui:Label text="50%" name="Value" class="text-base" style="font-size: 40px; -unity-text-outline-width: 2px; -unity-text-align: middle-left;"/>
+                    </ui:VisualElement>
+                    <ui:VisualElement name="MusicVolume" style="flex-direction: row;">
+                        <ui:Slider label="Hudba" value="0.5" high-value="1" name="Slider" style="flex-grow: 1;"/>
+                        <ui:Label text="50%" name="Value" class="text-base" style="font-size: 40px; -unity-text-outline-width: 2px; -unity-text-align: middle-left;"/>
+                    </ui:VisualElement>
+                    <ui:VisualElement name="SFXVolume" style="flex-direction: row;">
+                        <ui:Slider label="Effekty" value="0.5" high-value="1" name="Slider" style="flex-grow: 1;"/>
+                        <ui:Label text="50%" name="Value" class="text-base" style="font-size: 40px; -unity-text-outline-width: 2px; -unity-text-align: middle-left;"/>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement name="Controls" style="flex-grow: 1;">
+                    <ui:Label text="Ovládání" name="" class="text-base text-info" style="font-size: 45px; -unity-text-outline-width: 2px;"/>
+                    <ui:VisualElement name="CameraSensitivity" style="flex-direction: row;">
+                        <ui:Slider label="Citlivost myši" value="0.15" high-value="1" name="Slider" low-value="0.01" style="flex-grow: 1;"/>
+                        <ui:TextField label="Text Field" name="Value" value="0.15"/>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement enabled="true" name="Buttons" style="flex-grow: 0; flex-direction: row; justify-content: space-between; margin-top: 20px; margin-left: 90px; margin-right: 0;">
+                    <ui:Button text="Zpět" name="Back" class="menu-button text-base text-button" style="height: 60px; font-size: 40px; -unity-text-outline-width: 1px; width: 160px;"/>
+                    <ui:Button text="Výchozí hodnoty" name="Revert" class="text-base text-button menu-button" style="height: 60px; width: 450px; font-size: 40px; -unity-text-outline-width: 1px;"/>
+                    <ui:Button text="Uložit" name="Save" class="text-base text-button menu-button" style="height: 60px; font-size: 40px; -unity-text-outline-width: 1px; width: 200px;"/>
+                </ui:VisualElement>
             </ui:VisualElement>
         </ui:VisualElement>
     </ui:VisualElement>

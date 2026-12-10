@@ -10,32 +10,52 @@ using System.Collections;
 using UnityEngine.UIElements;
 
 using System.Collections.Generic;
+using System;
+using UnityEngine.Audio;
 
 public class MainMenuUIControl : MonoBehaviour
 {
-    [SerializeField] private UIDocument uiDocument;
+    [SerializeField] private UIDocument _uiDocument;
     [SerializeField] private string mainGameSceneName = "DemoScene";
 
     [SerializeField] private LevelSelect _levelSelect;
     [SerializeField] private MainMenu _mainMenu;
+    [SerializeField] private SettingsMenu _settingsMenu;
 
-    private VisualElement _fadePanel;    
+
+    private VisualElement _fadePanel; 
     private void Awake() {
-        _fadePanel = uiDocument.rootVisualElement.Q<VisualElement>("FadeScreen");
+        PersistanceManager.InitPersistance();
+        _fadePanel = _uiDocument.rootVisualElement.Q<VisualElement>("FadeScreen");
 
         if(!JsonManager.GetDirectoryStateFlagsExists())
         {
             FirstGameLoad();
         }
 
-        _levelSelect.InitLevelSelect(uiDocument.rootVisualElement.Q<VisualElement>("LevelSelectContainer"), this);
-        _mainMenu.InitMainMenu(uiDocument.rootVisualElement.Q<VisualElement>("MainMenuContainer"), this);
+        _levelSelect.InitLevelSelect(_uiDocument.rootVisualElement.Q<VisualElement>("LevelSelectContainer"), Transition);
+        _mainMenu.InitMainMenu(_uiDocument.rootVisualElement.Q<VisualElement>("MainMenuContainer"), Transition);
+       // TemplateContainer template = _uiDocument.rootVisualElement.Q<TemplateContainer>("SettingsMenu");
+        _settingsMenu.InitSettingsMenu(this, _uiDocument.rootVisualElement.Q<VisualElement>("SettingsPanel"), Transition, OnDataChange);
 
-        PersistanceManager.InitPersistance();
+        
 
         _levelSelect.PopulateLevelSelect();
 
-        StartCoroutine(FadeOut());
+        StartCoroutine(UpdateData());
+    }
+
+    private void OnDataChange()
+    {
+        StartCoroutine(UpdateData());
+    }
+
+    private IEnumerator UpdateData()
+    {
+        yield return StartCoroutine(FadeOut(true));
+        _settingsMenu.UpdateData();
+        yield return new WaitForSeconds(0.2f);
+        yield return StartCoroutine(FadeOut(false));
     }
 
     private void FirstGameLoad()
@@ -54,30 +74,40 @@ public class MainMenuUIControl : MonoBehaviour
         }
     }
 
-    public void Transition(MainMenuTransitions transition)
+    public void Transition(MenuTransitions transition)
     {
         StartCoroutine(AnimateTransition(transition));
     }
 
-    private IEnumerator AnimateTransition(MainMenuTransitions transition)
+    private IEnumerator AnimateTransition(MenuTransitions transition)
     {
         switch(transition)
         {
-            case MainMenuTransitions.TO_GAME:
+            case MenuTransitions.TO_GAME:
                 yield return StartCoroutine(LoadMainGameScene(PersistanceManager.GetLevelIDToLoad()));
                 break;
-            case MainMenuTransitions.MAIN_MENU_TO_CONTINUE_GAME:
+            case MenuTransitions.MAIN_MENU_TO_CONTINUE_GAME:
                 break;
-            case MainMenuTransitions.MAIN_MENU_TO_LEVELS:
+            case MenuTransitions.MAIN_MENU_TO_LEVELS:
                 yield return StartCoroutine(_mainMenu.AnimateTransition());
                 yield return new WaitForSeconds(0.1f);
                 yield return StartCoroutine(_levelSelect.AnimateTransition());
                 break;
-            case MainMenuTransitions.LEVELS_TO_MAIN_MENU:
+            case MenuTransitions.LEVELS_TO_MAIN_MENU:
                 yield return StartCoroutine(_levelSelect.AnimateTransition());
                 yield return new WaitForSeconds(0.1f);
                 yield return StartCoroutine(_mainMenu.AnimateTransition());
                 break;
+            case MenuTransitions.SETTINGS_TO_MENU:
+                yield return StartCoroutine(_settingsMenu.AnimateTransition());
+                yield return new WaitForSeconds(0.1f);
+                yield return StartCoroutine(_mainMenu.AnimateTransition());
+            break;
+            case MenuTransitions.MENU_TO_SETTINGS:
+                yield return StartCoroutine(_mainMenu.AnimateTransition());
+                yield return new WaitForSeconds(0.1f);
+                yield return StartCoroutine(_settingsMenu.AnimateTransition());
+            break;
             default:
                 break;
         }
@@ -85,7 +115,7 @@ public class MainMenuUIControl : MonoBehaviour
 
     private IEnumerator LoadMainGameScene(string scene)
     {
-        _fadePanel.AddToClassList("fade-in");
+        yield return StartCoroutine(FadeOut(true));
         while (_fadePanel.resolvedStyle.opacity != 1f)
         {
             yield return null;
@@ -93,10 +123,22 @@ public class MainMenuUIControl : MonoBehaviour
         UnityEngine.SceneManagement.SceneManager.LoadScene(scene);
     }
 
-    private IEnumerator FadeOut()
+    private IEnumerator FadeOut(bool fadeIn = false)
     {
-        yield return new WaitForSeconds(1);
-        _fadePanel.RemoveFromClassList("fade-in");
+        StyleFloat target = fadeIn ? 1f : 0f;
+        if(target == _fadePanel.resolvedStyle.opacity) yield break;
+        if (fadeIn)
+        {
+            _fadePanel.AddToClassList("fade-in");
+        }
+        else
+        {
+            _fadePanel.RemoveFromClassList("fade-in");
+        }
+        while (_fadePanel.resolvedStyle.opacity != target)
+        {
+            yield return null;
+        }
     }
 
 

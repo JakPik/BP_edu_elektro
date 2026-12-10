@@ -1,0 +1,9 @@
+public enum MenuTransitions
+{
+    TO_GAME,
+    MAIN_MENU_TO_CONTINUE_GAME,
+    MAIN_MENU_TO_LEVELS,
+    LEVELS_TO_MAIN_MENU,
+    SETTINGS_TO_MENU,
+    MENU_TO_SETTINGS
+}

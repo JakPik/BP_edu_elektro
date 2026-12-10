@@ -19,7 +19,7 @@ public static class PersistanceManager
         yield return _gamePersistance.LoadingLevel();
     }
 
-    public static bool IsLowVFXEnabled() => _gamePersistance.IsLowVFXEnabled();
+    public static VFXLevel GetVFXLevel() => _gamePersistance.GetVFXLevel();
 
     public static void UpdateLevelData(DifficultyData currentLevelData)
     {
@@ -58,4 +58,10 @@ public static class PersistanceManager
     }
 
     public static string GetMainMenuID() => _gamePersistance.GetMainMenuID();
+
+    public static GameDataDTO GetGameData() => _gamePersistance.GetGameData();
+
+    public static void SaveGamedata(GameDataDTO gameDataDTO) => _gamePersistance.SaveGamedata(gameDataDTO);
+
+    public static void RevertDefaultGameData() => _gamePersistance.RevertDefaultGameData();
 }

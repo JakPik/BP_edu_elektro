@@ -1487,6 +1487,10 @@ PrefabInstance:
       propertyPath: levelSO
       value: 
       objectReference: {fileID: 11400000, guid: 4a1492e4f0eb3254aaab9f0cb8ba9445, type: 2}
+    - target: {fileID: 6223902345610012562, guid: 0c928413dc6d79c47b5ed9a7c34c4a5b, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 6332634618291420802, guid: 0c928413dc6d79c47b5ed9a7c34c4a5b, type: 3}
       propertyPath: m_Name
       value: GUI_Control
@@ -1645,7 +1649,7 @@ PrefabInstance:
       objectReference: {fileID: 253697136}
     - target: {fileID: 2954979578958686272, guid: 89969badac35ffa4dbd18aa18c1aaecc, type: 3}
       propertyPath: m_VersionIndex
-      value: 1028
+      value: 1031
       objectReference: {fileID: 0}
     - target: {fileID: 3606785273559819309, guid: 89969badac35ffa4dbd18aa18c1aaecc, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1725,7 +1729,7 @@ PrefabInstance:
       objectReference: {fileID: 1773559381}
     - target: {fileID: 7859530484448448068, guid: 89969badac35ffa4dbd18aa18c1aaecc, type: 3}
       propertyPath: m_VersionIndex
-      value: 940
+      value: 943
       objectReference: {fileID: 0}
     - target: {fileID: 8359041169813567027, guid: 89969badac35ffa4dbd18aa18c1aaecc, type: 3}
       propertyPath: m_IsActive
@@ -7558,6 +7562,15 @@ PrefabInstance:
       propertyPath: _easyDifficultyData.textTop
       value: "Celkov\xFD odpor paraleln\xEDho zapojen\xED se po\u010D\xEDt\xE1 n\xE1sleduj\xEDc\xEDm
         zp\u016Fsobem:"
+      objectReference: {fileID: 0}
+    - target: {fileID: 4782256649004484023, guid: bc5d99e7a67e65246a65bddf68ea7806, type: 3}
+      propertyPath: _normalDifficultyData.textTop
+      value: 'ERROR; ERROR; FATAL ERROR; ERROR;
+
+        ERROR;
+
+        ERROR; FATAL
+        ERROR; ERROR; ERROR;'
       objectReference: {fileID: 0}
     - target: {fileID: 4782256649004484023, guid: bc5d99e7a67e65246a65bddf68ea7806, type: 3}
       propertyPath: _easyDifficultyData.panelImage
@@ -14448,11 +14461,20 @@ PrefabInstance:
         obvod."
       objectReference: {fileID: 0}
     - target: {fileID: 4782256649004484023, guid: bc5d99e7a67e65246a65bddf68ea7806, type: 3}
+      propertyPath: _normalDifficultyData.textTop
+      value: "Douf\xE1me, \u017Ee jste d\xE1vali pozor p\u0159i instrukt\xE1\u017Ei.\n\nZaseknout
+        se zde, by bylo smutn\xE9."
+      objectReference: {fileID: 0}
+    - target: {fileID: 4782256649004484023, guid: bc5d99e7a67e65246a65bddf68ea7806, type: 3}
       propertyPath: _easyDifficultyData.textBottom
       value: "Pro uzav\u0159en\xED obvodu je nutn\xE9 desky osadit sou\u010D\xE1stkou."
       objectReference: {fileID: 0}
     - target: {fileID: 4782256649004484023, guid: bc5d99e7a67e65246a65bddf68ea7806, type: 3}
       propertyPath: _easyDifficultyData.topLabelStyle
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 4782256649004484023, guid: bc5d99e7a67e65246a65bddf68ea7806, type: 3}
+      propertyPath: _normalDifficultyData.topLabelStyle
       value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 4782256649004484023, guid: bc5d99e7a67e65246a65bddf68ea7806, type: 3}
@@ -15462,11 +15484,26 @@ PrefabInstance:
         zp\u016Fsobem:"
       objectReference: {fileID: 0}
     - target: {fileID: 4782256649004484023, guid: bc5d99e7a67e65246a65bddf68ea7806, type: 3}
+      propertyPath: _normalDifficultyData.textTop
+      value: "Error: 401\n\nPro digit\xE1ln\xED p\u0159istup k hodnot\xE1m rezistor\u016F
+        nem\xE1te opr\xE1vn\u011Bn\xED."
+      objectReference: {fileID: 0}
+    - target: {fileID: 4782256649004484023, guid: bc5d99e7a67e65246a65bddf68ea7806, type: 3}
       propertyPath: _easyDifficultyData.panelImage
       value: 
       objectReference: {fileID: 2800000, guid: 27a26308171c10549ab0593c69003450, type: 3}
     - target: {fileID: 4782256649004484023, guid: bc5d99e7a67e65246a65bddf68ea7806, type: 3}
+      propertyPath: _normalDifficultyData.textBottom
+      value: "Navrhujeme vyu\u017E\xEDt analogovou metodu ode\u010D\xEDt\xE1n\xED
+        hodnot.\nStisknut\xEDm kl\xE1vesy Tab otev\u0159ete informa\u010Dn\xED kartu
+        s n\xE1vodem k ur\u010Dov\xE1n\xED hodnot rezistor\u016F."
+      objectReference: {fileID: 0}
+    - target: {fileID: 4782256649004484023, guid: bc5d99e7a67e65246a65bddf68ea7806, type: 3}
       propertyPath: _easyDifficultyData.topLabelStyle
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 4782256649004484023, guid: bc5d99e7a67e65246a65bddf68ea7806, type: 3}
+      propertyPath: _normalDifficultyData.bottomLabelStyle
       value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 7605340713007128683, guid: bc5d99e7a67e65246a65bddf68ea7806, type: 3}
@@ -19730,6 +19767,10 @@ PrefabInstance:
     - target: {fileID: 4346033298031816949, guid: 827d1f52b93af2d47950e891327a1e93, type: 3}
       propertyPath: m_Name
       value: DoorUp_Oneway
+      objectReference: {fileID: 0}
+    - target: {fileID: 4346033298031816949, guid: 827d1f52b93af2d47950e891327a1e93, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -28196,6 +28237,10 @@ PrefabInstance:
       value: "Aktivujte zdroj, aby se dve\u0159e odemkly."
       objectReference: {fileID: 0}
     - target: {fileID: 4782256649004484023, guid: bc5d99e7a67e65246a65bddf68ea7806, type: 3}
+      propertyPath: _normalDifficultyData.textTop
+      value: "Error: 404\n\nN\xE1pov\u011Bdy nejsou dostupn\xE9 pro nastavenou obt\xED\u017Enost."
+      objectReference: {fileID: 0}
+    - target: {fileID: 4782256649004484023, guid: bc5d99e7a67e65246a65bddf68ea7806, type: 3}
       propertyPath: _easyDifficultyData.panelImage
       value: 
       objectReference: {fileID: 2800000, guid: 36730cfb1f81b934196066a2d5eb468e, type: 3}
@@ -28205,7 +28250,15 @@ PrefabInstance:
         zdroje."
       objectReference: {fileID: 0}
     - target: {fileID: 4782256649004484023, guid: bc5d99e7a67e65246a65bddf68ea7806, type: 3}
+      propertyPath: _normalDifficultyData.textBottom
+      value: Budete si muset poradit sami :D
+      objectReference: {fileID: 0}
+    - target: {fileID: 4782256649004484023, guid: bc5d99e7a67e65246a65bddf68ea7806, type: 3}
       propertyPath: _easyDifficultyData.topLabelStyle
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 4782256649004484023, guid: bc5d99e7a67e65246a65bddf68ea7806, type: 3}
+      propertyPath: _normalDifficultyData.bottomLabelStyle
       value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 7605340713007128683, guid: bc5d99e7a67e65246a65bddf68ea7806, type: 3}
@@ -28298,7 +28351,7 @@ PrefabInstance:
       objectReference: {fileID: 1168783490}
     - target: {fileID: 2009624158889241516, guid: 5e3d4c8a6424be84c8e73a033186d791, type: 3}
       propertyPath: m_VersionIndex
-      value: 1985
+      value: 1988
       objectReference: {fileID: 0}
     - target: {fileID: 2128510455454030700, guid: 5e3d4c8a6424be84c8e73a033186d791, type: 3}
       propertyPath: m_Mesh
@@ -28358,7 +28411,7 @@ PrefabInstance:
       objectReference: {fileID: 1943682664}
     - target: {fileID: 5222714207901178511, guid: 5e3d4c8a6424be84c8e73a033186d791, type: 3}
       propertyPath: m_VersionIndex
-      value: 1949
+      value: 1952
       objectReference: {fileID: 0}
     - target: {fileID: 6282628194053547205, guid: 5e3d4c8a6424be84c8e73a033186d791, type: 3}
       propertyPath: m_Mesh

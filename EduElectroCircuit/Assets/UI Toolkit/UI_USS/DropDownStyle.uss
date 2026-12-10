@@ -1,0 +1,137 @@
+:root {
+}
+
+DropdownField {
+    font-size: 35px;
+    -unity-text-outline-width: 1.5px;
+    color: rgb(0, 212, 255);
+    -unity-text-outline-color: rgb(0, 42, 51);
+    -unity-font-style: bold;
+    -unity-font-definition: resource("Fonts/TIMES");
+    margin-top: 15px;
+    margin-bottom: 15px;
+    margin-right: 40px;
+    margin-left: 40px;
+}
+
+DropdownField .unity-base-field__label {
+    color: rgb(255, 150, 0);
+    -unity-text-outline-color: rgb(51, 30, 0);
+    -unity-font-definition: resource("Fonts/TIMES");
+    -unity-font-style: bold;
+    border-right-width: 50px;
+}
+
+DropdownField .unity-base-field__input.unity-base-popup-field__input.unity-popup-field__input {
+    background-color: rgb(16, 30, 83);
+    border-left-color: rgb(93, 170, 189);
+    border-right-color: rgb(93, 170, 189);
+    border-top-color: rgb(93, 170, 189);
+    border-bottom-color: rgb(93, 170, 189);
+    border-top-width: 3px;
+    border-right-width: 3px;
+    border-bottom-width: 3px;
+    border-left-width: 3px;
+    border-top-left-radius: 15px;
+    border-top-right-radius: 15px;
+    border-bottom-right-radius: 15px;
+    border-bottom-left-radius: 15px;
+}
+
+DropdownField:hover .unity-base-field__input.unity-base-popup-field__input.unity-popup-field__input {
+    background-color: rgb(26, 49, 136);
+    border-left-color: rgb(125, 229, 255);
+    border-right-color: rgb(125, 229, 255);
+    border-top-color: rgb(125, 229, 255);
+    border-bottom-color: rgb(125, 229, 255);
+    border-top-width: 3px;
+    border-right-width: 3px;
+    border-bottom-width: 3px;
+    border-left-width: 3px;
+    border-top-left-radius: 15px;
+    border-top-right-radius: 15px;
+    border-bottom-right-radius: 15px;
+    border-bottom-left-radius: 15px;
+}
+
+DropdownField:active .unity-base-field__input.unity-base-popup-field__input.unity-popup-field__input {
+    background-color: rgb(26, 49, 136);
+    border-left-color: rgb(125, 229, 255);
+    border-right-color: rgb(125, 229, 255);
+    border-top-color: rgb(125, 229, 255);
+    border-bottom-color: rgb(125, 229, 255);
+    border-top-width: 3px;
+    border-right-width: 3px;
+    border-bottom-width: 3px;
+    border-left-width: 3px;
+    border-top-left-radius: 15px;
+    border-top-right-radius: 15px;
+    border-bottom-right-radius: 15px;
+    border-bottom-left-radius: 15px;
+}
+
+.unity-base-dropdown__container-outer {
+    border-radius: 10px;
+    border-width: 3px;
+    border-color: rgb(255, 86, 86);
+    border-left-color: rgb(71, 145, 167);
+    border-right-color: rgb(71, 145, 167);
+    border-top-color: rgb(71, 145, 167);
+    border-bottom-color: rgb(71, 145, 167);
+    border-top-left-radius: 16px;
+    border-top-right-radius: 16px;
+    border-bottom-right-radius: 16px;
+    border-bottom-left-radius: 16px;
+}
+
+.unity-base-dropdown__container-inner {
+    border-radius: 10px;
+    background-color: rgb(5, 16, 59);
+    border-top-left-radius: 16px;
+    border-top-right-radius: 16px;
+    border-bottom-right-radius: 16px;
+    border-bottom-left-radius: 16px;
+}
+
+.unity-base-dropdown__item {
+    color: rgb(0, 212, 255);
+    -unity-font-definition: resource("Fonts/TIMES");
+    font-size: 35px;
+    -unity-text-outline-width: 1.5px;
+    -unity-font-style: bold;
+    -unity-text-outline-color: rgb(0, 42, 51);
+}
+
+.unity-base-dropdown__item:hover {
+    background-color: rgb(11, 36, 133);
+    border-left-color: rgb(0, 254, 255);
+    border-right-color: rgb(0, 254, 255);
+    border-top-color: rgb(0, 254, 255);
+    border-bottom-color: rgb(0, 254, 255);
+    border-top-width: 1px;
+    border-right-width: 1px;
+    border-bottom-width: 1px;
+    border-left-width: 1px;
+}
+
+.unity-base-dropdown__item:hover:enabled {
+    background-color: rgb(11, 36, 133);
+    border-left-color: rgb(0, 254, 255);
+    border-right-color: rgb(0, 254, 255);
+    border-top-color: rgb(0, 254, 255);
+    border-bottom-color: rgb(0, 254, 255);
+    border-top-width: 1px;
+    border-right-width: 1px;
+    border-bottom-width: 1px;
+    border-left-width: 1px;
+}
+
+.unity-base-dropdown__checkmark {
+    width: 16px;
+    height: 16px;
+    align-self: center;
+}
+
+.unity-base-popup-field__arrow {
+    -unity-background-image-tint-color: rgb(0, 212, 255);
+}

@@ -208,6 +208,7 @@ MonoBehaviour:
     pitchMin: 0.7
     pitchMax: 1.25
     volume: 1
+    loop: 0
     key: GlassBreak
 --- !u!82 &1893200505673192250
 AudioSource:
@@ -220,7 +221,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: -7958570813926769394, guid: d09a064bce5248f4986ddb7654f2455f, type: 2}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: dd20537fd548e204b81aaa41fba8ba4f, type: 3}
+  m_Resource: {fileID: 0}
   m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1

@@ -14,5 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GamePersistanceSO
   _mainMenu: MainMenu
   _latestUnlockedLevelID: 
-  _LevelDifficulty: 0
+  _LevelDifficulty: 1
   _lowVFXEnabled: 1

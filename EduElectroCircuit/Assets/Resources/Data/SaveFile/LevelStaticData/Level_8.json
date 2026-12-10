@@ -2,7 +2,5 @@
     "levelName": "Cívky v AC",
     "loadSceneID": "Level_8",
     "nextSceneID": "Level_9",
-    "imagePath": "Images/Level_8",
-    "locked": false,
-    "fullComplete": false
+    "imagePath": "Images/Level_8"
 }

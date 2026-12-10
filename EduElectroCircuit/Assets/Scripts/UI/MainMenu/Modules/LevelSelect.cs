@@ -37,13 +37,12 @@ public class LevelSelect
     private VisualElement _levelDetailFrame;
 
     private Image _levelImage;
-
-    private MainMenuUIControl _mainMenuControl;
+    private Action<MenuTransitions> _transitonAction;
     private LevelData _selectedLevel;
 
-    public void InitLevelSelect(VisualElement levelSelectContainer, MainMenuUIControl mainMenuControl)
+    public void InitLevelSelect(VisualElement levelSelectContainer, Action<MenuTransitions> transitionAction)
     {
-        _mainMenuControl = mainMenuControl;
+        _transitonAction = transitionAction;
         _levelSelectContainer = levelSelectContainer;
         _levelSelectPanel = _levelSelectContainer.Q<VisualElement>("LevelSelectPanel");
         _levelSelectPanel.RegisterCallback<GeometryChangedEvent>(OnGeometryChanged);
@@ -122,13 +121,13 @@ public class LevelSelect
 
     private void OnMenuBack()
     {
-        _mainMenuControl.Transition(MainMenuTransitions.LEVELS_TO_MAIN_MENU);
+        _transitonAction.Invoke(MenuTransitions.LEVELS_TO_MAIN_MENU);
     }
 
     private void OnLevelStart()
     {
         PersistanceManager.SetLevelToLoad(_selectedLevel, Enum.Parse<LevelDifficulty>(_difficultyField.value));
-        _mainMenuControl.Transition(MainMenuTransitions.TO_GAME);
+        _transitonAction.Invoke(MenuTransitions.TO_GAME);
     }
 
     private DifficultyPanel DifficultyPanelLoader(VisualElement panel)

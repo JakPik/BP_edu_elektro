@@ -1,0 +1,38 @@
+:root {
+}
+
+Toggle {
+    font-size: 35px;
+    color: rgb(255, 150, 0);
+    -unity-text-outline-color: rgb(51, 30, 0);
+    -unity-font-style: bold;
+    -unity-text-outline-width: 1.5px;
+    -unity-font-definition: resource("Fonts/TIMES");
+    border-right-width: 40px;
+    border-left-width: 40px;
+    border-top-width: 5px;
+    border-bottom-width: 15px;
+}
+
+Toggle #unity-checkmark {
+    background-color: rgb(16, 30, 83);
+    border-left-color: rgb(93, 170, 189);
+    border-right-color: rgb(93, 170, 189);
+    border-top-color: rgb(93, 170, 189);
+    border-bottom-color: rgb(93, 170, 189);
+    border-top-width: 2px;
+    border-right-width: 2px;
+    border-bottom-width: 2px;
+    border-left-width: 2px;
+    width: 40px;
+    height: 40px;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+    border-bottom-right-radius: 10px;
+    border-bottom-left-radius: 10px;
+    -unity-background-image-tint-color: rgb(0, 212, 255);
+}
+
+Toggle Label {
+    margin-right: 50px;
+}

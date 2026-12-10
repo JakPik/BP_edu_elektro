@@ -2,7 +2,5 @@
     "levelName": "Kondenzátory v AC",
     "loadSceneID": "Level_7",
     "nextSceneID": "Level_8",
-    "imagePath": "Images/Level_7",
-    "locked": false,
-    "fullComplete": false
+    "imagePath": "Images/Level_7"
 }

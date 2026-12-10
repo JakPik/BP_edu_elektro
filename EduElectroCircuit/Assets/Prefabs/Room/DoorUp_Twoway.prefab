@@ -147,11 +147,13 @@ MonoBehaviour:
     pitchMin: 0.8
     pitchMax: 1.1
     volume: 1.3
+    loop: 0
     key: DoorOpen
   - audioClip: {fileID: 8300000, guid: 846d5439a03cc4c45865c03158775e4e, type: 3}
     pitchMin: 1
     pitchMax: 1.2
     volume: 1.3
+    loop: 0
     key: DoorClose
 --- !u!82 &2219959190089635025
 AudioSource:
@@ -162,7 +164,7 @@ AudioSource:
   m_GameObject: {fileID: 4346033298031816949}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: -7958570813926769394, guid: d09a064bce5248f4986ddb7654f2455f, type: 2}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 1

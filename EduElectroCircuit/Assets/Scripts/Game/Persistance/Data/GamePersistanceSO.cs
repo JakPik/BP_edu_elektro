@@ -13,8 +13,32 @@ public class GamePersistanceSO: ScriptableObject
     private string _nextLoadID;
     private string _continueLevel;
 
+    private GameDataDTO gameData;
+
     private const string _defaultLevelToLoad = "Level_1";
 
+    public GameDataDTO GetGameData() {
+        if(!gameData.DataLoaded())
+        {
+            gameData = JsonManager.LoadGameData();
+        }
+        return gameData;
+    }
+
+    public void SaveGamedata(GameDataDTO gameDataDTO)
+    {
+        gameDataDTO.currentLevelID = gameData.currentLevelID;
+        gameDataDTO.latestUnlockedLevelID = gameData.latestUnlockedLevelID;
+        gameDataDTO.continueLevelID = gameData.continueLevelID;
+        JsonManager.SaveGameData(gameDataDTO);
+        gameData = gameDataDTO;
+    }
+
+    public void RevertDefaultGameData()
+    {
+        gameData.SetDefaultData();
+        JsonManager.SaveGameData(gameData);
+    }
 
     public IEnumerator LoadingLevel()
     {
@@ -25,7 +49,7 @@ public class GamePersistanceSO: ScriptableObject
         yield return _curLevel.LoadLevelData();
     }
 
-    public bool IsLowVFXEnabled() => _lowVFXEnabled;
+    public VFXLevel GetVFXLevel() => gameData.vfxLevel;
 
     public void UpdateLevelData(DifficultyData currentLevelData)
     {

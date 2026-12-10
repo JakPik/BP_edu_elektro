@@ -3,7 +3,7 @@ using UnityEngine.UIElements;
 
 public abstract class VFXLevelEventHandler: MonoBehaviour
 {
-    [SerializeField] protected GenericEventChannel<VFXLevelChange> _vfxLevelChangeChannel;
+    [SerializeField] protected GenericVoidEventChannel _vfxLevelChangeChannel;
     private float _defaultPanelAlpha = 0f;
     private const float TransparencyOff = 1f;
 
@@ -19,9 +19,9 @@ public abstract class VFXLevelEventHandler: MonoBehaviour
         OnDisableCall();
     }
 
-    private void VFXLevelChanged(VFXLevelChange @event)
+    private void VFXLevelChanged()
     {
-        switch(@event.vFXLevel)
+        switch(PersistanceManager.GetVFXLevel())
         {
             case VFXLevel.HIGH_VFX:
                 SetHighVFX();

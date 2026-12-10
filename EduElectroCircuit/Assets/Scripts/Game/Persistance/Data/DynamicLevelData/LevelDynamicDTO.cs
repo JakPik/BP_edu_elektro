@@ -4,14 +4,14 @@ using System;
 public class LevelDynamicDTO
 {
     public string levelGrade;
-    public DifficultyDTO bestEasyDifficultyScrore;
+    public DifficultyDTO bestEasyDifficultyScore;
     public DifficultyDTO bestNormalDifficultyScore;
     public DifficultyDTO bestHardDifficultyScore;
 
     public LevelDynamicDTO(LevelDynamicData levelDynamicData)
     {
         levelGrade = levelDynamicData.LevelGrade.ToString();
-        bestEasyDifficultyScrore = new DifficultyDTO(levelDynamicData.BestEasyDifficultyScrore);
+        bestEasyDifficultyScore = new DifficultyDTO(levelDynamicData.BestEasyDifficultyScrore);
         bestNormalDifficultyScore = new DifficultyDTO(levelDynamicData.BestNormalDifficultyScore);
         bestHardDifficultyScore = new DifficultyDTO(levelDynamicData.BestHardDifficultyScore);
     }
@@ -19,7 +19,7 @@ public class LevelDynamicDTO
     public LevelDynamicDTO()
     {
         levelGrade = EvaluationGrade.N_A.ToString();
-        bestEasyDifficultyScrore = new DifficultyDTO();
+        bestEasyDifficultyScore = new DifficultyDTO();
         bestNormalDifficultyScore = new DifficultyDTO();
         bestHardDifficultyScore = new DifficultyDTO();
     }
@@ -28,7 +28,7 @@ public class LevelDynamicDTO
     {
         return new LevelDynamicData(
             Enum.Parse<EvaluationGrade>(levelGrade),
-            bestEasyDifficultyScrore.DTO_ToDifficultyData(),
+            bestEasyDifficultyScore.DTO_ToDifficultyData(),
             bestNormalDifficultyScore.DTO_ToDifficultyData(),
             bestHardDifficultyScore.DTO_ToDifficultyData()
         );
