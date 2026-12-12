@@ -8,7 +8,8 @@
                     "sourceValue": {
                         "real": 12.0,
                         "imaginary": 0.0
-                    }
+                    },
+                    "frequency": 0.0
                 }
             ],
             "doorPanelDTOs": [
@@ -38,6 +39,18 @@
                     }
                 },
                 {
+                    "name": "Resistor (2)",
+                    "position": {
+                        "x": 5.0,
+                        "y": 0.0,
+                        "z": 3.5
+                    },
+                    "resistance": {
+                        "real": 2200.0,
+                        "imaginary": 0.0
+                    }
+                },
+                {
                     "name": "Resistor (1)",
                     "position": {
                         "x": 5.517848014831543,
@@ -50,7 +63,9 @@
                     }
                 }
             ],
-            "lightbulbs": []
+            "lightbulbs": [],
+            "capacitors": [],
+            "inductors": []
         },
         {
             "sourcePanelDTOs": [
@@ -60,7 +75,8 @@
                     "sourceValue": {
                         "real": 25.0,
                         "imaginary": 0.0
-                    }
+                    },
+                    "frequency": 0.0
                 }
             ],
             "doorPanelDTOs": [
@@ -124,9 +140,35 @@
                         "real": 1000.0,
                         "imaginary": 0.0
                     }
+                },
+                {
+                    "name": "Resistor (4)",
+                    "position": {
+                        "x": -2.0,
+                        "y": 0.0,
+                        "z": 15.0
+                    },
+                    "resistance": {
+                        "real": 250.0,
+                        "imaginary": 0.0
+                    }
+                },
+                {
+                    "name": "Resistor (5)",
+                    "position": {
+                        "x": -1.5,
+                        "y": 0.0,
+                        "z": 16.5
+                    },
+                    "resistance": {
+                        "real": 750.0,
+                        "imaginary": 0.0
+                    }
                 }
             ],
-            "lightbulbs": []
+            "lightbulbs": [],
+            "capacitors": [],
+            "inductors": []
         },
         {
             "sourcePanelDTOs": [
@@ -136,7 +178,8 @@
                     "sourceValue": {
                         "real": 18.0,
                         "imaginary": 0.0
-                    }
+                    },
+                    "frequency": 0.0
                 }
             ],
             "doorPanelDTOs": [
@@ -190,7 +233,9 @@
                     }
                 }
             ],
-            "lightbulbs": []
+            "lightbulbs": [],
+            "capacitors": [],
+            "inductors": []
         },
         {
             "sourcePanelDTOs": [
@@ -200,7 +245,8 @@
                     "sourceValue": {
                         "real": 32.0,
                         "imaginary": 0.0
-                    }
+                    },
+                    "frequency": 0.0
                 }
             ],
             "doorPanelDTOs": [
@@ -278,7 +324,9 @@
                     }
                 }
             ],
-            "lightbulbs": []
+            "lightbulbs": [],
+            "capacitors": [],
+            "inductors": []
         }
     ]
 }
