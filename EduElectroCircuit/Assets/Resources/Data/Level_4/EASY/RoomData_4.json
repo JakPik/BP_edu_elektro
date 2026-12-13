@@ -1,0 +1,415 @@
+{
+    "roomConfigurations": [
+        {
+            "sourcePanelDTOs": [
+                {
+                    "sourceType": "CURRENT",
+                    "signalType": "DC",
+                    "sourceValue": {
+                        "real": 10.0,
+                        "imaginary": 0.0
+                    },
+                    "frequency": 0.0
+                }
+            ],
+            "doorPanelDTOs": [
+                {
+                    "expectedValueType": "CURRENT",
+                    "expectedValue": {
+                        "real": 6.5,
+                        "imaginary": 0.0
+                    },
+                    "resistance": {
+                        "real": 35.0,
+                        "imaginary": 0.0
+                    }
+                }
+            ],
+            "resistors": [
+                {
+                    "name": "Resistor (2)",
+                    "position": {
+                        "x": -4.016139030456543,
+                        "y": 0.0,
+                        "z": -2.6193249225616457
+                    },
+                    "resistance": {
+                        "real": 27.0,
+                        "imaginary": 0.0
+                    }
+                }
+            ],
+            "lightbulbs": [
+                {
+                    "name": "LightBulb",
+                    "position": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 10.0
+                    },
+                    "lightbulbData": {
+                        "type": 3,
+                        "resistance": {
+                            "real": 38.0,
+                            "imaginary": 0.0
+                        },
+                        "ratedVoltage": {
+                            "real": 131.0,
+                            "imaginary": 0.0
+                        },
+                        "maxVoltage": {
+                            "real": 134.0,
+                            "imaginary": 0.0
+                        }
+                    }
+                },
+                {
+                    "name": "LightBulb (1)",
+                    "position": {
+                        "x": -4.0,
+                        "y": 0.0,
+                        "z": 10.0
+                    },
+                    "lightbulbData": {
+                        "type": 3,
+                        "resistance": {
+                            "real": 28.0,
+                            "imaginary": 0.0
+                        },
+                        "ratedVoltage": {
+                            "real": 131.0,
+                            "imaginary": 0.0
+                        },
+                        "maxVoltage": {
+                            "real": 134.0,
+                            "imaginary": 0.0
+                        }
+                    }
+                },
+                {
+                    "name": "LightBulb (2)",
+                    "position": {
+                        "x": -2.5,
+                        "y": 0.0,
+                        "z": 12.0
+                    },
+                    "lightbulbData": {
+                        "type": 3,
+                        "resistance": {
+                            "real": 38.0,
+                            "imaginary": 0.0
+                        },
+                        "ratedVoltage": {
+                            "real": 100.0,
+                            "imaginary": 0.0
+                        },
+                        "maxVoltage": {
+                            "real": 110.0,
+                            "imaginary": 0.0
+                        }
+                    }
+                }
+            ],
+            "capacitors": [],
+            "inductors": []
+        },
+        {
+            "sourcePanelDTOs": [
+                {
+                    "sourceType": "VOLTAGE",
+                    "signalType": "DC",
+                    "sourceValue": {
+                        "real": 360.0,
+                        "imaginary": 0.0
+                    },
+                    "frequency": 0.0
+                }
+            ],
+            "doorPanelDTOs": [
+                {
+                    "expectedValueType": "VOLTAGE",
+                    "expectedValue": {
+                        "real": 120.0,
+                        "imaginary": 0.0
+                    },
+                    "resistance": {
+                        "real": 80.0,
+                        "imaginary": 0.0
+                    }
+                }
+            ],
+            "resistors": [
+                {
+                    "name": "Resistor",
+                    "position": {
+                        "x": 2.25472354888916,
+                        "y": 0.0,
+                        "z": -1.119791030883789
+                    },
+                    "resistance": {
+                        "real": 100.0,
+                        "imaginary": 0.0
+                    }
+                },
+                {
+                    "name": "Resistor (1)",
+                    "position": {
+                        "x": -0.24527645111083985,
+                        "y": 0.0,
+                        "z": 11.880208969116211
+                    },
+                    "resistance": {
+                        "real": 110.0,
+                        "imaginary": 0.0
+                    }
+                },
+                {
+                    "name": "Resistor (2)",
+                    "position": {
+                        "x": 2.25472354888916,
+                        "y": 0.0,
+                        "z": 11.380208969116211
+                    },
+                    "resistance": {
+                        "real": 90.0,
+                        "imaginary": 0.0
+                    }
+                },
+                {
+                    "name": "Resistor (3)",
+                    "position": {
+                        "x": 1.2547235488891602,
+                        "y": 0.0,
+                        "z": 8.380208969116211
+                    },
+                    "resistance": {
+                        "real": 120.0,
+                        "imaginary": 0.0
+                    }
+                },
+                {
+                    "name": "Resistor (4)",
+                    "position": {
+                        "x": -2.74527645111084,
+                        "y": 0.0,
+                        "z": -1.119791030883789
+                    },
+                    "resistance": {
+                        "real": 80.0,
+                        "imaginary": 0.0
+                    }
+                }
+            ],
+            "lightbulbs": [
+                {
+                    "name": "LightBulb",
+                    "position": {
+                        "x": -2.954343795776367,
+                        "y": 0.0,
+                        "z": -2.327829360961914
+                    },
+                    "lightbulbData": {
+                        "type": 3,
+                        "resistance": {
+                            "real": 60.0,
+                            "imaginary": 0.0
+                        },
+                        "ratedVoltage": {
+                            "real": 120.0,
+                            "imaginary": 0.0
+                        },
+                        "maxVoltage": {
+                            "real": 132.0,
+                            "imaginary": 0.0
+                        }
+                    }
+                },
+                {
+                    "name": "LightBulb (1)",
+                    "position": {
+                        "x": -4.454343795776367,
+                        "y": 0.0,
+                        "z": -2.327829360961914
+                    },
+                    "lightbulbData": {
+                        "type": 3,
+                        "resistance": {
+                            "real": 80.0,
+                            "imaginary": 0.0
+                        },
+                        "ratedVoltage": {
+                            "real": 15.0,
+                            "imaginary": 0.0
+                        },
+                        "maxVoltage": {
+                            "real": 25.0,
+                            "imaginary": 0.0
+                        }
+                    }
+                },
+                {
+                    "name": "LightBulb (2)",
+                    "position": {
+                        "x": -5.954343795776367,
+                        "y": 0.0,
+                        "z": -2.827829360961914
+                    },
+                    "lightbulbData": {
+                        "type": 3,
+                        "resistance": {
+                            "real": 50.0,
+                            "imaginary": 0.0
+                        },
+                        "ratedVoltage": {
+                            "real": 60.0,
+                            "imaginary": 0.0
+                        },
+                        "maxVoltage": {
+                            "real": 66.0,
+                            "imaginary": 0.0
+                        }
+                    }
+                }
+            ],
+            "capacitors": [],
+            "inductors": []
+        },
+        {
+            "sourcePanelDTOs": [
+                {
+                    "sourceType": "CURRENT",
+                    "signalType": "DC",
+                    "sourceValue": {
+                        "real": 12.0,
+                        "imaginary": 0.0
+                    },
+                    "frequency": 0.0
+                }
+            ],
+            "doorPanelDTOs": [
+                {
+                    "expectedValueType": "VOLTAGE",
+                    "expectedValue": {
+                        "real": 60.0,
+                        "imaginary": 0.0
+                    },
+                    "resistance": {
+                        "real": 5.0,
+                        "imaginary": 0.0
+                    }
+                }
+            ],
+            "resistors": [
+                {
+                    "name": "Resistor",
+                    "position": {
+                        "x": 0.0,
+                        "y": 0.0,
+                        "z": 0.0
+                    },
+                    "resistance": {
+                        "real": 15.0,
+                        "imaginary": 0.0
+                    }
+                },
+                {
+                    "name": "Resistor (1)",
+                    "position": {
+                        "x": -2.0,
+                        "y": 0.0,
+                        "z": -1.0
+                    },
+                    "resistance": {
+                        "real": 25.0,
+                        "imaginary": 0.0
+                    }
+                },
+                {
+                    "name": "Resistor (2)",
+                    "position": {
+                        "x": -3.0,
+                        "y": 0.0,
+                        "z": 3.5
+                    },
+                    "resistance": {
+                        "real": 103.0,
+                        "imaginary": 0.0
+                    }
+                }
+            ],
+            "lightbulbs": [
+                {
+                    "name": "LightBulb",
+                    "position": {
+                        "x": -1.0,
+                        "y": 0.0,
+                        "z": -8.5
+                    },
+                    "lightbulbData": {
+                        "type": 3,
+                        "resistance": {
+                            "real": 5.0,
+                            "imaginary": 0.0
+                        },
+                        "ratedVoltage": {
+                            "real": 55.0,
+                            "imaginary": 0.0
+                        },
+                        "maxVoltage": {
+                            "real": 60.0,
+                            "imaginary": 0.0
+                        }
+                    }
+                },
+                {
+                    "name": "LightBulb (1)",
+                    "position": {
+                        "x": 1.0,
+                        "y": 0.0,
+                        "z": -7.5
+                    },
+                    "lightbulbData": {
+                        "type": 3,
+                        "resistance": {
+                            "real": 5.0,
+                            "imaginary": 0.0
+                        },
+                        "ratedVoltage": {
+                            "real": 32.0,
+                            "imaginary": 0.0
+                        },
+                        "maxVoltage": {
+                            "real": 35.0,
+                            "imaginary": 0.0
+                        }
+                    }
+                },
+                {
+                    "name": "LightBulb (2)",
+                    "position": {
+                        "x": 4.0,
+                        "y": 0.0,
+                        "z": 3.0
+                    },
+                    "lightbulbData": {
+                        "type": 3,
+                        "resistance": {
+                            "real": 5.0,
+                            "imaginary": 0.0
+                        },
+                        "ratedVoltage": {
+                            "real": 10.0,
+                            "imaginary": 0.0
+                        },
+                        "maxVoltage": {
+                            "real": 11.0,
+                            "imaginary": 0.0
+                        }
+                    }
+                }
+            ],
+            "capacitors": [],
+            "inductors": []
+        }
+    ]
+}
