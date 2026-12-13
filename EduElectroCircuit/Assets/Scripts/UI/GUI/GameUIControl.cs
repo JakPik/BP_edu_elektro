@@ -31,6 +31,10 @@ public class GameUIControl : MonoBehaviour
 
 
     private VisualElement _pauseGUI;
+    private VisualElement _pauseGUIPanel;
+    private Label _levelLabel;
+    private Label _levelDescription;
+
     private Button _resumeButton;
     private Button _restartButton;
     private Button _settingsButton;
@@ -69,26 +73,33 @@ public class GameUIControl : MonoBehaviour
     private void Start() {
         _settingsMenu.InitSettingsMenu(this, _uiDocument.rootVisualElement.Q<VisualElement>("SettingsPanel"), Transition, OnDataChange);
         _vfxLevelChangeChannel.RaiseEvent(this.name);
+        (string levelName, string levelDescription) descriptor = PersistanceManager.GetLevelDescriptor();
+        _levelLabel.text = descriptor.levelName;
+        _levelDescription.text = descriptor.levelDescription;
     }
 
     public void SetUpGUI()
     {
         _pauseGUI = _uiDocument.rootVisualElement.Q<VisualElement>("PauseGUI");
+        _pauseGUIPanel = _uiDocument.rootVisualElement.Q<VisualElement>("PausePanel");
         _playerGUI = _uiDocument.rootVisualElement.Q<VisualElement>("PlayerGUI");
         _fadePanel = _uiDocument.rootVisualElement.Q<VisualElement>("Fade");
         _levelEndPanel = _uiDocument.rootVisualElement.Q<VisualElement>("LevelEnd");
         _settingsMenuPanel = _uiDocument.rootVisualElement.Q<VisualElement>("SettingsPanel");
 
-        _resumeButton = _uiDocument.rootVisualElement.Q<Button>("ResumeButton");
-        _restartButton = _uiDocument.rootVisualElement.Q<Button>("RestartButton");
-        _settingsButton = _uiDocument.rootVisualElement.Q<Button>("SettingsButton");
-        _mainMenuButton = _uiDocument.rootVisualElement.Q<Button>("MainMenuButton");
+        _levelLabel = _pauseGUIPanel.Q<Label>("LevelLabel");
+        _levelDescription = _pauseGUIPanel.Q<Label>("LevelDescription");
+        _resumeButton = _pauseGUIPanel.Q<Button>("ResumeButton");
+        _restartButton = _pauseGUIPanel.Q<Button>("RestartButton");
+        _settingsButton = _pauseGUIPanel.Q<Button>("SettingsButton");
+        _mainMenuButton = _pauseGUIPanel.Q<Button>("MainMenuButton");
 
         _levelEndDisplay = new LevelEndDisplay(this, _levelEndPanel);
 
         _levelEndPanel.style.display = DisplayStyle.None;
 
         _interactionControl = new InteractionControl(_playerGUI, this);
+        SwitchVisibility(false, _pauseGUI);
     }
 
     public void Transition(MenuTransitions transition)
@@ -130,8 +141,8 @@ public class GameUIControl : MonoBehaviour
 
     private IEnumerator AnimatePauseMenuTransition()
     {
-        float start = _pauseGUI.resolvedStyle.translate.y;
-        float end = start == 0f? -_pauseGUI.resolvedStyle.height: 0f;
+        float start = _pauseGUIPanel.resolvedStyle.translate.y;
+        float end = start == 0f? -_pauseGUIPanel.resolvedStyle.height: 0f;
         float elapsed = 0f;
         float t = 0f;
 
@@ -141,7 +152,7 @@ public class GameUIControl : MonoBehaviour
             elapsed += Time.deltaTime;
             t = Mathf.Clamp01(elapsed / _animDuration);
 
-            _pauseGUI.style.translate = new Translate(
+            _pauseGUIPanel.style.translate = new Translate(
             0,
             Mathf.Lerp(start, end, t),
             0);

@@ -56,6 +56,13 @@ public class GamePersistanceSO: ScriptableObject
         _curLevel.UpdateLevelData(_LevelDifficulty, currentLevelData);
     }
 
+    public (string levelName, string levelDescription) GetLevelDescriptor()
+    {
+        string levelName = _curLevel.LevelStaticData.LoadSceneID.Replace("Level_", "Úroveň ");
+        string levelDescription = _curLevel.LevelStaticData.LevelName;
+        return (levelName, levelDescription);
+    }
+
     public LevelImprovements GetLevelImprovements() => _curLevel.LevelDynamicData.GetLevelImprovements();
 
     public void SetLevelToLoad(LevelData level, LevelDifficulty levelDifficulty)

@@ -48,6 +48,8 @@ public static class PersistanceManager
         return _gamePersistance.GetLevelIDToLoad();
     }
 
+    public static (string levelName, string levelDescription) GetLevelDescriptor() => _gamePersistance.GetLevelDescriptor();
+
     public static LevelDifficulty GetLevelDifficulty() => _gamePersistance.GetLevelDifficulty();
 
     public static string GetLevelDifficultyDisplayValue() => LevelDifficultyExtension.ToDisplayString(_gamePersistance.GetLevelDifficulty());

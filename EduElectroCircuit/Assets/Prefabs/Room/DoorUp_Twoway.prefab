@@ -76,7 +76,6 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 4789053939871069542}
-  - {fileID: 4829003830593591380}
   - {fileID: 5104297576247566384}
   - {fileID: 1758667064150200732}
   - {fileID: 4409317903753130961}
@@ -129,7 +128,7 @@ MonoBehaviour:
   _audioPlayer: {fileID: 6113838813086461929}
   _doorOpenKey: DoorOpen
   _doorCloseKey: DoorClose
-  _door: {fileID: 5989531151852932071}
+  _door: {fileID: 7582416653669349643}
 --- !u!114 &6113838813086461929
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -264,7 +263,6 @@ GameObject:
   - component: {fileID: 4829003830593591380}
   - component: {fileID: 4470506401304728183}
   - component: {fileID: 4326947471777563297}
-  - component: {fileID: 5328006152349991918}
   m_Layer: 0
   m_Name: Door_UP_LOD1
   m_TagString: Untagged
@@ -285,7 +283,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 219510229816347323}
+  m_Father: {fileID: 5104297576247566384}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!23 &4470506401304728183
 MeshRenderer:
@@ -344,27 +342,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5989531151852932071}
   m_Mesh: {fileID: -363941593923660079, guid: f02ef7169ad750144a7ce550203e578d, type: 3}
---- !u!65 &5328006152349991918
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5989531151852932071}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 2, y: 2.9999974, z: 0.15958597}
-  m_Center: {x: 0, y: 1.4999996, z: 0}
 --- !u!1 &7582416653669349643
 GameObject:
   m_ObjectHideFlags: 0
@@ -382,7 +359,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &5104297576247566384
 Transform:
   m_ObjectHideFlags: 0
@@ -397,6 +374,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 7458694736926296005}
+  - {fileID: 4829003830593591380}
   m_Father: {fileID: 219510229816347323}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!205 &3216600900286898695

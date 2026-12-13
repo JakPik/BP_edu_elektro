@@ -1,6 +1,6 @@
 .menu-button {
     font-size: 50px;
-    background-color: rgb(14, 41, 101);
+    background-color: rgb(143, 91, 33);
     border-top-width: 5px;
     border-right-width: 5px;
     border-bottom-width: 5px;
@@ -9,32 +9,32 @@
     border-top-right-radius: 15px;
     border-bottom-right-radius: 15px;
     border-bottom-left-radius: 15px;
-    border-left-color: rgb(43, 130, 154);
-    border-right-color: rgb(43, 130, 154);
-    border-top-color: rgb(43, 130, 154);
-    border-bottom-color: rgb(43, 130, 154);
+    border-left-color: rgb(218, 150, 74);
+    border-right-color: rgb(218, 150, 74);
+    border-top-color: rgb(218, 150, 74);
+    border-bottom-color: rgb(218, 150, 74);
     transition-duration: 0.5s;
     transition-timing-function: ease-in-out-back;
-    color: rgb(255, 255, 255);
-    -unity-text-outline-width: 1px;
-    -unity-text-outline-color: rgb(20, 0, 134);
+    color: rgb(255, 229, 0);
+    -unity-text-outline-width: 3px;
+    -unity-text-outline-color: rgb(84, 52, 0);
     width: 300px;
     -unity-font-definition: resource("Fonts/TIMES");
     -unity-font-style: bold;
 }
 
 .menu-button:enabled:hover {
-    background-color: rgb(65, 102, 184);
-    border-left-color: rgb(255, 255, 255);
-    border-right-color: rgb(255, 255, 255);
-    border-top-color: rgb(255, 255, 255);
-    border-bottom-color: rgb(255, 255, 255);
+    background-color: rgb(176, 129, 45);
+    border-left-color: rgb(255, 223, 148);
+    border-right-color: rgb(255, 223, 148);
+    border-top-color: rgb(255, 223, 148);
+    border-bottom-color: rgb(255, 223, 148);
     scale: 1.1 1.1;
     transition-timing-function: ease-out-back;
     transition-duration: 1s;
     -unity-font-style: bold;
-    color: rgb(255, 196, 82);
-    -unity-text-outline-width: 1.5px;
+    color: rgb(204, 246, 255);
+    -unity-text-outline-width: 2px;
     -unity-text-outline-color: rgb(0, 0, 0);
 }
 
