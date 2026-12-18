@@ -182,6 +182,12 @@ public class GameUIControl : MonoBehaviour
         _restartButton.clicked += OnRestart;
         _settingsButton.clicked += OnSettings;
         _mainMenuButton.clicked += OnMainMenu;
+
+        _resumeButton.RegisterCallback<PointerEnterEvent>(evt => UIAudioManager.Instance?.PlayButtonHover());
+        _restartButton.RegisterCallback<PointerEnterEvent>(evt => UIAudioManager.Instance?.PlayButtonHover());
+        _settingsButton.RegisterCallback<PointerEnterEvent>(evt => UIAudioManager.Instance?.PlayButtonHover());
+        _mainMenuButton.RegisterCallback<PointerEnterEvent>(evt => UIAudioManager.Instance?.PlayButtonHover());
+
         _levelEndDisplay.OnEnable();
         _reload.OnEventRaised += OnReload;
     }
@@ -234,6 +240,7 @@ public class GameUIControl : MonoBehaviour
 
     private void OnResume()
     {
+        UIAudioManager.Instance?.PlayButtonClick();
         _paused = false;
         UnityEngine.Cursor.lockState = CursorLockMode.Locked;
         SwitchVisibility(true, _playerGUI);
@@ -243,21 +250,25 @@ public class GameUIControl : MonoBehaviour
 
     private void OnRestart()
     {
+        UIAudioManager.Instance?.PlayButtonClick();
         StartCoroutine(Restart());
     }
 
     private void OnSettings()
     {
+        UIAudioManager.Instance?.PlayButtonClick();
         Transition(MenuTransitions.MENU_TO_SETTINGS);
     }
 
     public void OnMainMenu()
     {
+        UIAudioManager.Instance?.PlayButtonClick();
         StartCoroutine(SceneTransition(PersistanceManager.GetMainMenuID()));
     }
 
     public void OnNextLevel()
     {
+        UIAudioManager.Instance?.PlayButtonClick();
         UnityEngine.Cursor.lockState = CursorLockMode.Locked;
 
         StartCoroutine(SceneTransition(PersistanceManager.GetLevelIDToLoad()));

@@ -22,6 +22,12 @@ public class Node_Source : Node
     [Header("Event Channels")]
     [SerializeField] private GenericEventChannel<NodeStateChange> _nodeStateChangeChannel;
 
+    [Header("Audio refferences")]
+    [SerializeField] protected AudioPlayer _audioPlayer;
+    [SerializeField] protected string _powerOnKey;
+    [SerializeField] protected string _powerOffKey;
+
+
     #endregion
 
     void Start()
@@ -157,7 +163,11 @@ public class Node_Source : Node
 
     public void Calculate(bool isOn)
     {
-        if(_locked != isOn) _circuitActiveStateEventChannel.RaiseEvent(new CircuitActiveStateEvent(isOn, _nodeCircuit_ID), this.name);
+        if(_locked != isOn) 
+        {
+            _circuitActiveStateEventChannel.RaiseEvent(new CircuitActiveStateEvent(isOn, _nodeCircuit_ID), this.name);
+            _audioPlayer.PlaySound(isOn? _powerOnKey : _powerOffKey);
+        }
         _locked = isOn;
         if (!isOn) return;
         if (!_connected)

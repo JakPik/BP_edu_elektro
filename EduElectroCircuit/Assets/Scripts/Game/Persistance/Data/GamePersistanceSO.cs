@@ -6,38 +6,35 @@ using UnityEngine.SceneManagement;
 public class GamePersistanceSO: ScriptableObject
 {
     [SerializeField] private string _mainMenu;
-    [SerializeField] private string _latestUnlockedLevelID;
     [SerializeField] private LevelData _curLevel;
     [SerializeField] private LevelDifficulty _LevelDifficulty;
-    [SerializeField] private bool _lowVFXEnabled = false;
     private string _nextLoadID;
-    private string _continueLevel;
 
-    private GameDataDTO gameData;
+    private GameDataDTO _gameData;
 
     private const string _defaultLevelToLoad = "Level_1";
 
     public GameDataDTO GetGameData() {
-        if(!gameData.DataLoaded())
+        if(!_gameData.DataLoaded())
         {
-            gameData = JsonManager.LoadGameData();
+            _gameData = JsonManager.LoadGameData();
         }
-        return gameData;
+        return _gameData;
     }
 
     public void SaveGamedata(GameDataDTO gameDataDTO)
     {
-        gameDataDTO.currentLevelID = gameData.currentLevelID;
-        gameDataDTO.latestUnlockedLevelID = gameData.latestUnlockedLevelID;
-        gameDataDTO.continueLevelID = gameData.continueLevelID;
+        gameDataDTO.currentLevelID = _gameData.currentLevelID;
+        gameDataDTO.latestUnlockedLevelID = _gameData.latestUnlockedLevelID;
+        gameDataDTO.continueLevelID = _gameData.continueLevelID;
         JsonManager.SaveGameData(gameDataDTO);
-        gameData = gameDataDTO;
+        _gameData = gameDataDTO;
     }
 
     public void RevertDefaultGameData()
     {
-        gameData.SetDefaultData();
-        JsonManager.SaveGameData(gameData);
+        _gameData.SetDefaultData();
+        JsonManager.SaveGameData(_gameData);
     }
 
     public IEnumerator LoadingLevel()
@@ -46,10 +43,13 @@ public class GamePersistanceSO: ScriptableObject
         {
             _curLevel = new LevelData(JsonManager.LoadLevelStaticData(SceneManager.GetActiveScene().name).DTO_ToLevelStaticData());
         }
+        _gameData.continueLevelDifficulty = _LevelDifficulty;
+        _gameData.continueLevelID = _curLevel.LevelStaticData.LoadSceneID;
+        JsonManager.SaveGameData(_gameData);
         yield return _curLevel.LoadLevelData();
     }
 
-    public VFXLevel GetVFXLevel() => gameData.vfxLevel;
+    public VFXLevel GetVFXLevel() => _gameData.vfxLevel;
 
     public void UpdateLevelData(DifficultyData currentLevelData)
     {
@@ -75,18 +75,26 @@ public class GamePersistanceSO: ScriptableObject
     public void SetLatestUnlockedLevelToLoad()
     {
         _LevelDifficulty = LevelDifficulty.EASY;
-        _nextLoadID = _latestUnlockedLevelID;
+        _nextLoadID = _gameData.latestUnlockedLevelID;
+    }
+
+    public void SetContinueLevelToLoad()
+    {
+        _LevelDifficulty = _gameData.continueLevelDifficulty;
+        _nextLoadID = _gameData.continueLevelID;
     }
 
     public string GetLevelIDToLoad() => _nextLoadID != "" ? _nextLoadID : _defaultLevelToLoad/*_curLevel.LevelStaticData.LoadSceneID*/;
     public string GetNextLevelID() => "_nextLevelSceneID?.levelID";
+    public string GetContninueLevelID() => _gameData.continueLevelID;
     public LevelDifficulty GetLevelDifficulty() => _LevelDifficulty;
 
     public void OnLevelCompletion()
     {
+        _gameData.continueLevelID = "";
         string nextLevelLoadID = _curLevel.LevelStaticData.NextSceneID;
 
-        if(_curLevel.LevelStaticData.LoadSceneID == _latestUnlockedLevelID && nextLevelLoadID == null)
+        if(_curLevel.LevelStaticData.LoadSceneID == _gameData.latestUnlockedLevelID && nextLevelLoadID == null)
         {
             _nextLoadID = _mainMenu;
             return;
@@ -99,10 +107,11 @@ public class GamePersistanceSO: ScriptableObject
         if(levelStateFlags.locked)
         {
             //LevelStaticDTO levelStaticDTO = JsonManager.LoadLevelStaticData(nextLevelLoadID);
-            _latestUnlockedLevelID = nextLevelLoadID;
+            _gameData.latestUnlockedLevelID = nextLevelLoadID;
             levelStateFlags.locked = false;
             JsonManager.SaveLevelStateFlags(levelStateFlags, nextLevelLoadID);
         }
+        JsonManager.SaveGameData(_gameData);
         //levelDynamicDTO.locked = false;
         //JsonManager.SaveLevelPersistenceData(levelDynamicDTO, nextLevelLoadID);
     }

@@ -27,6 +27,11 @@ public abstract class CircuitComponent : MonoBehaviour, IGrabable, IInteractable
     private bool _permanentlyLockedToNode;
     [SerializeField] protected ComponentPropertyPanel _componentPropertyPanel;
 
+    [Header("Audio refferences")]
+    [SerializeField] protected AudioPlayer _audioPlayer;
+    [SerializeField] private string _nodeConectionKey;
+
+
     protected void SendData(INodeInteraction node, bool placed = true)
     {
         node?.LinkCircuitComponent(placed, this.gameObject);
@@ -55,6 +60,7 @@ public abstract class CircuitComponent : MonoBehaviour, IGrabable, IInteractable
             Vector3.Distance(transform.position, targetPosition));
         
         isConnected = true;
+        _audioPlayer.PlaySound(_nodeConectionKey);
     }
 
     private IEnumerator AnimatingPosition(Quaternion startRot, Quaternion targetRot, Vector3 targetPosition, float totalDistance)
@@ -127,6 +133,7 @@ public abstract class CircuitComponent : MonoBehaviour, IGrabable, IInteractable
             SetGrabbedState(rb, caller);
             if(isConnected)
             {
+                _audioPlayer.PlaySound(_nodeConectionKey);
                 isConnected = false;
                 SendData(nodeInteraction, false);
             }

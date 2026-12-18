@@ -30,12 +30,14 @@ public class AudioPlayer: MonoBehaviour
                 _playingLoop = true;
                 _currentlyPlaying = key;
             }
-
-            _audioSource.clip = audioFile.audioClip;
-            _audioSource.pitch = Random.Range(audioFile.pitchMin, audioFile.pitchMax);
-            _audioSource.volume = audioFile.volume;
-            _audioSource.loop = audioFile.loop;
-            _audioSource.Play();
+            AudioSource audioSource;
+            if(audioFile.dedicatedAudioSource != null) audioSource = audioFile.dedicatedAudioSource;
+            else audioSource = _audioSource;
+            audioSource.clip = audioFile.audioClip;
+            audioSource.pitch = Random.Range(audioFile.pitchMin, audioFile.pitchMax);
+            audioSource.volume = audioFile.volume;
+            audioSource.loop = audioFile.loop;
+            audioSource.Play();
         }
         else
         {
@@ -55,6 +57,7 @@ public class AudioPlayer: MonoBehaviour
 public struct AudioFile
 {
     public AudioClip audioClip;
+    public AudioSource dedicatedAudioSource;
     public float pitchMin;
     public float pitchMax;
     public float volume;

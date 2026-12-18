@@ -10,8 +10,6 @@ using System.Collections;
 using UnityEngine.UIElements;
 
 using System.Collections.Generic;
-using System;
-using UnityEngine.Audio;
 
 public class MainMenuUIControl : MonoBehaviour
 {
@@ -21,7 +19,6 @@ public class MainMenuUIControl : MonoBehaviour
     [SerializeField] private LevelSelect _levelSelect;
     [SerializeField] private MainMenu _mainMenu;
     [SerializeField] private SettingsMenu _settingsMenu;
-
 
     private VisualElement _fadePanel; 
     private void Awake() {
@@ -43,6 +40,11 @@ public class MainMenuUIControl : MonoBehaviour
         _levelSelect.PopulateLevelSelect();
 
         StartCoroutine(UpdateData());
+    }
+
+    public void PlaySound(string key)
+    {
+        
     }
 
     private void OnDataChange()

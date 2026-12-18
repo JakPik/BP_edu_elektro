@@ -164,6 +164,9 @@ MonoBehaviour:
   rb: {fileID: 7109414522287608301}
   canGrab: 1
   _componentPropertyPanel: {fileID: 8462631323445275272}
+  _audioPlayer: {fileID: 8327656905421819655}
+  _nodeConectionKey: 
+  _breakingGlassKey: GlassBreak
   bright: 0
   lightbulbData:
     type: 3
@@ -188,8 +191,6 @@ MonoBehaviour:
   ON_33P: {r: 0.6509804, g: 0.3797386, b: 0, a: 1}
   ON_66P: {r: 0.7490196, g: 0.5617647, b: 0, a: 1}
   ON_MAX: {r: 1, g: 0.9207921, b: 0, a: 1}
-  _audioPlayer: {fileID: 8327656905421819655}
-  _breakingGlassKey: GlassBreak
 --- !u!114 &8327656905421819655
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -205,6 +206,7 @@ MonoBehaviour:
   _audioSource: {fileID: 1893200505673192250}
   _audioFiles:
   - audioClip: {fileID: 8300000, guid: dd20537fd548e204b81aaa41fba8ba4f, type: 3}
+    dedicatedAudioSource: {fileID: 0}
     pitchMin: 0.7
     pitchMax: 1.25
     volume: 1
@@ -231,8 +233,8 @@ AudioSource:
   SpatializePostEffects: 0
   Priority: 128
   DopplerLevel: 1
-  MinDistance: 1
-  MaxDistance: 500
+  MinDistance: 3
+  MaxDistance: 8
   Pan2D: 0
   rolloffMode: 0
   BypassEffects: 0
@@ -267,7 +269,7 @@ AudioSource:
     m_Curve:
     - serializedVersion: 3
       time: 0
-      value: 0
+      value: 1
       inSlope: 0
       outSlope: 0
       tangentMode: 0

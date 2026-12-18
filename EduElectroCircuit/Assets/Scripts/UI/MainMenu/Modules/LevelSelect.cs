@@ -62,10 +62,17 @@ public class LevelSelect
 
         _difficultyField = _levelSelectContainer.Q<DropdownField>("DifficultyField");
 
+        _difficultyField.RegisterCallback<PointerEnterEvent>(evt => UIAudioManager.Instance.PlayButtonHover());
+        _difficultyField.RegisterCallback<PointerDownEvent>(evt => UIAudioManager.Instance.PlayButtonClick());
+
         _levelStart =_levelSelectContainer.Q<Button>("LevelStart");
         _back =_levelSelectContainer.Q<Button>("Back");
         _levelStart.clicked += OnLevelStart;
         _back.clicked += OnMenuBack;
+
+        
+        _levelStart.RegisterCallback<PointerEnterEvent>(evt => UIAudioManager.Instance.PlayButtonHover());
+        _back.RegisterCallback<PointerEnterEvent>(evt => UIAudioManager.Instance.PlayButtonHover());
 
         _levelData = new Dictionary<int, LevelData>();
 
@@ -121,11 +128,13 @@ public class LevelSelect
 
     private void OnMenuBack()
     {
+        UIAudioManager.Instance.PlayButtonClick();
         _transitonAction.Invoke(MenuTransitions.LEVELS_TO_MAIN_MENU);
     }
 
     private void OnLevelStart()
     {
+        UIAudioManager.Instance.PlayButtonClick();
         PersistanceManager.SetLevelToLoad(_selectedLevel, Enum.Parse<LevelDifficulty>(_difficultyField.value));
         _transitonAction.Invoke(MenuTransitions.TO_GAME);
     }
@@ -173,6 +182,7 @@ public class LevelSelect
             }
             else
             {
+                button.RegisterCallback<PointerEnterEvent>(evt => UIAudioManager.Instance.PlayButtonHover());
                 if(_levelData[i].LevelStaticData.LevelStateFlags.fullComplete)
                 {
                     button.AddToClassList("levelTabButton_gold");
@@ -191,6 +201,7 @@ public class LevelSelect
 
             button.clicked += () =>
             {
+                UIAudioManager.Instance.PlayButtonClick();
                 OnLevelTabClicked(index, button);
             };
 

@@ -33,26 +33,27 @@ public static class PersistanceManager
         _gamePersistance.SetLevelToLoad(levelData, levelDifficulty);
     }
 
-    public static void SetLoadLevel()
+    public static void SetLoadLevel(bool continueLevel = false)
     {
-        _gamePersistance.SetLatestUnlockedLevelToLoad();
+        if(continueLevel)
+        {
+            _gamePersistance.SetContinueLevelToLoad();
+        }
+        else
+        {
+            _gamePersistance.SetLatestUnlockedLevelToLoad();
+        }
     }
 
-    public static string GetLevelIDToLoad()
-    {
-        /*string levelID = _gamePersistance.GetCurLevelID();
-        if(loadFromLevel && nextLevelID != null  && levelID.Contains(nextLevelID))
-        {
-            _gamePersistance.SetLevelDifficutly(LevelDifficulty.EASY);
-        }*/
-        return _gamePersistance.GetLevelIDToLoad();
-    }
+    public static string GetLevelIDToLoad() => _gamePersistance.GetLevelIDToLoad();
 
     public static (string levelName, string levelDescription) GetLevelDescriptor() => _gamePersistance.GetLevelDescriptor();
 
     public static LevelDifficulty GetLevelDifficulty() => _gamePersistance.GetLevelDifficulty();
 
     public static string GetLevelDifficultyDisplayValue() => LevelDifficultyExtension.ToDisplayString(_gamePersistance.GetLevelDifficulty());
+
+    public static string GetContninueLevelID() => _gamePersistance.GetContninueLevelID();
 
     public static void OnLevelCompletion()
     {

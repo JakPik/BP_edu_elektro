@@ -15,7 +15,7 @@
                     <ui:Button text="Hrát" name="Play_Button" class="menu-button" style="text-overflow: clip; white-space: pre-wrap; -unity-text-align: middle-center;"/>
                 </ui:VisualElement>
                 <ui:VisualElement name="" style="flex-grow: 0; justify-content: center; align-items: center; width: 350px; margin-top: 5px; margin-right: 5px; margin-bottom: 5px; margin-left: 5px;">
-                    <ui:Button text="Pokračovat" name="" enabled="false" class="menu-button" style="text-overflow: clip; white-space: pre-wrap; -unity-text-align: middle-center; display: flex;"/>
+                    <ui:Button text="Pokračovat" name="ContinueButton" enabled="false" class="menu-button" style="text-overflow: clip; white-space: pre-wrap; -unity-text-align: middle-center; display: flex;"/>
                 </ui:VisualElement>
                 <ui:VisualElement name="" style="flex-grow: 0; align-items: center; justify-content: center; width: 350px; margin-top: 5px; margin-right: 5px; margin-bottom: 5px; margin-left: 5px;">
                     <ui:Button text="Úrovně" name="Levels" class="menu-button" style="text-overflow: clip; white-space: pre-wrap; -unity-text-align: middle-center;"/>

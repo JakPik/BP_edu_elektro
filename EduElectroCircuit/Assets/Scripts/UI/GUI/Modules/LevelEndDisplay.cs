@@ -49,6 +49,8 @@ public class LevelEndDisplay
     {
         _menu.clicked += _gameUIControl.OnMainMenu;
         _nextLevel.clicked += _gameUIControl.OnNextLevel;
+        _menu.RegisterCallback<PointerEnterEvent>(evt => UIAudioManager.Instance?.PlayButtonHover());
+        _nextLevel.RegisterCallback<PointerEnterEvent>(evt => UIAudioManager.Instance?.PlayButtonHover());
     }
 
     public void OnDisable()

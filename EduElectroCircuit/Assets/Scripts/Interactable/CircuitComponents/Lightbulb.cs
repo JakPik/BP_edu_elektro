@@ -5,6 +5,8 @@ using UnityEngine;
 
 public class Lightbulb : CircuitComponent
 {
+    [SerializeField] private string _breakingGlassKey;
+
     public float bright;
     [Header("Control Data")]
     [SerializeField] private LightbulbData lightbulbData;
@@ -25,9 +27,6 @@ public class Lightbulb : CircuitComponent
     [SerializeField] private Color ON_66P;
     [SerializeField] private Color ON_MAX;
 
-    [Header("Audio refferences")]
-    [SerializeField] private AudioPlayer _audioPlayer;
-    [SerializeField] private string _breakingGlassKey;
     private Vector3[] shardPositions;
     private Quaternion[] shardRotations;
     private MaterialPropertyBlock propertyBlock;

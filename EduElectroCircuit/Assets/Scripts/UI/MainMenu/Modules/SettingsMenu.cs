@@ -93,6 +93,21 @@ public class SettingsMenu
         _revert.clicked += OnRevert;
         _save.clicked += OnSave;
 
+        _back.RegisterCallback<PointerEnterEvent>(evt => {
+            if(_back.enabledSelf) UIAudioManager.Instance?.PlayButtonHover();
+        });
+        _revert.RegisterCallback<PointerEnterEvent>(evt => {
+            if(_revert.enabledSelf) UIAudioManager.Instance?.PlayButtonHover();
+        });
+        _save.RegisterCallback<PointerEnterEvent>(evt => {
+            if(_save.enabledSelf) UIAudioManager.Instance?.PlayButtonHover();
+        });
+
+        UIAudioManager.Instance?.PlayButtonClick();
+
+        _resolutionField.RegisterCallback<PointerEnterEvent>(evt => UIAudioManager.Instance?.PlayButtonHover());
+        _resolutionField.RegisterCallback<PointerDownEvent>(evt => UIAudioManager.Instance?.PlayButtonClick());
+
         _resolutionField.RegisterValueChangedCallback(evt =>
         {
             string[] resolution = evt.newValue.Split(" x ");
@@ -105,6 +120,9 @@ public class SettingsMenu
                 OnDataChange();
             }
         });
+
+        _vfxField.RegisterCallback<PointerEnterEvent>(evt => UIAudioManager.Instance?.PlayButtonHover());
+        _vfxField.RegisterCallback<PointerDownEvent>(evt => UIAudioManager.Instance?.PlayButtonClick());
 
         _vfxField.RegisterValueChangedCallback(evt =>
         {
@@ -119,6 +137,7 @@ public class SettingsMenu
         _fullScreenToggle.RegisterValueChangedCallback(evt =>
         {
            _currentGameDataSettings.fullScreenMode = evt.newValue;
+           UIAudioManager.Instance?.PlayToggle(evt.newValue);
            if(!_manualDataOveride && !_dataChanged)
             {
                 _dataChanged = true;
@@ -244,12 +263,15 @@ public class SettingsMenu
             -_settingsMenuContainer.resolvedStyle.height, 0);
     }
 
-    private void OnBack() {
+    private void OnBack()
+    {
+        UIAudioManager.Instance?.PlayButtonClick();
         _transitionAction.Invoke(MenuTransitions.SETTINGS_TO_MENU);
     }
 
     private void OnRevert()
     {
+        UIAudioManager.Instance?.PlayButtonClick();
         if(!_manualDataOveride) _runner.StartCoroutine(Revert());
     }
 
@@ -276,6 +298,7 @@ public class SettingsMenu
 
     private void OnSave()
     {
+        UIAudioManager.Instance?.PlayButtonClick();
         if(!_manualDataOveride) _runner.StartCoroutine(Save());
     }
 

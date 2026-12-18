@@ -5,6 +5,7 @@ public struct GameDataDTO
     public string currentLevelID;
     public string latestUnlockedLevelID;
     public string continueLevelID;
+    public LevelDifficulty continueLevelDifficulty;
 
     public VFXLevel vfxLevel;
     public int resolutionWidth;

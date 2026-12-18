@@ -22,6 +22,8 @@ public abstract class DoorControl : ColliderDrawUtil
     [SerializeField] protected AudioPlayer _audioPlayer;
     [SerializeField] protected string _doorOpenKey;
     [SerializeField] protected string _doorCloseKey;
+    [SerializeField] protected string _doorLockKey;
+    [SerializeField] protected string _doorErrorKey;
     protected Coroutine _curCoroutine = null;
     protected Vector3 _forward;
     private PlayerInteractionControl _playerInteraction = null;
@@ -52,6 +54,7 @@ public abstract class DoorControl : ColliderDrawUtil
 
     public void LockState(NodeValidationEvent @event)
     {
+        if(_locked == @event.Valid) _audioPlayer.PlaySound(_doorLockKey);
         _locked = !@event.Valid;
         
         StartAnimation(LockStateChange());
@@ -93,6 +96,7 @@ public abstract class DoorControl : ColliderDrawUtil
     {
         if(other.TryGetComponent(out CircuitComponent _) && !_transportComponents)
         {
+            if(!_locked) _audioPlayer.PlaySound(_doorErrorKey);
             _numberOfComponents++;
             StartAnimation(CloseDoor());
             return;
@@ -101,7 +105,13 @@ public abstract class DoorControl : ColliderDrawUtil
         if(other.TryGetComponent(out PlayerInteractionControl playerInteractionControl))
         {
             _playerInteraction = playerInteractionControl;
-            if((!_transportComponents && (_numberOfComponents > 0)) || _locked) {
+            if(_locked)
+            {
+                StartAnimation(CloseDoor());
+                return;
+            }
+            if(!_transportComponents && _numberOfComponents > 0 /*|| _locked*/) {
+                _audioPlayer.PlaySound(_doorErrorKey);
                 StartAnimation(CloseDoor());
                 return;
             }
