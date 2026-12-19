@@ -5,10 +5,11 @@
  * Module: InteractionEventChannel
  */
 
-using System;
 using UnityEngine;
 
-
+/// <summary>
+/// Defines an event channel for broadcasting circuit active state events.
+/// </summary>
 [CreateAssetMenu(fileName = "InteractionEventChannel", menuName = "Events/InteractionEventChannel")]
 public class InteractionEventChannel : GenericEventChannel<ButtonPressedEvent>
 {

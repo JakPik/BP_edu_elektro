@@ -5,9 +5,11 @@
  * Module: NodeStateChangeEventChannel
  */
 
-using System;
 using UnityEngine;
 
+/// <summary>
+/// Defines an event channel for broadcasting circuit active state events.
+/// </summary>
 [CreateAssetMenu(fileName = "NodeStateChangeEventChannel", menuName = "Events/NodeStateChangeEventChannel")]
 public class NodeStateChangeEventChannel : GenericEventChannel<NodeStateChange>
 {

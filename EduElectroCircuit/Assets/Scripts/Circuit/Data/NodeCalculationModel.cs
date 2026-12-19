@@ -5,15 +5,17 @@
  * Module: NodeCalculationModel
  */
 
-using System;
 using System.Collections.Generic;
-using System.Numerics;
-using NUnit.Framework;
 using UnityEngine;
 
+/// <summary>
+/// Provides methods for calculating electrical values and properties of circuit nodes and branches.
+/// </summary>
 public static class NodeCalculationModel
 {
+    // Approximation of 2π used in impedance calculations.
     private const float PI_2 = 6.25f;
+
     private static string GetUnit(ElectricalQuantityType type)
     {
         switch (type)
@@ -35,6 +37,13 @@ public static class NodeCalculationModel
         }
     }
 
+    /// <summary>
+    /// Calculates the voltage and current values of a node using its input values and the specified resistance.
+    /// Also updates the reduced voltage and resistance values in <paramref name="passValues"/>
+    /// </summary>
+    /// <param name="passValues">Data containing the original voltage, current and resistance values of the circuit section.</param>
+    /// <param name="R">Resistance used for the calculation.</param>
+    /// <returns>A tuple containing the calculated voltage and current, respectively.</returns>
     public static (ComplexFloat, ComplexFloat) CalculateNodeValues(NodeDataModel passValues, ComplexFloat R)
     {
         ComplexFloat U = passValues.Uc * (R / passValues.Rc);
@@ -43,9 +52,18 @@ public static class NodeCalculationModel
         return (U, I);
     }
 
+    /// <summary>
+    /// Calculates the current flowing through a selected branch using the current divider rule.
+    /// Supports specialized calculations for circuits with two or three valid branches.
+    /// </summary>
+    /// <param name="Ic">Total incoming current.</param>
+    /// <param name="R">Array containing the resistance of each branch.</param>
+    /// <param name="idx">Index of the branch whose current is being calculated.</param>
+    /// <param name="validBranches">Dictionary containing the indices and resistances of valid branches.</param>
+    /// <returns>The calculated current flowing through the selected branch.</returns>
     public static ComplexFloat CalculateCurrentDivider(ComplexFloat Ic, ComplexFloat[] R, int idx, Dictionary<int,ComplexFloat> validBranches)
     {
-        if(R[idx].infinite) return new ComplexFloat();
+        if(R[idx].Infinite) return new ComplexFloat();
         ComplexFloat target = new ComplexFloat();
         List<ComplexFloat> complementaryValue = new List<ComplexFloat>();
 
@@ -100,16 +118,35 @@ public static class NodeCalculationModel
         return Rc_;
     }
 
+    /// <summary>
+    /// Splits the incoming current equally between all connected branches that have zero resistance.
+    /// </summary>
+    /// <param name="branch_R">Array containing the resistance of each branch.</param>
+    /// <param name="branchConnected">Indicates which branches are connected.</param>
+    /// <param name="I">Total incoming current to be divided.</param>
+    /// <returns>The current assigned to each short-circuited branch.</returns>
     public static ComplexFloat CalculateShortCircuitCurrentSplit(ComplexFloat[] branch_R, bool[] branchConnected, ComplexFloat I)
     {
         int count = 0;
         for (int i = 0; i < branch_R.Length; i++)
         {
-            if(!branch_R[i].infinite && branch_R[i].GetMagnitude() == 0 && branchConnected[i]) count++;
+            if(!branch_R[i].Infinite && branch_R[i].GetMagnitude() == 0 && branchConnected[i]) count++;
         }
         return I / count;
     }
 
+    /// <summary>
+    /// Calculates the equivalent resistance of connected branches and identifies short circuits.
+    /// </summary>
+    /// <param name="nextBranchNode">Nodes connected to the beginning of each branch.</param>
+    /// <param name="branch_connected">Indicates which branches are connected.</param>
+    /// <param name="signalType">Type of signal used to calculate component impedances.</param>
+    /// <param name="frequency">Signal frequency in hertz.</param>
+    /// <returns>
+    /// A tuple containing whether a short circuit was detected, the equivalent resistance,
+    /// an array of individual branch resistances, and a dictionary of valid branch resistances
+    /// indexed by their branch positions.
+    /// </returns>
     public static (bool, ComplexFloat, ComplexFloat[], Dictionary<int,ComplexFloat>) CalculateBranchResistance(Node[] nextBranchNode, bool[] branch_connected, SignalType signalType, float frequency)
     {
         ComplexFloat[] branch_R = new ComplexFloat[nextBranchNode.Length];
@@ -126,7 +163,7 @@ public static class NodeCalculationModel
             if(!branch_connected[i]) continue;
 
             branch_R[i] = nextBranchNode[i].GetResistanceSum(signalType, frequency);
-            if(branch_R[i].infinite) continue;
+            if(branch_R[i].Infinite) continue;
             if(branch_R[i] == 0)
             {
                 if(!shortCircuited) shortCircuited = true;
@@ -142,6 +179,13 @@ public static class NodeCalculationModel
         return (shortCircuited, R.Inverse(), branch_R, validBranches);
     }
 
+    /// <summary>
+    /// Formats a complex electrical value as a string using an appropriate SI prefix and unit.
+    /// The magnitude of the complex value is used.
+    /// </summary>
+    /// <param name="_value">Complex electrical value to format.</param>
+    /// <param name="type">Electrical quantity type used to determine the unit.</param>
+    /// <returns>The formatted value with an SI prefix and unit.</returns>
     public static string FormatValue(ComplexFloat _value, ElectricalQuantityType type)
     {
         float value = _value.GetMagnitude();
@@ -171,6 +215,12 @@ public static class NodeCalculationModel
         }
     }
 
+    /// <summary>
+    /// Formats an electrical value as a string using an appropriate SI prefix and unit.
+    /// </summary>
+    /// <param name="_value">Electrical value to format.</param>
+    /// <param name="type">Electrical quantity type used to determine the unit.</param>
+    /// <returns>The formatted value with an SI prefix and unit.</returns>
     public static string FormatValue(float _value, ElectricalQuantityType type)
     {
         float value = _value;
@@ -200,6 +250,13 @@ public static class NodeCalculationModel
         }
     }
 
+    /// <summary>
+    /// Gets the impedance of an electrical component for the specified signal conditions.
+    /// </summary>
+    /// <param name="componentData">Data describing the electrical component.</param>
+    /// <param name="frequency">Signal frequency in hertz.</param>
+    /// <param name="isDC">Indicates whether the signal is direct current.</param>
+    /// <returns>The component's impedance as a complex value.</returns>
     public static ComplexFloat GetImpedance(ComponentData componentData, float frequency, bool isDC)
     {
         switch(componentData.type)

@@ -13,7 +13,7 @@ using UnityEngine;
 public interface INodeInteraction
 {
     /// <summary>
-    /// Gets the node´s position and transform.
+    /// Gets the node's anchor position and transform.
     /// </summary>
     /// <returns>
     /// A tuple containing the anchor position for attaching an object
@@ -28,7 +28,7 @@ public interface INodeInteraction
     /// Indicates whether the component should be connected to the node.
     /// </param>
     /// <param name="circuitComponent">
-    /// GameObject representing the circuit component.
+    /// The GameObject representing the circuit component.
     /// </param>
     public void LinkCircuitComponent(bool connected, GameObject circuitComponent);
 
@@ -44,9 +44,10 @@ public interface INodeInteraction
     public bool CanConnect(ComponentType type);
 
     /// <summary>
-    /// Determines whether a component can be grabed from the Node.
+    /// Determines whether a component can be grabbed from the node.
+    /// </summary>
     /// <returns>
-    /// <see langword="true"/> if the component can be grabed; otherwise, <see langword="false"/>.
+    /// <see langword="true"/> if a component can be grabbed; otherwise, <see langword="false"/>.
     /// </returns>
     public bool CanGrab();
 }

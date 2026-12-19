@@ -4,6 +4,7 @@
  * Year: 2026
  * Module: CapacitorData
  */
+
 using UnityEngine;
 
 [System.Serializable]

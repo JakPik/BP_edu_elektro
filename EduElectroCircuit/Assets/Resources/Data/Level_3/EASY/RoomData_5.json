@@ -73,7 +73,7 @@
                     "sourceType": "VOLTAGE",
                     "signalType": "DC",
                     "sourceValue": {
-                        "real": 324.0,
+                        "real": 250.0,
                         "imaginary": 0.0
                     },
                     "frequency": 0.0
@@ -83,11 +83,11 @@
                 {
                     "expectedValueType": "CURRENT",
                     "expectedValue": {
-                        "real": 0.02,
+                        "real": 0.125,
                         "imaginary": 0.0
                     },
                     "resistance": {
-                        "real": 722.0,
+                        "real": 722.5,
                         "imaginary": 0.0
                     }
                 }
@@ -101,7 +101,7 @@
                         "z": 17.144336700439454
                     },
                     "resistance": {
-                        "real": 863.0,
+                        "real": 1150.0,
                         "imaginary": 0.0
                     }
                 },
@@ -113,7 +113,7 @@
                         "z": 16.5
                     },
                     "resistance": {
-                        "real": 36.0,
+                        "real": 3450.0,
                         "imaginary": 0.0
                     }
                 },
@@ -125,7 +125,7 @@
                         "z": 15.0
                     },
                     "resistance": {
-                        "real": 1150.0,
+                        "real": 415.0,
                         "imaginary": 0.0
                     }
                 },

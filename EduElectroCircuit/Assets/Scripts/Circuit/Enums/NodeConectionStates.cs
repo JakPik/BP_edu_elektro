@@ -1,8 +1,0 @@
-public enum NodeConectionStates
-{
-    EMPTY,
-    PLACED_COMPONENT,
-    ACTIVE_OPEN_CIRCUIT,
-    ACTIVE_CLOSED_CIRCUIT,
-    PLACED_COMPONENT_LOCKED
-}

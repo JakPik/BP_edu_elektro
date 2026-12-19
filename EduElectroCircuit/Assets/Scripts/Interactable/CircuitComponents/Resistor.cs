@@ -5,7 +5,6 @@
  * Module: Resistor
  */
 
-using System;
 using UnityEngine;
 
 public class Resistor : CircuitComponent

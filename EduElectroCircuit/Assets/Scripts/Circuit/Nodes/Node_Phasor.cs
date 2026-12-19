@@ -2,7 +2,7 @@
  * Edukativní hra zaměřená na elektrické obvody
  * Author: Jakub Pikal
  * Year: 2026
- * Module: Node_Measurement
+ * Module: Node_Phasor
  */
 
 using System;
@@ -89,7 +89,6 @@ public class Node_Phasor : Node
 
     #region Node_MeasurePoint local logic
 
-
     private void DisplayValues(bool visible)
     {
         if(visible) {
@@ -129,7 +128,7 @@ public class Node_Phasor : Node
 
     private void CircuitActiveStateChange(CircuitActiveStateEvent @event)
     {
-        if(!_nodeCircuit_ID.RoomMatch(@event.nodeCircuit_ID)) return;
+        if(_nodeCircuit_ID != @event.nodeCircuit_ID) return;
         _locked = @event.circuitActive;
         if (!_locked)
         {

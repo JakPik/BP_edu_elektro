@@ -37,10 +37,6 @@ public class Node_Source : Node
     }
 
     #region Calculation
-    /// <summary>
-    /// Starts the calculation process.
-    /// </summary>
-    /// <inheritdoc />
     public override void CalculateValues(NodeDataModel passValues, NodeDataModel originValues)
     {
         if (_nextNode == null) return;
@@ -93,6 +89,15 @@ public class Node_Source : Node
     #endregion
  
     #region Node_Source Get/Set data
+
+    /// <summary>
+    /// Creates and returns a data object containing this source node's settings and source value.
+    /// </summary>
+    /// <returns>
+    /// A <see cref="SourceData"/> object containing the source value, quantity type,
+    /// signal type, and frequency. The source value is taken from the node's voltage
+    /// or current, depending on the selected source type.
+    /// </returns>
     public SourceData GetSourceData()
     {
         ComplexFloat value;
@@ -111,6 +116,15 @@ public class Node_Source : Node
         };
     }
 
+    /// <summary>
+    /// Applies the supplied source settings to this node and updates its UI panel.
+    /// </summary>
+    /// <param name="sourceData">
+    /// Source data containing the source value, quantity type, signal type, and frequency.
+    /// </param>
+    /// <exception cref="Exception">
+    /// Thrown when the specified source type is neither voltage nor current.
+    /// </exception>
     public void SetSourceData(SourceData sourceData)
     {
         _sourceType = sourceData.sourceType;
@@ -161,6 +175,14 @@ public class Node_Source : Node
         }
     }
 
+    /// <summary>
+    /// Activates or deactivates the circuit and, when activated, calculates the electrical
+    /// values of the circuit starting from this source node.
+    /// </summary>
+    /// <param name="isOn">
+    /// Indicates whether the circuit should be active. When activated, the calculation
+    /// is performed only if the circuit is connected.
+    /// </param>
     public void Calculate(bool isOn)
     {
         if(_locked != isOn) 

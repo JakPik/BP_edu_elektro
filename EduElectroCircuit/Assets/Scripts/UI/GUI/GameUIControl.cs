@@ -16,8 +16,6 @@ public class GameUIControl : MonoBehaviour
     public static GameUIControl Instance;
 
     [SerializeField] private UIDocument _uiDocument;
-    [SerializeField] private float animSpeedIn = 3.5f;
-    [SerializeField] private float animSpeedOut = 1.0f;
     [SerializeField] private InputActionAsset _actionMap;
     private InputActionMap _gameplayMap;
     [SerializeField] private InputActionReference _pauseAction;
@@ -112,13 +110,17 @@ public class GameUIControl : MonoBehaviour
         switch(transition)
         {
             case MenuTransitions.SETTINGS_TO_MENU:
+                UIAudioManager.Instance.PlaySlide(false);
                 yield return StartCoroutine(_settingsMenu.AnimateTransition());
                 yield return new WaitForSeconds(0.1f);
+                UIAudioManager.Instance.PlaySlide(true);
                 yield return StartCoroutine(AnimatePauseMenuTransition());
             break;
             case MenuTransitions.MENU_TO_SETTINGS:
+                UIAudioManager.Instance.PlaySlide(false);
                 yield return StartCoroutine(AnimatePauseMenuTransition());
                 yield return new WaitForSeconds(0.1f);
+                UIAudioManager.Instance.PlaySlide(true);
                 yield return StartCoroutine(_settingsMenu.AnimateTransition());
             break;
             default:

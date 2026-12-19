@@ -5,10 +5,11 @@
  * Module: NodeValidationEventChannel
  */
 
-using System;
 using UnityEngine;
 
-
+/// <summary>
+/// Defines an event channel for broadcasting circuit active state events.
+/// </summary>
 [CreateAssetMenu(fileName = "NodeValidationEventChannel", menuName = "Events/NodeValidationEventChannel")]
 public class NodeValidationEventChannel : GenericEventChannel<NodeValidationEvent>
 {

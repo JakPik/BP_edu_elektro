@@ -1,3 +1,10 @@
+/*
+ * Edukativní hra zaměřená na elektrické obvody
+ * Author: Jakub Pikal
+ * Year: 2026
+ * Module: GamePersistanceSO
+ */
+
 using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -85,7 +92,6 @@ public class GamePersistanceSO: ScriptableObject
     }
 
     public string GetLevelIDToLoad() => _nextLoadID != "" ? _nextLoadID : _defaultLevelToLoad/*_curLevel.LevelStaticData.LoadSceneID*/;
-    public string GetNextLevelID() => "_nextLevelSceneID?.levelID";
     public string GetContninueLevelID() => _gameData.continueLevelID;
     public LevelDifficulty GetLevelDifficulty() => _LevelDifficulty;
 

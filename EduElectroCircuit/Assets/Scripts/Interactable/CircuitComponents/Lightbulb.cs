@@ -1,6 +1,11 @@
-using System;
+/*
+ * Edukativní hra zaměřená na elektrické obvody
+ * Author: Jakub Pikal
+ * Year: 2026
+ * Module: Lightbulb
+ */
+
 using System.Collections;
-using System.Runtime.InteropServices.WindowsRuntime;
 using UnityEngine;
 
 public class Lightbulb : CircuitComponent
@@ -193,20 +198,6 @@ public class Lightbulb : CircuitComponent
         _componentPropertyPanel.SetData(data, "Žárovka");
     }
     public LightbulbData GetLightbulbData() => lightbulbData;
-
-
-  /* protected override void TriggerStay(Collider other, INodeInteraction nodeInteraction)
-    {
-        if(!nodeInteraction.CanConnect(lightbulbData.type)) return;
-        Logger.Log(this, "COMPONENT", "Found Interaction Node: " + other.name, LogType.INFO);
-        this.nodeInteraction = nodeInteraction;
-    }
-
-    protected override void TriggerExit(Collider other)
-    {
-        this.nodeInteraction = null;
-        Logger.Log(this, "COMPONENT", "Pending Coroutine remove", LogType.INFO);
-    }*/
 
     [ContextMenu("Test Brightness")]
     private void LoadSetUp()

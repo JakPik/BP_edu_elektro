@@ -38,15 +38,6 @@ public class Node_Validation : Node
     }
     
     #region Calculation
-    /// <summary>
-    /// <para>Calculates based on the type of the node:</para>
-    /// <list type="bullet">
-    ///   <item>NodeType.NODE_PASSIVE => Reads the originValues and assignes it as local R,U,I.</item>
-    ///   <item>NodeType.NODE_ACTIVE  => Calculates the local U,I.</item>
-    ///   <item>NodeType.NODE_CONTROL => Calculates local U,I and Invokes NodeValidationEvent.</item>
-    /// </list>
-    /// </summary>
-    /// <inheritdoc />
     public override void CalculateValues(NodeDataModel passValues, NodeDataModel originValues)
     {
         (U, I) = NodeCalculationModel.CalculateNodeValues(passValues, R);
@@ -131,6 +122,16 @@ public class Node_Validation : Node
     #endregion
  
     #region Node_Source Get/Set data
+
+    /// <summary>
+    /// Creates and returns a data object containing this node's validation settings.
+    /// </summary>
+    /// <param name="locked">
+    /// Determines whether the returned data object should be marked as locked.
+    /// Defaults to <see langword="true"/>.
+    /// </param>
+    /// <returns>A <see cref="ValidationNodeData"/> object containing the node's resistance,
+    /// expected value, expected value type, and lock state.</returns>
     public ValidationNodeData GetValidationNodeData(bool locked = true)
     {
         return new ValidationNodeData
@@ -142,6 +143,13 @@ public class Node_Validation : Node
         };
     }
     
+    /// <summary>
+    /// Applies the supplied validation settings to this node and updates its UI panel.
+    /// </summary>
+    /// <param name="nodeData">
+    /// Validation data containing the resistance, expected value, expected value type,
+    /// and lock state to apply.
+    /// </param>
     public void SetValidationNodeData(ValidationNodeData nodeData)
     {
         R = nodeData.resistance;

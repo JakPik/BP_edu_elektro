@@ -10,16 +10,27 @@ using UnityEngine;
 using UnityEngine.Splines;
 
 /// <summary>
-/// Building visible connection between connected nodes.
-/// It creates GameObject called 'Line' and sets it as a child of the caller node.
+/// Provides methods for generating spline-based lines between connected circuit nodes.
 /// </summary>
 /// <remarks>
-/// Assumes the existence of OutPort and InPort in the defined PortOrientation.
-/// Handles some edge cases automatically, but manual adjustment may be required
-/// to shape the created line in certain situations.
+/// Creates a GameObject containing a <see cref="SplineContainer"/> and
+/// <see cref="SplineExtrude"/> component. The generated line is parented to the
+/// reference node and its shape is determined by the orientation of the connected ports.
+/// Existing lines with the same name are reused and rebuilt.
 /// </remarks>
 public static class LineRenderer
 {
+    /// <summary>
+    /// Creates or updates a spline-based line between two connected ports.
+    /// Determines the port orientation and constructs the line accordingly.
+    /// </summary>
+    /// <param name="refference">Node to which the generated line will be parented.</param>
+    /// <param name="outPort">Data describing the outgoing port.</param>
+    /// <param name="inPort">Data describing the incoming port.</param>
+    /// <param name="containerName">Name used to identify the line GameObject.</param>
+    /// <param name="branchID">
+    /// Optional branch identifier used to distinguish lines belonging to different branches.
+    /// </param>
     public static void BuildLine(Node refference, PortData outPort, PortData inPort, string containerName, int? branchID = null)
     {
         if (outPort.portLocalPosition == null)

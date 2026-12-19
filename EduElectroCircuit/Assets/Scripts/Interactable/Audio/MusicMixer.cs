@@ -1,4 +1,10 @@
-using System;
+/*
+ * Edukativní hra zaměřená na elektrické obvody
+ * Author: Jakub Pikal
+ * Year: 2026
+ * Module: MusicMixer
+ */
+
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -7,13 +13,9 @@ using Random = UnityEngine.Random;
 public class MusicMixer : MonoBehaviour
 {
     [SerializeField] private AudioSource _musicSource;
-    [SerializeField] private AudioSource _backgroundSource;
-
     [SerializeField] private List<AudioFile> _audioFiles;
     public static MusicMixer Instance {get; private set;}
 
-    private Coroutine _curCoroutine;
-    private float _curMaxVolume;
     private int _playAudioID;
 
     private const float MaxSilenceDuration = 180;
@@ -26,7 +28,7 @@ public class MusicMixer : MonoBehaviour
             Instance = this;
             DontDestroyOnLoad(Instance);
             _playAudioID = Random.Range(0, _audioFiles.Count);
-            _curCoroutine = StartCoroutine(PlayMusic());
+            StartCoroutine(PlayMusic());
         }
         else
         {
@@ -44,22 +46,14 @@ public class MusicMixer : MonoBehaviour
             yield return null;
         }
         yield return new WaitForSeconds(Mathf.Floor(Random.Range(MinSilenceDuration,MaxSilenceDuration)));
-        _curCoroutine = StartCoroutine(PlayMusic());
+        StartCoroutine(PlayMusic());
     }
 
     private void StartMusic()
     {
         _musicSource.clip = _audioFiles[_playAudioID].audioClip;
         _musicSource.volume = _audioFiles[_playAudioID].volume;
-        _curMaxVolume = _audioFiles[_playAudioID].volume;
         _musicSource.Play();
-    }
-
-    public void ChangeVolume(float percents)
-    {
-        float volume = _curMaxVolume * percents;
-        _musicSource.volume = volume;
-        _backgroundSource.volume = volume;
     }
 }
  

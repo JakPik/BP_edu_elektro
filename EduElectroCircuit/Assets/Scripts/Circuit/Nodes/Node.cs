@@ -8,6 +8,10 @@
 using System;
 using UnityEngine;
 
+/// <summary>
+/// Defines the base class for circuit nodes, providing common data,
+/// calculation methods, and connection functionality.
+/// </summary>
 public abstract class Node : MonoBehaviour
 {
     #region  Variables
@@ -50,18 +54,45 @@ public abstract class Node : MonoBehaviour
     /// </param>
     public abstract void CalculateValues(NodeDataModel passValues, NodeDataModel originValues);
 
+    /// <summary>
+    /// Calculates the equivalent resistance of this node and its connected components.
+    /// </summary>
+    /// <param name="signalType">Type of electrical signal used for the calculation.</param>
+    /// <param name="frequency">Signal frequency in hertz.</param>
+    /// <returns>
+    /// The equivalent resistance of this node, added to the resistance sum received
+    /// from the subsequent part of the circuit.
+    /// </returns>
     public abstract ComplexFloat GetResistanceSum(SignalType signalType, float frequency);
     #endregion
 
     #region Node Conection
+    /// <summary>
+    /// Checks whether this node has a valid connection.
+    /// </summary>
+    /// <returns>
+    /// <see langword="true"/> if the connection is valid; otherwise, <see langword="false"/>.
+    /// </returns>
     public abstract bool CheckConection();
     #endregion
 
     #region Conection Construction
+    /// <summary>
+    /// Builds the connections associated with this node.
+    /// </summary>
+    /// <param name="branchInRef">Reference to the branch input node.</param>
+    /// <param name="branchId">Identifier of the branch being constructed.</param>
+    /// <param name="containerName">Name of the container used to organize the generated connections.</param>
     public abstract void BuildConections(Node branchInRef, int branchId, string containerName);
     #endregion
 
     #region Node local logic
+    /// <summary>
+    /// Gets the position and direction data of an output port.
+    /// </summary>
+    /// <param name="idx">Index of the output port.</param>
+    /// <returns>Position and direction data of the specified output port.</returns>
+    /// <exception cref="Exception">Thrown when the specified output port does not exist.</exception>
     protected PortData GetOutPortPosition(int idx)
     {
         if (idx < _outPort.Length)
@@ -71,6 +102,12 @@ public abstract class Node : MonoBehaviour
         throw new Exception("OutPort not found");
     }
 
+    /// <summary>
+    /// Gets the position and direction data of an input port.
+    /// </summary>
+    /// <param name="idx">Index of the input port.</param>
+    /// <returns>Position and direction data of the specified input port.</returns>
+    /// <exception cref="Exception">Thrown when the specified input port does not exist.</exception>
     public PortData GetInPortPosition(int idx)
     {
         if (idx < _inPort.Length)
@@ -80,6 +117,9 @@ public abstract class Node : MonoBehaviour
         throw new Exception("InPort not found");
     }
 
+    /// <summary>
+    /// Resets the voltage, current, and resistance values of this node.
+    /// </summary>
     protected void RefreshValues()
     {
         U.Refresh();
@@ -87,6 +127,10 @@ public abstract class Node : MonoBehaviour
         R.Refresh();
     }
 
+    /// <summary>
+    /// Gets the type of this node.
+    /// </summary>
+    /// <returns>The node's type.</returns>
     public NodeType GetNodeType() => _type;
     #endregion
 }

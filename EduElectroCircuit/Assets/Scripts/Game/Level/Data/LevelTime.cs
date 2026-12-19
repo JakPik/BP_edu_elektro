@@ -1,54 +1,99 @@
-using UnityEngine;
-using UnityEngine.UIElements;
+/*
+ * Edukativní hra zaměřená na elektrické obvody
+ * Author: Jakub Pikal
+ * Year: 2026
+ * Module: LevelTime
+ */
 
+
+/// <summary>
+/// Stores and manages a level's completion time.
+/// </summary>
 [System.Serializable]
 public class LevelTime
 {
-    [SerializeField] private int _hours;
-    [SerializeField] private int _minutes;
-    [SerializeField] private int _seconds;
-    private string _time;
+    /// <summary>
+    /// Number of hours in the completion time.
+    /// </summary>
+    public int Hours {get; private set;}
 
+    /// <summary>
+    /// Number of minutes in the completion time.
+    /// </summary>
+    public int Minutes {get; private set;}
+
+    /// <summary>
+    /// Number of seconds in the completion time.
+    /// </summary>
+    public int Seconds {get; private set;}
+
+    /// <summary>
+    /// Formatted representation of the completion time.
+    /// </summary>
+    public string Time {get; private set;}
+
+    /// <summary>
+    /// Initializes the completion time using the specified hours, minutes, and seconds.
+    /// </summary>
+    /// <param name="seconds">Number of seconds.</param>
+    /// <param name="minutes">Number of minutes.</param>
+    /// <param name="hours">Number of hours.</param>
     public LevelTime(int seconds, int minutes, int hours)
     {
-        this._seconds = seconds;
-        this._minutes = minutes;
-        this._hours = hours;
+        Seconds = seconds;
+        Minutes = minutes;
+        Hours = hours;
 
-        _time = "";
-        if(_hours > 0) _time += _hours + "h ";
-        if(_minutes > 0) _time += _minutes + "min ";
-        if(_seconds > 0) _time += _seconds + "s ";
+        FormatTimeString();
     }
 
-    public string GetTime() => _time;
-
-    public int GetHours() => _hours;
-    public int GetMinutes() => _minutes;
-    public int GetSeconds() => _seconds;
-
+    /// <summary>
+    /// Replaces the stored completion time with the specified time
+    /// and updates its formatted representation.
+    /// </summary>
+    /// <param name="newTime">New completion time.</param>
     public void ImproveTime(LevelTime newTime)
     {
-        _hours = newTime.GetHours();
-        _minutes = newTime.GetMinutes();
-        _seconds = newTime.GetSeconds();
+        Hours = newTime.Hours;
+        Minutes = newTime.Minutes;
+        Seconds = newTime.Seconds;
+        FormatTimeString();
+
     }
+
+    /// <summary>
+    /// Determines whether the specified completion time is an improvement
+    /// over the stored time.
+    /// </summary>
+    /// <param name="newLevelTime">Completion time to compare with the stored time.</param>
+    /// <returns>
+    /// <see langword="true"/> if the specified time is shorter or no previous time is stored;
+    /// otherwise, <see langword="false"/>.
+    /// </returns>
     public bool GetTimeImproved(LevelTime newLevelTime)
     {
         if(GetIsNewTime()) return true;
-        if(_hours > newLevelTime.GetHours()) return true;
-        else if(_hours != newLevelTime.GetHours()) return false;
+        if(Hours > newLevelTime.Hours) return true;
+        else if(Hours != newLevelTime.Hours) return false;
 
-        if(_minutes > newLevelTime.GetMinutes()) return true;
-        else if(_minutes != newLevelTime.GetMinutes()) return false;
+        if(Minutes > newLevelTime.Minutes) return true;
+        else if(Minutes != newLevelTime.Minutes) return false;
             
-        if(_seconds > newLevelTime.GetSeconds()) return true;
+        if(Seconds > newLevelTime.Seconds) return true;
         return false;
     }
 
     private bool GetIsNewTime()
     {
-        if(_hours == 0 && _minutes == 0 && _seconds == 0) return true;
+        if(Hours == 0 && Minutes == 0 && Seconds == 0) return true;
         return false;
+    }
+
+    private void FormatTimeString()
+    {
+        Time = "";
+        if(Hours > 0) Time += Hours + "h ";
+        if(Minutes > 0) Time += Minutes + "min ";
+        if(Seconds > 0) Time += Seconds + "s ";
     }
 }

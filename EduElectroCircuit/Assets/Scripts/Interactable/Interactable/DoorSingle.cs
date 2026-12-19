@@ -8,7 +8,7 @@
 using UnityEngine;
 using System.Collections;
 
-public class Door_single : DoorControl
+public class DoorSingle : DoorControl
 {
     [SerializeField] private GameObject _door;
     private float OPEN_HEIGHT = 3.0f;

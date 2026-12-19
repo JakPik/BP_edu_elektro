@@ -1,8 +1,11 @@
-using System.IO;
+/*
+ * Edukativní hra zaměřená na elektrické obvody
+ * Author: Jakub Pikal
+ * Year: 2026
+ * Module: RoomControl
+ */
+
 using UnityEngine;
-using UnityEngine.SceneManagement;
-using Random = UnityEngine.Random;
-using UnityEngine.Events;
 using System.Text.RegularExpressions;
 
 public class RoomControl: MonoBehaviour
@@ -88,7 +91,6 @@ public class RoomControl: MonoBehaviour
             inductor.ReloadComponentState();
         }
 
-        //circuitActiveStateEventChannel.RaiseEvent(new CircuitActiveStateEvent(circuitActive, new NodeCircuit_ID(roomID) ), this.name);
         _roomCommandEventChannel.RaiseEvent(new RoomCommandEvent(RoomCommand.RELOAD, roomID), this.name);
     }
 

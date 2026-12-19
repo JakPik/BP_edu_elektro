@@ -34,7 +34,6 @@ public abstract class DoorControl : ColliderDrawUtil
         _portal.open = !_locked;
     }
 
-
     private void OnEnable()
     {
         if (_nodeValidation == null)

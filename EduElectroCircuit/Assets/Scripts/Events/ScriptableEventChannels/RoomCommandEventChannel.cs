@@ -5,10 +5,11 @@
  * Module: RoomCommandEventChannel
  */
 
-using System;
 using UnityEngine;
 
-
+/// <summary>
+/// Defines an event channel for broadcasting circuit active state events.
+/// </summary>
 [CreateAssetMenu(fileName = "RoomCommandEventChannel", menuName = "Events/RoomCommandEventChannel")]
 public class RoomCommandEventChannel : GenericEventChannel<RoomCommandEvent>
 {

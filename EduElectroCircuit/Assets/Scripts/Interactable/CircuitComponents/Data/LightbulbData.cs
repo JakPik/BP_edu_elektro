@@ -2,11 +2,10 @@
  * Edukativní hra zaměřená na elektrické obvody
  * Author: Jakub Pikal
  * Year: 2026
- * Module: LightbulbDataSO
+ * Module: LightbulbData
  */
 
 using System;
-using System.Numerics;
 using UnityEngine;
 
 [Serializable]

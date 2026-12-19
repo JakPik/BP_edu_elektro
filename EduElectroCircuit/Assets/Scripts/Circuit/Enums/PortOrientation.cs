@@ -1,3 +1,10 @@
+/*
+ * Edukativní hra zaměřená na elektrické obvody
+ * Author: Jakub Pikal
+ * Year: 2026
+ * Module: PortOrientation
+ */
+
 /// <summary>
 /// Describes the relative orientation of two ports based on their direction and position.
 /// </summary>

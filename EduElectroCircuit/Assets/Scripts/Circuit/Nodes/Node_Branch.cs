@@ -7,7 +7,6 @@
 
 using System;
 using System.Collections.Generic;
-using System.Runtime.InteropServices;
 using UnityEngine;
 
 public class Node_Branch : Node
@@ -24,15 +23,24 @@ public class Node_Branch : Node
 
     #region Calculation
     /// <summary>
-    /// <param>Calculates based on the type of the node:</param>
+    /// Handles the calculation flow according to the node type:
     /// <list type="bullet">
-    ///   <item>NodeType.BRANCH_OUT => Calculates the local U,I.
-    ///         Starts calculation for each branch and passes local values as originValues.
-    /// </item>
-    ///   <item>NodeType.BRANCH_IN  => Does nothing and passes calculation to the next node.</item>
+    ///     <item>
+    ///         <description>
+    ///             <see cref="NodeType.BRANCH_OUT"/>: Calculates the local voltage and current,
+    ///             then starts the calculation for each branch using the local values as
+    ///             <paramref name="originValues"/>.
+    ///         </description>
+    ///     </item>
+    ///     <item>
+    ///         <description>
+    ///             <see cref="NodeType.BRANCH_IN"/>: Does not perform a local calculation
+    ///             and passes the calculation to the next node.
+    ///         </description>
+    ///     </item>
     /// </list>
     /// </summary>
-    /// <inheritdoc />
+    /// <inheritdoc/>
     public override void CalculateValues(NodeDataModel passValues, NodeDataModel originValues)
     {
         Logger.LogNode(this, _type.ToString(), LogType.INFO);
@@ -74,7 +82,7 @@ public class Node_Branch : Node
 
             if(_shortCircuited)
             {
-                local_I = (_branch_R[i].infinite || _branch_R[i].GetMagnitude() != 0)? zeroRef : currentSplit;
+                local_I = (_branch_R[i].Infinite || _branch_R[i].GetMagnitude() != 0)? zeroRef : currentSplit;
             }
             else
             {
@@ -87,6 +95,13 @@ public class Node_Branch : Node
         }
     }
 
+    /// <summary>
+    /// Calculates the resistance of this node and its branches, then adds the resistance
+    /// sum returned by the subsequent node, if one exists.
+    /// For <see cref="NodeType.BRANCH_OUT"/>, also identifies short circuits and calculates
+    /// the resistance of individual branches.
+    /// </summary>
+    /// <inheritdoc/>
     public override ComplexFloat GetResistanceSum(SignalType signalType, float frequency)
     {
         _shortCircuited = false;
@@ -101,6 +116,13 @@ public class Node_Branch : Node
     #endregion
 
     #region Node Conections
+
+    /// <summary>
+    /// Checks the connection state of this node and the subsequent nodes.
+    /// For <see cref="NodeType.BRANCH_OUT"/>, also checks the branch connections.
+    /// Updates the visual connection indicators according to the resulting states.
+    /// </summary>
+    /// <inheritdoc/>
     public override bool CheckConection()
     {
         if (_type == NodeType.BRANCH_OUT) _connected = CheckBranchOutConections();
@@ -140,6 +162,14 @@ public class Node_Branch : Node
     #endregion
 
     #region Conection Construction
+
+    /// <summary>
+    /// Builds the connections for this node according to its type.
+    /// For <see cref="NodeType.BRANCH_OUT"/>, builds the outgoing branch connections;
+    /// otherwise, builds the incoming branch connection.
+    /// Logs any exceptions that occur during the construction process.
+    /// </summary>
+    /// <inheritdoc/>
     public override void BuildConections(Node branchInRef, int branchId, string containerName)
     {
         try
@@ -191,6 +221,11 @@ public class Node_Branch : Node
     #endregion
 
     #region Node_Branch local logic
+
+    /// <summary>
+    /// Initializes the branch light renderer used to display connection states.
+    /// </summary>
+    /// <param name="branchLightRenderer">The renderer responsible for displaying branch connection states.</param>
     public void InitLightRenderer(BranchLightRenderer branchLightRenderer)
     {
         _branchLightrender = branchLightRenderer;

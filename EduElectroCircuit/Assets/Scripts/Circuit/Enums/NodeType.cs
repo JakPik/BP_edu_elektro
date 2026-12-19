@@ -1,6 +1,12 @@
+/*
+ * Edukativní hra zaměřená na elektrické obvody
+ * Author: Jakub Pikal
+ * Year: 2026
+ * Module: NodeType
+ */
+
 /// <summary>
-/// Type of node in the circuit.
-/// Determines how the node behaves during value calculation and resistance summation.
+/// Defines the different types of nodes used in the circuit.
 /// </summary>
 public enum NodeType
 {

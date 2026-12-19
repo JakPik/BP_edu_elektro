@@ -1,5 +1,11 @@
+/*
+ * Edukativní hra zaměřená na elektrické obvody
+ * Author: Jakub Pikal
+ * Year: 2026
+ * Module: UIAudioManager
+ */
+
 using UnityEngine;
-using UnityEngine.UI;
 
 public class UIAudioManager: MonoBehaviour
 {

@@ -1,7 +1,14 @@
+/*
+ * Edukativní hra zaměřená na elektrické obvody
+ * Author: Jakub Pikal
+ * Year: 2026
+ * Module: DifficultyDTO
+ */
+
 using System;
 using System.Collections.Generic;
 
-[System.Serializable]
+[Serializable]
 public class DifficultyDTO
 {
     public bool star;

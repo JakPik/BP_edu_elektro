@@ -5,10 +5,11 @@
  * Module: ReloadEventChannel
  */
 
-using System;
 using UnityEngine;
 
-
+/// <summary>
+/// Defines an event channel for broadcasting circuit active state events.
+/// </summary>
 [CreateAssetMenu(fileName = "ReloadEventChannel", menuName = "Events/ReloadEventChannel")]
 public class ReloadEventChannel : GenericEventChannel<ReloadEvent>
 {

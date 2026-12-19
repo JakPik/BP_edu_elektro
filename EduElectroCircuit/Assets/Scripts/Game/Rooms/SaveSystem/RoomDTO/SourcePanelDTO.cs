@@ -1,6 +1,13 @@
+/*
+ * Edukativní hra zaměřená na elektrické obvody
+ * Author: Jakub Pikal
+ * Year: 2026
+ * Module: SourcePanelDTO
+ */
+
 using System;
 
-[System.Serializable]
+[Serializable]
 public class SourcePanelDTO
 {
     public string sourceType;

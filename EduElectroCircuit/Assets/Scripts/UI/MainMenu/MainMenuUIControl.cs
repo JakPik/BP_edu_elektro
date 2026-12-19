@@ -91,23 +91,31 @@ public class MainMenuUIControl : MonoBehaviour
             case MenuTransitions.MAIN_MENU_TO_CONTINUE_GAME:
                 break;
             case MenuTransitions.MAIN_MENU_TO_LEVELS:
+                UIAudioManager.Instance.PlaySlide(false);
                 yield return StartCoroutine(_mainMenu.AnimateTransition());
                 yield return new WaitForSeconds(0.1f);
+                UIAudioManager.Instance.PlaySlide(true);
                 yield return StartCoroutine(_levelSelect.AnimateTransition());
                 break;
             case MenuTransitions.LEVELS_TO_MAIN_MENU:
+                UIAudioManager.Instance.PlaySlide(false);
                 yield return StartCoroutine(_levelSelect.AnimateTransition());
                 yield return new WaitForSeconds(0.1f);
+                UIAudioManager.Instance.PlaySlide(true);
                 yield return StartCoroutine(_mainMenu.AnimateTransition());
                 break;
             case MenuTransitions.SETTINGS_TO_MENU:
+                UIAudioManager.Instance.PlaySlide(false);
                 yield return StartCoroutine(_settingsMenu.AnimateTransition());
                 yield return new WaitForSeconds(0.1f);
+                UIAudioManager.Instance.PlaySlide(true);
                 yield return StartCoroutine(_mainMenu.AnimateTransition());
             break;
             case MenuTransitions.MENU_TO_SETTINGS:
+                UIAudioManager.Instance.PlaySlide(false);
                 yield return StartCoroutine(_mainMenu.AnimateTransition());
                 yield return new WaitForSeconds(0.1f);
+                UIAudioManager.Instance.PlaySlide(true);
                 yield return StartCoroutine(_settingsMenu.AnimateTransition());
             break;
             default:

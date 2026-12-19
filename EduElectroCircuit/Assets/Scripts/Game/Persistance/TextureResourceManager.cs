@@ -1,5 +1,11 @@
+/*
+ * Edukativní hra zaměřená na elektrické obvody
+ * Author: Jakub Pikal
+ * Year: 2026
+ * Module: TextureResourceManager
+ */
+
 using UnityEngine;
-using System.IO;
 
 public static class TextureResourceManager
 {

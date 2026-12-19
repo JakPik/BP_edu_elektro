@@ -8,6 +8,11 @@
 using System.Text.RegularExpressions;
 using UnityEngine;
 
+/// <summary>
+/// Controls a spawn point trigger that updates the player's respawn location
+/// when entered. Supports activation through validation events and resetting
+/// its state during level reloads.
+/// </summary>
 [RequireComponent(typeof(BoxCollider))]
 public class SpawnPointControl : ColliderDrawUtil
 {
@@ -20,6 +25,10 @@ public class SpawnPointControl : ColliderDrawUtil
     private bool _activeState;
     private bool _disabled;
 
+    /// <summary>
+    /// Initializes the spawn point state, determines its room identifier
+    /// from its parent object's name, and updates its collider.
+    /// </summary>
     void Awake()
     {
         _activeState = _startActive;
@@ -33,6 +42,12 @@ public class SpawnPointControl : ColliderDrawUtil
         }
         SetColliderState(_activeState);
     }
+
+    /// <summary>
+    /// Updates the player's next spawn point when the player enters the trigger.
+    /// Disables the trigger afterward if multiple activations are not allowed.
+    /// </summary>
+    /// <param name="other">Collider that entered the trigger.</param>
     public void OnTriggerEnter(Collider other)
     {
         if (other.CompareTag("Player"))
@@ -68,7 +83,7 @@ public class SpawnPointControl : ColliderDrawUtil
     private void SetColliderState(bool enabled)
     {
         if(_disabled) return;
-        this.GetComponent<BoxCollider>().enabled = enabled;
+        GetComponent<BoxCollider>().enabled = enabled;
     }
 
     private void OnReload(ReloadEvent @event)

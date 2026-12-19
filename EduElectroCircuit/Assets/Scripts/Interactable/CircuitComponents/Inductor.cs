@@ -2,10 +2,9 @@
  * Edukativní hra zaměřená na elektrické obvody
  * Author: Jakub Pikal
  * Year: 2026
- * Module: Resistor
+ * Module: Inductor
  */
 
-using System;
 using UnityEngine;
 
 public class Inductor : CircuitComponent
@@ -39,8 +38,7 @@ public class Inductor : CircuitComponent
     {
         if(!isDC && controlState == ComponentControlState.ACTIVE)
         {
-            // magnetic field
-            //throw new NotImplementedException();
+            // magnetic field not implemented
         }
     }
 

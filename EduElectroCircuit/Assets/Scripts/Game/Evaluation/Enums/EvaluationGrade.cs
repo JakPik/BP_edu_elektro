@@ -1,3 +1,14 @@
+/*
+ * Edukativní hra zaměřená na elektrické obvody
+ * Author: Jakub Pikal
+ * Year: 2026
+ * Module: EvaluationGrade
+ */
+
+/// <summary>
+/// Defines the possible evaluation grades, from S (highest) to F (lowest),
+/// including a value for cases where a grade is not applicable.
+/// </summary>
 public enum EvaluationGrade
 {
     S = 1,
@@ -8,23 +19,4 @@ public enum EvaluationGrade
     E = 6,
     F = 7,
     N_A = 8
-}
-
-public static class EvaluationGradeExtensions
-{
-    public static string ToDisplayString(this EvaluationGrade grade)
-    {
-        return grade switch
-        {
-            EvaluationGrade.S => "S",
-            EvaluationGrade.A => "A",
-            EvaluationGrade.B => "B",
-            EvaluationGrade.C => "C",
-            EvaluationGrade.D => "D",
-            EvaluationGrade.E => "E",
-            EvaluationGrade.F => "F",
-            EvaluationGrade.N_A => "N/A",
-            _ => ""
-        };
-    }
 }

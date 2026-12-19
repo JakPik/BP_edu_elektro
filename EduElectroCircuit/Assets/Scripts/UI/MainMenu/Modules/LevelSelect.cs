@@ -231,7 +231,7 @@ public class LevelSelect
 
         _levelDetailFrame.style.backgroundImage = levelData.LevelStaticData.LevelStateFlags.fullComplete? _levelFrameGold : _levelFrameNormal;
 
-        _levelGrade.text = EvaluationGradeExtensions.ToDisplayString(levelData.LevelDynamicData.LevelGrade);
+        _levelGrade.text = levelData.LevelDynamicData.LevelGrade.ToDisplayString();
         _levelGrade.style.backgroundImage = levelData.LevelStaticData.LevelStateFlags.fullComplete? _levelGradeGold : _levelGradeNormal;
         LoadDifficultyDetail(_easyPanel, levelData.LevelDynamicData.BestEasyDifficultyScrore);
         LoadDifficultyDetail(_normalPanel, levelData.LevelDynamicData.BestNormalDifficultyScore);
@@ -245,12 +245,12 @@ public class LevelSelect
     private void LoadDifficultyDetail(DifficultyPanel difficultyPanel, DifficultyData levelData)
     {
         difficultyPanel._star.style.display = levelData.Star? DisplayStyle.Flex: DisplayStyle.None;
-        difficultyPanel._difficultyGrade.text = EvaluationGradeExtensions.ToDisplayString(levelData.DifficultyGrade);
+        difficultyPanel._difficultyGrade.text = levelData.DifficultyGrade.ToDisplayString();
 
         difficultyPanel._time.text = levelData.GetTimeToString();
-        difficultyPanel._timeGrade.text = EvaluationGradeExtensions.ToDisplayString(levelData.TimeGrade);
+        difficultyPanel._timeGrade.text = levelData.TimeGrade.ToDisplayString();
 
         difficultyPanel._roomGrades.text = levelData.GetRoomGradesToString();
-        difficultyPanel._roomsGrade.text = EvaluationGradeExtensions.ToDisplayString(levelData.RoomsGrade);
+        difficultyPanel._roomsGrade.text = levelData.RoomsGrade.ToDisplayString();
     }
 }

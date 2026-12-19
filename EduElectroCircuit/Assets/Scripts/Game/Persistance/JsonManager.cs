@@ -1,4 +1,10 @@
-using System.Collections;
+/*
+ * Edukativní hra zaměřená na elektrické obvody
+ * Author: Jakub Pikal
+ * Year: 2026
+ * Module: JsonManager
+ */
+
 using System.Collections.Generic;
 using System.IO;
 using UnityEngine;

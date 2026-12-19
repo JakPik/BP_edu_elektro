@@ -39,20 +39,20 @@ public class Node_Interactive : Node, INodeInteraction
 
     private MaterialPropertyBlock _materialPropertyBlock;
     private Renderer _renderer;
-    private NodeConectionStates _nodeState;
+    private NodeComponentConectionStates _nodeState;
     private CircuitComponent _circuitComponent;
     private Coroutine _coroutine;
 
     #endregion
 
     private void Awake() {
-        _nodeState = _refConnected == null ? NodeConectionStates.EMPTY: NodeConectionStates.PLACED_COMPONENT;
-        if(_refConnected != null && _referenceLock) _nodeState = NodeConectionStates.PLACED_COMPONENT_LOCKED;
+        _nodeState = _refConnected == null ? NodeComponentConectionStates.EMPTY: NodeComponentConectionStates.PLACED_COMPONENT;
+        if(_refConnected != null && _referenceLock) _nodeState = NodeComponentConectionStates.PLACED_COMPONENT_LOCKED;
         _renderer = this.GetComponent<Renderer>();
         _materialPropertyBlock = new MaterialPropertyBlock();
         _decalProjector.material = new Material(_decalMaterial);
-        _materialPropertyBlock.SetColor("_StripColor", InteractiveNodeStatesExt.ToColor(_nodeState));
-        _decalProjector.material.SetColor("_Color", InteractiveNodeStatesExt.ToColor(_nodeState));
+        _materialPropertyBlock.SetColor("_StripColor", _nodeState.ToColor());
+        _decalProjector.material.SetColor("_Color", _nodeState.ToColor());
         _decalProjector.material.SetFloat("_Intensity", _refConnected == null? 0f: 0.8f);
         _renderer.SetPropertyBlock(_materialPropertyBlock);
     }
@@ -64,7 +64,7 @@ public class Node_Interactive : Node, INodeInteraction
             CircuitComponent circuitComponent = _refConnected.GetComponent<CircuitComponent>();
             if(circuitComponent != null) {
                 LinkCircuitComponent(true, _refConnected);
-                NodeStateChange(NodeConectionStates.PLACED_COMPONENT_LOCKED);
+                NodeStateChange(NodeComponentConectionStates.PLACED_COMPONENT_LOCKED);
                 circuitComponent.ForcePermanentNodeConnection(transform.position + _positionOffset, transform, this);
             }
         }
@@ -72,18 +72,9 @@ public class Node_Interactive : Node, INodeInteraction
 
     #region Node class Implementation
     #region Calculation
-    /// <summary>
-    /// <para>Calculates based on the type of the node:</para>
-    /// <list type="bullet">
-    ///   <item>NodeType.NODE_PASSIVE => Reads the originValues and assignes it as local R,U,I.</item>
-    ///   <item>NodeType.NODE_ACTIVE  => Calculates the local U,I.</item>
-    ///   <item>NodeType.NODE_CONTROL => Calculates local U,I and Invokes NodeValidationEvent.</item>
-    /// </list>
-    /// </summary>
-    /// <inheritdoc />
     public override void CalculateValues(NodeDataModel passValues, NodeDataModel originValues)
     {
-        if(passValues.Ic.GetMagnitude() != 0) NodeStateChange(NodeConectionStates.ACTIVE_CLOSED_CIRCUIT);
+        if(passValues.Ic.GetMagnitude() != 0) NodeStateChange(NodeComponentConectionStates.ACTIVE_CLOSED_CIRCUIT);
 
         if(!_locked) return;
 
@@ -175,7 +166,7 @@ public class Node_Interactive : Node, INodeInteraction
         }
 
 
-        NodeStateChange(NodeConectionStates.PLACED_COMPONENT);
+        NodeStateChange(NodeComponentConectionStates.PLACED_COMPONENT);
         _refConnected = obj;
         _connected = true;
         _circuitComponent = obj.GetComponent<CircuitComponent>();
@@ -196,7 +187,7 @@ public class Node_Interactive : Node, INodeInteraction
     {
         if (caller == _refConnected)
         {
-            NodeStateChange(NodeConectionStates.EMPTY);
+            NodeStateChange(NodeComponentConectionStates.EMPTY);
             _refConnected = null;
             _connected = false;
             RefreshValues();
@@ -206,6 +197,10 @@ public class Node_Interactive : Node, INodeInteraction
         }
     }
 
+    /// <summary>
+/// Gets the data of the circuit component associated with this node.
+/// </summary>
+/// <returns>The component's <see cref="ComponentData"/>.</returns>
     public ComponentData GetComponentData() => _circuitComponent.GetComponentData();
     #endregion
 
@@ -228,11 +223,11 @@ public class Node_Interactive : Node, INodeInteraction
         _locked = @event.circuitActive;
         if(_locked)
         {
-            NodeStateChange(NodeConectionStates.ACTIVE_OPEN_CIRCUIT);
+            NodeStateChange(NodeComponentConectionStates.ACTIVE_OPEN_CIRCUIT);
         }
         else
         {
-            NodeStateChange(_refConnected == null? NodeConectionStates.EMPTY: NodeConectionStates.PLACED_COMPONENT);
+            NodeStateChange(_refConnected == null? NodeComponentConectionStates.EMPTY: NodeComponentConectionStates.PLACED_COMPONENT);
         }
         if (_refConnected != null && _refConnected.TryGetComponent(out IGrabable grabable))
         {
@@ -247,18 +242,18 @@ public class Node_Interactive : Node, INodeInteraction
     #endregion
 
     #region Animation
-    private void NodeStateChange(NodeConectionStates nodeState)
+    private void NodeStateChange(NodeComponentConectionStates nodeState)
     {
         if(_nodeState == nodeState) return;
         if(_referenceLock)
         {
-            if(nodeState == NodeConectionStates.ACTIVE_CLOSED_CIRCUIT)
+            if(nodeState == NodeComponentConectionStates.ACTIVE_CLOSED_CIRCUIT)
             {
                 _nodeState = nodeState;
             }
             else
             {
-                _nodeState = NodeConectionStates.PLACED_COMPONENT_LOCKED;
+                _nodeState = NodeComponentConectionStates.PLACED_COMPONENT_LOCKED;
             }
         }
         else {
@@ -271,10 +266,10 @@ public class Node_Interactive : Node, INodeInteraction
     private IEnumerator AnimateColorStrip()
     {
         Color start = _materialPropertyBlock.GetColor("_StripColor");
-        Color end = InteractiveNodeStatesExt.ToColor(_nodeState);
+        Color end = _nodeState.ToColor();
         Color blend = start;
         float startFloat = _decalProjector.material.GetFloat("_Intensity");
-        float endFloat = _nodeState == NodeConectionStates.EMPTY? 0f: 0.3f;
+        float endFloat = _nodeState == NodeComponentConectionStates.EMPTY? 0f: 0.3f;
         yield return null;
         float elapsed = 0f;
         while(blend != end)

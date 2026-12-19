@@ -1,6 +1,13 @@
+/*
+ * Edukativní hra zaměřená na elektrické obvody
+ * Author: Jakub Pikal
+ * Year: 2026
+ * Module: LevelDynamicDTO
+ */
+
 using System;
 
-[System.Serializable]
+[Serializable]
 public class LevelDynamicDTO
 {
     public string levelGrade;

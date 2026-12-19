@@ -1,3 +1,10 @@
+/*
+ * Edukativní hra zaměřená na elektrické obvody
+ * Author: Jakub Pikal
+ * Year: 2026
+ * Module: LevelTimeDTO
+ */
+
 [System.Serializable]
 public class LevelTimeDTO
 {
@@ -7,9 +14,9 @@ public class LevelTimeDTO
 
     public LevelTimeDTO(LevelTime levelTime)
     {
-        hours = levelTime.GetHours();
-        minutes = levelTime.GetMinutes();
-        seconds = levelTime.GetSeconds();
+        hours = levelTime.Hours;
+        minutes = levelTime.Minutes;
+        seconds = levelTime.Seconds;
     }
 
     public LevelTimeDTO()

@@ -69,12 +69,12 @@ public class LevelEndDisplay
 
         _timeValue.text = levelData.GetTimeToString();
 
-        _timeGrade.text = EvaluationGradeExtensions.ToDisplayString(levelData.TimeGrade);
+        _timeGrade.text = levelData.TimeGrade.ToDisplayString();
 
         _roomsGrades.text = levelData.GetRoomGradesToString();
-        _roomFinalGrade.text = EvaluationGradeExtensions.ToDisplayString(levelData.RoomsGrade);
+        _roomFinalGrade.text = levelData.RoomsGrade.ToDisplayString();
 
-        _levelGrade.text = EvaluationGradeExtensions.ToDisplayString(levelData.DifficultyGrade);
+        _levelGrade.text = levelData.DifficultyGrade.ToDisplayString();
 
         _gameUIControl.StartCoroutine(LevelCompletion());
 

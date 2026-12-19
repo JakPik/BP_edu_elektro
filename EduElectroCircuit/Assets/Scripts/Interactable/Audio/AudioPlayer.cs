@@ -1,4 +1,10 @@
-using System;
+/*
+ * Edukativní hra zaměřená na elektrické obvody
+ * Author: Jakub Pikal
+ * Year: 2026
+ * Module: AudioPlayer
+ */
+
 using System.Collections.Generic;
 using UnityEngine;
 using Random = UnityEngine.Random;
@@ -51,16 +57,4 @@ public class AudioPlayer: MonoBehaviour
         _playingLoop = false;
         _currentlyPlaying = "";
     }
-}
-
-[Serializable]
-public struct AudioFile
-{
-    public AudioClip audioClip;
-    public AudioSource dedicatedAudioSource;
-    public float pitchMin;
-    public float pitchMax;
-    public float volume;
-    public bool loop;
-    public string key;
 }

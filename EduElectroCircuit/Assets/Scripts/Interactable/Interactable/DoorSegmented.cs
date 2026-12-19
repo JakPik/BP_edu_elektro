@@ -1,7 +1,14 @@
+/*
+ * Edukativní hra zaměřená na elektrické obvody
+ * Author: Jakub Pikal
+ * Year: 2026
+ * Module: ButtonObject
+ */
+
 using UnityEngine;
 using System.Collections;
 
-public class Door_segmented : DoorControl
+public class DoorSegmented : DoorControl
 {
     [SerializeField] private GameObject _doorL;
     [SerializeField] private GameObject _doorR;

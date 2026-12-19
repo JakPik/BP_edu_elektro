@@ -6,30 +6,52 @@
  */
 
 /// <summary>
-/// Data model for passing values between nodes in a circuit.  
-/// Stores voltage, current, and resistance along with node source and circuit type information.
+/// Stores electrical values passed between nodes in a circuit,
+/// including voltage, current, resistance and signal type.
 /// </summary>
 public class NodeDataModel
 {
+    /// <summary>
+    /// Type of electrical signal represented by this model.
+    /// </summary>
     public SignalType signalType;
+
+    /// <summary>
+    /// Stored voltage value.
+    /// </summary>
     public ComplexFloat Uc;
+
+    /// <summary>
+    /// Stored current value.
+    /// </summary>
     public ComplexFloat Ic;
+
+    /// <summary>
+    /// Stored resistance value.
+    /// </summary>
     public ComplexFloat Rc;
 
-    public NodeDataModel(ComplexFloat Uc, ComplexFloat Ic, ComplexFloat Rc, SignalType cType)
+    /// <summary>
+    /// Initializes the model with the specified electrical values and signal type.
+    /// </summary>
+    /// <param name="Uc">Initial voltage value.</param>
+    /// <param name="Ic">Initial current value.</param>
+    /// <param name="Rc">Initial resistance value.</param>
+    /// <param name="signalType">Type of signal used in the circuit.</param>
+    public NodeDataModel(ComplexFloat Uc, ComplexFloat Ic, ComplexFloat Rc, SignalType signalType)
     {
         this.Uc = Uc;
         this.Ic = Ic;
         this.Rc = Rc;
 
-        signalType = cType;
+        this.signalType = signalType;
     }
 
     /// <summary>
-    /// Decremets Voltage and Resistance by given values.
+    /// Subtracts the specified voltage and resistance from the stored values.
     /// </summary>
-    /// <param name="U">Node Voltage</param>
-    /// <param name="R">Node Resistance</param>
+    /// <param name="U">Voltage to subtract.</param>
+    /// <param name="R">Resistance to subtract.</param>
     public void UpdateReduceValues(ComplexFloat U, ComplexFloat R)
     {
         Uc -= U;
@@ -37,11 +59,11 @@ public class NodeDataModel
     }
 
     /// <summary>
-    /// Sets the values based on given parameters.
+    /// Sets the stored electrical values to the specified values.
     /// </summary>
-    /// <param name="Uc">Voltage value</param>
-    /// <param name="Ic">Current value</param>
-    /// <param name="Rc">Resistance value</param>
+    /// <param name="Uc">New voltage value.</param>
+    /// <param name="Ic">New current value.</param>
+    /// <param name="Rc">New resistance value.</param>
     public void SetValues(ComplexFloat Uc, ComplexFloat Ic, ComplexFloat Rc)
     {
         this.Uc = Uc;
@@ -49,5 +71,3 @@ public class NodeDataModel
         this.Rc = Rc;
     }
 }
-
-

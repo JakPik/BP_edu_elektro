@@ -2,7 +2,7 @@
  * Edukativní hra zaměřená na elektrické obvody
  * Author: Jakub Pikal
  * Year: 2026
- * Module: Node_Source
+ * Module: Node_Transformer
  */
 
 using System;
@@ -25,10 +25,6 @@ public class Node_Transformer : Node
     }
 
     #region Calculation
-    /// <summary>
-    /// Starts the calculation process.
-    /// </summary>
-    /// <inheritdoc />
     public override void CalculateValues(NodeDataModel passValues, NodeDataModel originValues)
     {
         if(!_connected) return;

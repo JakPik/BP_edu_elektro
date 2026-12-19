@@ -1,3 +1,10 @@
+/*
+ * Edukativní hra zaměřená na elektrické obvody
+ * Author: Jakub Pikal
+ * Year: 2026
+ * Module: DoorPanelDTO
+ */
+
 using System;
 
 [System.Serializable]
@@ -10,9 +17,9 @@ public class DoorPanelDTO
     public DoorPanelDTO(Node_Validation node)
     {
         ValidationNodeData nodeData = node.GetValidationNodeData();
-        this.expectedValueType = nodeData.expectedValueType.ToString();
-        this.expectedValue = nodeData.expectedValue;
-        this.resistance = nodeData.resistance;
+        expectedValueType = nodeData.expectedValueType.ToString();
+        expectedValue = nodeData.expectedValue;
+        resistance = nodeData.resistance;
     }
 
     public void DTO_ToValidationNode(Node_Validation node_Validation)

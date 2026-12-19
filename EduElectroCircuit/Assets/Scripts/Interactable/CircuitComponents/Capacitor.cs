@@ -2,10 +2,9 @@
  * Edukativní hra zaměřená na elektrické obvody
  * Author: Jakub Pikal
  * Year: 2026
- * Module: Resistor
+ * Module: Capacitor
  */
 
-using System;
 using System.Collections;
 using UnityEngine;
 

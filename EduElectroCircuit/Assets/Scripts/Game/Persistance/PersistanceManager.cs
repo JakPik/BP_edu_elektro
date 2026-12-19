@@ -1,8 +1,12 @@
-using System;
+/*
+ * Edukativní hra zaměřená na elektrické obvody
+ * Author: Jakub Pikal
+ * Year: 2026
+ * Module: LevelSPersistanceManagertaticDTO
+ */
+
 using System.Collections;
-using Unity.VisualScripting;
 using UnityEngine;
-using UnityEngine.UIElements;
 
 public static class PersistanceManager
 {
@@ -51,7 +55,7 @@ public static class PersistanceManager
 
     public static LevelDifficulty GetLevelDifficulty() => _gamePersistance.GetLevelDifficulty();
 
-    public static string GetLevelDifficultyDisplayValue() => LevelDifficultyExtension.ToDisplayString(_gamePersistance.GetLevelDifficulty());
+    public static string GetLevelDifficultyDisplayValue() => _gamePersistance.GetLevelDifficulty().ToDisplayString();
 
     public static string GetContninueLevelID() => _gamePersistance.GetContninueLevelID();
 
