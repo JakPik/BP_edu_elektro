@@ -6,9 +6,15 @@
  */
 
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.Events;
 
+/// <summary>
+/// Monitors multiple node validation conditions and determines whether all
+/// conditions have been satisfied. Updates the validation UI and broadcasts
+/// the combined validation result through an event channel.
+/// </summary>
 public class DoorConditionalValidator : MonoBehaviour
 {
     [SerializeField] private List<GenericEventChannel<NodeValidationEvent>> _nodeValidationChannels;
@@ -17,12 +23,13 @@ public class DoorConditionalValidator : MonoBehaviour
 
     private List<bool> _conditionsValidationState;
 
+    /// <summary>
+    /// Initializes all validation conditions as invalid
+    /// and updates the validation UI.
+    /// </summary>
     private void Start() 
     {
-        _conditionsValidationState = new List<bool>
-        {
-            false,false,false,false
-        };
+        _conditionsValidationState = Enumerable.Repeat(false, _nodeValidationChannels.Count).ToList();
         _conditionalValidationUIPanel.SetData(_conditionsValidationState);
     }
 

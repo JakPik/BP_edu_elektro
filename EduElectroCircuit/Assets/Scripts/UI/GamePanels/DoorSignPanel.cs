@@ -1,6 +1,17 @@
+/*
+ * Edukativní hra zaměřená na elektrické obvody
+ * Author: Jakub Pikal
+ * Year: 2026
+ * Module: DoorSignPanel
+ */
+
 using UnityEngine;
 using UnityEngine.UIElements;
 
+/// <summary>
+/// Displays a configurable sign panel with a styled label and decorative frames.
+/// Adapts its hologram appearance to the active VFX quality level.
+/// </summary>
 public class DoorSignPanel: VFXLevelEventHandler
 {
     [SerializeField] private UIDocument _uiDocument;
@@ -25,6 +36,10 @@ public class DoorSignPanel: VFXLevelEventHandler
         SetPanelsAlpha(false, _panel);
     }
 
+    /// <summary>
+    /// Initializes the panel, label, and hologram references, then applies
+    /// the configured label text and style.
+    /// </summary>
     private void Awake() {
         _panel = _uiDocument.rootVisualElement.Q<VisualElement>("Panel");
         _label = _uiDocument.rootVisualElement.Q<Label>("Label");
@@ -33,6 +48,10 @@ public class DoorSignPanel: VFXLevelEventHandler
         UIStyleControler.StyleLabel(_label, _labelStyle);
     }
 
+    /// <summary>
+    /// Registers a callback that adjusts the decorative frame positions
+    /// whenever the panel's dimensions change.
+    /// </summary>
     private void Start() {
         _panel.RegisterCallback<GeometryChangedEvent>(_ => {
             float width = _panel.resolvedStyle.width;

@@ -6,7 +6,7 @@ OcclusionCullingSettings:
   serializedVersion: 2
   m_OcclusionBakeSettings:
     smallestOccluder: 0.3
-    smallestHole: 0.25
+    smallestHole: 0.6
     backfaceThreshold: 100
   m_SceneGUID: 9cfaf93e2acd4194ebc3bcc736efd7e1
   m_OcclusionCullingData: {fileID: 36300000, guid: c0b6d7999115f484f9df7e937d4d50f9, type: 2}
@@ -16699,6 +16699,10 @@ PrefabInstance:
       propertyPath: isReturnable
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 8930796436132737127, guid: 318bf4f0131700c4dbf5e8041d1fa52a, type: 3}
+      propertyPath: _roomID
+      value: 5
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
@@ -21440,6 +21444,10 @@ PrefabInstance:
     - target: {fileID: 6561486416457221208, guid: 318bf4f0131700c4dbf5e8041d1fa52a, type: 3}
       propertyPath: isReturnable
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8930796436132737127, guid: 318bf4f0131700c4dbf5e8041d1fa52a, type: 3}
+      propertyPath: _roomID
+      value: 2
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -29214,6 +29222,10 @@ PrefabInstance:
       propertyPath: isReturnable
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 8930796436132737127, guid: 318bf4f0131700c4dbf5e8041d1fa52a, type: 3}
+      propertyPath: _roomID
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
@@ -33777,6 +33789,10 @@ PrefabInstance:
       propertyPath: isReturnable
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 8930796436132737127, guid: 318bf4f0131700c4dbf5e8041d1fa52a, type: 3}
+      propertyPath: _roomID
+      value: 4
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
@@ -38289,6 +38305,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6371946134625449433, guid: 318bf4f0131700c4dbf5e8041d1fa52a, type: 3}
       propertyPath: _nodeCircuit_ID.circuitID
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8930796436132737127, guid: 318bf4f0131700c4dbf5e8041d1fa52a, type: 3}
+      propertyPath: _roomID
       value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []

@@ -9,13 +9,11 @@ using UnityEngine.UIElements;
 using UnityEngine;
 using System;
 
-[Serializable]
-public struct ValidationTypeLabels
-{
-    public string lockedStateLabel;
-    public string unlockedStateLabel;
-}
-
+/// <summary>
+/// Displays validation information for a control point, including its
+/// resistance, required value, and locked or unlocked state.
+/// Selects the panel layout and labels based on the configured validation type.
+/// </summary>
 public class ControlPointUIPanel : UIPanel
 {
     [SerializeField] private ValidationPanelType _validationType;
@@ -81,6 +79,11 @@ public class ControlPointUIPanel : UIPanel
         return false;
     }
 
+    /// <summary>
+    /// Updates the displayed lock state and applies the corresponding
+    /// visual styles to the state and required-value labels.
+    /// </summary>
+    /// <param name="locked">Whether the control point is currently locked.</param>
     private void DisplayLockState(bool locked)
     {
         if (locked)

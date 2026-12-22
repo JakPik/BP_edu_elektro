@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 8937461029003935504}
   - component: {fileID: 5889512575925928934}
   - component: {fileID: 7033679819139403803}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Wall_solid_port
   m_TagString: Untagged
   m_Icon: {fileID: 0}

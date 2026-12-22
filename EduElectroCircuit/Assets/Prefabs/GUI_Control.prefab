@@ -46,12 +46,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameUIControl
   _uiDocument: {fileID: 876185908978904854}
-  animSpeedIn: 3.5
-  animSpeedOut: 1
   _actionMap: {fileID: -944628639613478452, guid: 2cad5061330d42f4fb20686548121a5b, type: 3}
   _pauseAction: {fileID: -4293377934452264070, guid: 2cad5061330d42f4fb20686548121a5b, type: 3}
   _reloadRequest: {fileID: 11400000, guid: 3ae08cb5737bef9409040cf4dac168f7, type: 2}
   _reload: {fileID: 11400000, guid: 4cd47b05c72df754792caddcf15d8727, type: 2}
+  _roomCommand: {fileID: 11400000, guid: e39628b6e046e4440a9994fb7f598312, type: 2}
   _vfxLevelChangeChannel: {fileID: 11400000, guid: 8f53094757e46b042a2b4030e50db7f8, type: 2}
   _settingsMenu:
     _vfxLevelChangeChannel: {fileID: 11400000, guid: 8f53094757e46b042a2b4030e50db7f8, type: 2}

@@ -10,10 +10,19 @@ using System.Collections.Generic;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
+/// <summary>
+/// Manages background music playback across scene transitions.
+/// Randomly selects music tracks and plays them with configurable silence intervals
+/// between tracks.
+/// </summary>
 public class MusicMixer : MonoBehaviour
 {
     [SerializeField] private AudioSource _musicSource;
     [SerializeField] private List<AudioFile> _audioFiles;
+
+    /// <summary>
+    /// Provides access to the active music mixer instance.
+    /// </summary>
     public static MusicMixer Instance {get; private set;}
 
     private int _playAudioID;
@@ -21,6 +30,11 @@ public class MusicMixer : MonoBehaviour
     private const float MaxSilenceDuration = 180;
     private const float MinSilenceDuration = 20;
 
+    /// <summary>
+    /// Initializes the music mixer, selects an initial track,
+    /// and starts background music playback.
+    /// Ensures that only one persistent instance exists.
+    /// </summary>
     void Awake()
     {
         if(Instance == null)
@@ -36,6 +50,10 @@ public class MusicMixer : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Plays the next music track and waits for a random silence interval
+    /// before starting another track.
+    /// </summary>
     private IEnumerator PlayMusic()
     {
         _playAudioID++;

@@ -1,20 +1,16 @@
+/*
+ * Edukativní hra zaměřená na elektrické obvody
+ * Author: Jakub Pikal
+ * Year: 2026
+ * Module: MeterType
+ */
+
+/// <summary>
+/// Defines the types of electrical meters.
+/// </summary>
 public enum MeterType
 {
     OHMMETER,
     VOLTMETER,
     AMPMETER
-}
-
-public static class EnumTransformer
-{
-    public static string MeterTypeToString(this MeterType meterType)
-    {
-        return meterType switch
-        {
-            MeterType.OHMMETER => "Ohmmeter",
-            MeterType.VOLTMETER => "Voltmeter",
-            MeterType.AMPMETER => "Ampermeter",
-            _ => ""
-        };
-    }
 }

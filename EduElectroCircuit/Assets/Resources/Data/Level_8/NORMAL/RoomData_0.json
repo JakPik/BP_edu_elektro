@@ -1,0 +1,388 @@
+{
+    "roomConfigurations": [
+        {
+            "sourcePanelDTOs": [
+                {
+                    "sourceType": "VOLTAGE",
+                    "signalType": "AC",
+                    "sourceValue": {
+                        "real": 120.0,
+                        "imaginary": 0.0
+                    },
+                    "frequency": 600.0
+                }
+            ],
+            "doorPanelDTOs": [
+                {
+                    "expectedValueType": "VOLTAGE",
+                    "expectedValue": {
+                        "real": 25.600000381469728,
+                        "imaginary": -19.200000762939454
+                    },
+                    "resistance": {
+                        "real": 20.0,
+                        "imaginary": 0.0
+                    }
+                }
+            ],
+            "resistors": [
+                {
+                    "name": "Resistor",
+                    "position": {
+                        "x": 3.0,
+                        "y": 0.0,
+                        "z": -2.0
+                    },
+                    "resistance": {
+                        "real": 40.0,
+                        "imaginary": 0.0
+                    }
+                },
+                {
+                    "name": "Resistor (1)",
+                    "position": {
+                        "x": 2.0,
+                        "y": 0.0,
+                        "z": -2.0
+                    },
+                    "resistance": {
+                        "real": 20.0,
+                        "imaginary": 0.0
+                    }
+                }
+            ],
+            "lightbulbs": [],
+            "capacitors": [],
+            "inductors": [
+                {
+                    "name": "Inductor",
+                    "position": {
+                        "x": 0.5,
+                        "y": 0.0,
+                        "z": 0.0
+                    },
+                    "inductance": 0.012000000104308129,
+                    "numberOfTurns": 10
+                },
+                {
+                    "name": "Inductor (1)",
+                    "position": {
+                        "x": 2.0,
+                        "y": 0.0,
+                        "z": 2.0
+                    },
+                    "inductance": 0.024000000208616258,
+                    "numberOfTurns": 10
+                },
+                {
+                    "name": "Inductor (2)",
+                    "position": {
+                        "x": 0.5,
+                        "y": 0.0,
+                        "z": 2.0
+                    },
+                    "inductance": 0.07199999690055847,
+                    "numberOfTurns": 10
+                }
+            ]
+        },
+        {
+            "sourcePanelDTOs": [
+                {
+                    "sourceType": "VOLTAGE",
+                    "signalType": "AC",
+                    "sourceValue": {
+                        "real": 150.0,
+                        "imaginary": 0.0
+                    },
+                    "frequency": 800.0
+                },
+                {
+                    "sourceType": "VOLTAGE",
+                    "signalType": "DC",
+                    "sourceValue": {
+                        "real": 20.0,
+                        "imaginary": 0.0
+                    },
+                    "frequency": 0.0
+                }
+            ],
+            "doorPanelDTOs": [
+                {
+                    "expectedValueType": "VOLTAGE",
+                    "expectedValue": {
+                        "real": 32.0,
+                        "imaginary": -24.0
+                    },
+                    "resistance": {
+                        "real": 20.0,
+                        "imaginary": 0.0
+                    }
+                },
+                {
+                    "expectedValueType": "VOLTAGE",
+                    "expectedValue": {
+                        "real": 20.0,
+                        "imaginary": 0.0
+                    },
+                    "resistance": {
+                        "real": 100.0,
+                        "imaginary": 0.0
+                    }
+                }
+            ],
+            "resistors": [
+                {
+                    "name": "Resistor",
+                    "position": {
+                        "x": -6.0,
+                        "y": 0.0,
+                        "z": 2.0
+                    },
+                    "resistance": {
+                        "real": 20.0,
+                        "imaginary": 0.0
+                    }
+                },
+                {
+                    "name": "Resistor (1)",
+                    "position": {
+                        "x": -7.5,
+                        "y": 0.0,
+                        "z": 5.5
+                    },
+                    "resistance": {
+                        "real": 40.0,
+                        "imaginary": 0.0
+                    }
+                }
+            ],
+            "lightbulbs": [],
+            "capacitors": [],
+            "inductors": [
+                {
+                    "name": "Inductor",
+                    "position": {
+                        "x": -8.0,
+                        "y": 0.0,
+                        "z": 3.5
+                    },
+                    "inductance": 0.017999999225139619,
+                    "numberOfTurns": 10
+                },
+                {
+                    "name": "Inductor (1)",
+                    "position": {
+                        "x": -9.5,
+                        "y": 0.0,
+                        "z": 3.0
+                    },
+                    "inductance": 0.017999999225139619,
+                    "numberOfTurns": 10
+                },
+                {
+                    "name": "Inductor (2)",
+                    "position": {
+                        "x": -9.5,
+                        "y": 0.0,
+                        "z": 5.0
+                    },
+                    "inductance": 0.035999998450279239,
+                    "numberOfTurns": 10
+                }
+            ]
+        },
+        {
+            "sourcePanelDTOs": [
+                {
+                    "sourceType": "VOLTAGE",
+                    "signalType": "AC",
+                    "sourceValue": {
+                        "real": 180.0,
+                        "imaginary": 0.0
+                    },
+                    "frequency": 500.0
+                },
+                {
+                    "sourceType": "VOLTAGE",
+                    "signalType": "DC",
+                    "sourceValue": {
+                        "real": 10.0,
+                        "imaginary": 0.0
+                    },
+                    "frequency": 0.0
+                }
+            ],
+            "doorPanelDTOs": [
+                {
+                    "expectedValueType": "VOLTAGE",
+                    "expectedValue": {
+                        "real": 48.0,
+                        "imaginary": -48.0
+                    },
+                    "resistance": {
+                        "real": 40.0,
+                        "imaginary": 0.0
+                    }
+                },
+                {
+                    "expectedValueType": "VOLTAGE",
+                    "expectedValue": {
+                        "real": 10.0,
+                        "imaginary": 0.0
+                    },
+                    "resistance": {
+                        "real": 25.0,
+                        "imaginary": 0.0
+                    }
+                }
+            ],
+            "resistors": [
+                {
+                    "name": "Resistor",
+                    "position": {
+                        "x": 0.16415023803710938,
+                        "y": 0.0,
+                        "z": -5.235754013061523
+                    },
+                    "resistance": {
+                        "real": 35.0,
+                        "imaginary": 0.0
+                    }
+                },
+                {
+                    "name": "Resistor (1)",
+                    "position": {
+                        "x": 4.045158386230469,
+                        "y": 0.0,
+                        "z": -4.408622741699219
+                    },
+                    "resistance": {
+                        "real": 70.0,
+                        "imaginary": 0.0
+                    }
+                }
+            ],
+            "lightbulbs": [],
+            "capacitors": [],
+            "inductors": [
+                {
+                    "name": "Inductor",
+                    "position": {
+                        "x": 4.820158004760742,
+                        "y": 0.0,
+                        "z": -6.380373001098633
+                    },
+                    "inductance": 0.019200000911951066,
+                    "numberOfTurns": 10
+                },
+                {
+                    "name": "Inductor (1)",
+                    "position": {
+                        "x": 3.5191268920898439,
+                        "y": 0.0,
+                        "z": -5.986728668212891
+                    },
+                    "inductance": 0.02879999950528145,
+                    "numberOfTurns": 10
+                },
+                {
+                    "name": "Inductor (2)",
+                    "position": {
+                        "x": 1.9551124572753907,
+                        "y": 0.0,
+                        "z": -6.011350631713867
+                    },
+                    "inductance": 0.012480000033974648,
+                    "numberOfTurns": 10
+                }
+            ]
+        },
+        {
+            "sourcePanelDTOs": [
+                {
+                    "sourceType": "CURRENT",
+                    "signalType": "AC",
+                    "sourceValue": {
+                        "real": 12.0,
+                        "imaginary": 0.0
+                    },
+                    "frequency": 12000.0
+                }
+            ],
+            "doorPanelDTOs": [
+                {
+                    "expectedValueType": "VOLTAGE",
+                    "expectedValue": {
+                        "real": 144.0,
+                        "imaginary": 0.0
+                    },
+                    "resistance": {
+                        "real": 60.0,
+                        "imaginary": 0.0
+                    }
+                }
+            ],
+            "resistors": [
+                {
+                    "name": "Resistor",
+                    "position": {
+                        "x": 5.286337375640869,
+                        "y": 0.0,
+                        "z": -2.208232879638672
+                    },
+                    "resistance": {
+                        "real": 15.0,
+                        "imaginary": 0.0
+                    }
+                },
+                {
+                    "name": "Resistor (1)",
+                    "position": {
+                        "x": -1.0,
+                        "y": 0.0,
+                        "z": -1.5
+                    },
+                    "resistance": {
+                        "real": 30.0,
+                        "imaginary": 0.0
+                    }
+                }
+            ],
+            "lightbulbs": [],
+            "capacitors": [],
+            "inductors": [
+                {
+                    "name": "Inductor",
+                    "position": {
+                        "x": 2.0216174125671388,
+                        "y": 0.0,
+                        "z": -2.2215499877929689
+                    },
+                    "inductance": 0.0007999999797903001,
+                    "numberOfTurns": 10
+                },
+                {
+                    "name": "Inductor (1)",
+                    "position": {
+                        "x": 4.5,
+                        "y": 0.0,
+                        "z": -5.5
+                    },
+                    "inductance": 0.0007999999797903001,
+                    "numberOfTurns": 10
+                },
+                {
+                    "name": "Inductor (2)",
+                    "position": {
+                        "x": -1.0,
+                        "y": 0.0,
+                        "z": -3.5
+                    },
+                    "inductance": 0.00039999998989515007,
+                    "numberOfTurns": 10
+                }
+            ]
+        }
+    ]
+}

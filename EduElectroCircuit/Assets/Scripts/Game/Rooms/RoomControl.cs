@@ -8,6 +8,10 @@
 using UnityEngine;
 using System.Text.RegularExpressions;
 
+/// <summary>
+/// Manages room configuration, circuit components, and evaluation progress.
+/// Coordinates room-related actions by broadcasting commands to registered listeners.
+/// </summary>
 public class RoomControl: MonoBehaviour
 {
     [SerializeField] private int minimumOfActivations;
@@ -19,26 +23,32 @@ public class RoomControl: MonoBehaviour
     [SerializeField] private GenericEventChannel<RoomCommandEvent> _roomCommandEventChannel;
     [SerializeField] private GenericEventChannel<CircuitActiveStateEvent> circuitActiveStateEventChannel;
 
-    private Resistor[] resistors;
-    private Lightbulb[] lightbulbs;
-    private Capacitor[] capacitors;
-    private Inductor[] inductors;
-    private int roomID;
-    private EvaluationGrade grade;
+    private Resistor[] _resistors;
+    private Lightbulb[] _lightbulbs;
+    private Capacitor[] _capacitors;
+    private Inductor[] _inductors;
+    private int _roomID;
+    private EvaluationGrade _grade;
 
     private int _numberOfActivations;
     private int _numberOfReloads;
 
     private void Awake() {
-        roomID = int.Parse(Regex.Match(this.name, @"-?\d+").Value);
+        _roomID = int.Parse(Regex.Match(this.name, @"-?\d+").Value);
     }
+
+    /// <summary>
+    /// Loads the specified room configuration, applies source and validation panel data,
+    /// initializes circuit components, and resets the room's evaluation counters.
+    /// </summary>
+    /// <param name="roomConfigurationDTO">Serialized configuration data to load into the room.</param>
     public void LoadComponentSetUp(RoomConfigurationDTO roomConfigurationDTO)
     {
         if(roomConfigurationDTO == null) {
             Logger.Log(this, "Set up Load", "No data to be loaded!", LogType.WARNING);
         };
         
-        circuitActiveStateEventChannel.RaiseEvent(new CircuitActiveStateEvent(false, new NodeCircuit_ID(roomID) ), this.name);
+        circuitActiveStateEventChannel.RaiseEvent(new CircuitActiveStateEvent(false, new NodeCircuit_ID(_roomID) ), this.name);
 
         for(int i = 0; i < roomConfigurationDTO.sourcePanelDTOs.Length; i++)
         {
@@ -55,45 +65,54 @@ public class RoomControl: MonoBehaviour
         _numberOfActivations = 0;
         _numberOfReloads = 0;
 
-        _roomCommandEventChannel.RaiseEvent(new RoomCommandEvent(RoomCommand.RESET, roomID), this.name);
+        _roomCommandEventChannel.RaiseEvent(new RoomCommandEvent(RoomCommand.RESET, _roomID), this.name);
     }
 
     private void LoadLocalComponentLists(RoomConfigurationDTO roomConfigurationDTO)
     {
-        resistors = RoomDataManager.LoadComponentSetUp<Resistor, ResistorDTO>(roomConfigurationDTO.resistors, componentsContainer);
-        lightbulbs = RoomDataManager.LoadComponentSetUp<Lightbulb, LightbulbDTO>(roomConfigurationDTO.lightbulbs, componentsContainer);
-        capacitors = RoomDataManager.LoadComponentSetUp<Capacitor, CapacitorDTO>(roomConfigurationDTO.capacitors, componentsContainer);
-        inductors = RoomDataManager.LoadComponentSetUp<Inductor, InductorDTO>(roomConfigurationDTO.inductors, componentsContainer);
-        foreach(Lightbulb lightbulb in lightbulbs)
+        _resistors = RoomDataManager.LoadComponentSetUp<Resistor, ResistorDTO>(roomConfigurationDTO.resistors, componentsContainer);
+        _lightbulbs = RoomDataManager.LoadComponentSetUp<Lightbulb, LightbulbDTO>(roomConfigurationDTO.lightbulbs, componentsContainer);
+        _capacitors = RoomDataManager.LoadComponentSetUp<Capacitor, CapacitorDTO>(roomConfigurationDTO.capacitors, componentsContainer);
+        _inductors = RoomDataManager.LoadComponentSetUp<Inductor, InductorDTO>(roomConfigurationDTO.inductors, componentsContainer);
+        foreach(Lightbulb lightbulb in _lightbulbs)
         {
             lightbulb.SetData(ComponentControlState.REPAIR, new ComplexFloat(),new ComplexFloat(),new ComplexFloat(), false);    
         }
     }
 
-    public void ReloadComponets(bool circuitActive)
+    /// <summary>
+    /// Reloads the state of all circuit components and resets the circuit active state.
+    /// Notifies listeners that the room has been reloaded.
+    /// </summary>
+    public void ReloadComponets()
     {
-        circuitActiveStateEventChannel.RaiseEvent(new CircuitActiveStateEvent(false, new NodeCircuit_ID(roomID) ), this.name);
-        foreach(Resistor resistor in resistors)
+        circuitActiveStateEventChannel.RaiseEvent(new CircuitActiveStateEvent(false, new NodeCircuit_ID(_roomID) ), this.name);
+        foreach(Resistor resistor in _resistors)
         {
             resistor.ReloadComponentState();            
         }
-        foreach(Lightbulb lightbulb in lightbulbs)
+        foreach(Lightbulb lightbulb in _lightbulbs)
         {
             lightbulb.ReloadComponentState();
             lightbulb.SetData(ComponentControlState.REPAIR, new ComplexFloat(),new ComplexFloat(),new ComplexFloat(), false);    
         }
-        foreach(Capacitor capacitor in capacitors)
+        foreach(Capacitor capacitor in _capacitors)
         {
             capacitor.ReloadComponentState();            
         }
-        foreach(Inductor inductor in inductors)
+        foreach(Inductor inductor in _inductors)
         {
             inductor.ReloadComponentState();
         }
 
-        _roomCommandEventChannel.RaiseEvent(new RoomCommandEvent(RoomCommand.RELOAD, roomID), this.name);
+        _roomCommandEventChannel.RaiseEvent(new RoomCommandEvent(RoomCommand.RELOAD, _roomID), this.name);
     }
 
+    /// <summary>
+    /// Creates and returns a serialized configuration of the room's source panels,
+    /// validation panels, and circuit components.
+    /// </summary>
+    /// <returns>Room configuration data containing the current component setup.</returns>
     public RoomConfigurationDTO SaveComponentSetUp()
     {
         RoomConfigurationDTO roomConfigurationDTO = new RoomConfigurationDTO();
@@ -116,37 +135,60 @@ public class RoomControl: MonoBehaviour
         return roomConfigurationDTO;
     }
 
+    /// <summary>
+    /// Saves the current state of all circuit components in the room
+    /// and notifies listeners that the room data has been saved.
+    /// </summary>
     public void SaveComponents()
     {
-        _roomCommandEventChannel.RaiseEvent(new RoomCommandEvent(RoomCommand.SAVE, roomID), this.name);
-        RoomDataManager.SaveComponentsCurrentState(resistors);
-        RoomDataManager.SaveComponentsCurrentState(lightbulbs);
-        RoomDataManager.SaveComponentsCurrentState(capacitors);
-        RoomDataManager.SaveComponentsCurrentState(inductors);
+        _roomCommandEventChannel.RaiseEvent(new RoomCommandEvent(RoomCommand.SAVE, _roomID), this.name);
+        RoomDataManager.SaveComponentsCurrentState(_resistors);
+        RoomDataManager.SaveComponentsCurrentState(_lightbulbs);
+        RoomDataManager.SaveComponentsCurrentState(_capacitors);
+        RoomDataManager.SaveComponentsCurrentState(_inductors);
     }
 
+    /// <summary>
+    /// Updates the room's activation and reload counters and recalculates its evaluation grade.
+    /// </summary>
+    /// <param name="numberOfActivations">Number of circuit activations to add to the room's counter.</param>
+    /// <param name="numberOfReloads">Number of room reloads to add to the room's counter.</param>
     public void UpdateGradeValues(int numberOfActivations, int numberOfReloads)
     {
         _numberOfActivations += numberOfActivations;
         _numberOfReloads += numberOfReloads;
-        grade = LevelEvaluation.GetRoomGrade(_numberOfActivations, _numberOfReloads, minimumOfActivations);
+        _grade = LevelEvaluation.GetRoomGrade(_numberOfActivations, _numberOfReloads, minimumOfActivations);
     }
 
+    /// <summary>
+    /// Determines whether the room can be returned to after leaving it.
+    /// </summary>
+    /// <returns><see langword="true"/> if the room is returnable; otherwise, <see langword="false"/>.</returns>
     public bool GetIsReturnable() => isReturnable;
-    public EvaluationGrade GetRoomGrade() => grade;
 
+    /// <summary>
+    /// Gets the current evaluation grade of the room.
+    /// </summary>
+    /// <returns>The room's current evaluation grade.</returns>
+    public EvaluationGrade GetRoomGrade() => _grade;
 
     #region Debug Inspector Call Functions
+
+    /// <summary>
+    /// Loads the specified component configuration into the room for debugging purposes.
+    /// Resets the room's activation and reload counters.
+    /// </summary>
+    /// <param name="roomConfigurationDTO">Serialized configuration data to load.</param>
     public void LoadSetUp(RoomConfigurationDTO roomConfigurationDTO)
     {
-        circuitActiveStateEventChannel.RaiseEvent(new CircuitActiveStateEvent(false, new NodeCircuit_ID(roomID) ), this.name);
+        circuitActiveStateEventChannel.RaiseEvent(new CircuitActiveStateEvent(false, new NodeCircuit_ID(_roomID) ), this.name);
 
         LoadLocalComponentLists(roomConfigurationDTO);
         
         _numberOfActivations = 0;
         _numberOfReloads = 0;
 
-        _roomCommandEventChannel.RaiseEvent(new RoomCommandEvent(RoomCommand.RESET, roomID), this.name);
+        _roomCommandEventChannel.RaiseEvent(new RoomCommandEvent(RoomCommand.RESET, _roomID), this.name);
     }
 
     [ContextMenu("Save Components")]

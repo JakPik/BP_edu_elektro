@@ -9,9 +9,14 @@ using System;
 using System.Collections;
 using UnityEngine;
 
+/// <summary>
+/// Defines the base class for interactive circuit components, providing
+/// common functionality for grabbing, connecting, positioning, and interacting
+/// with components in the circuit.
+/// </summary>
 [RequireComponent(typeof(Rigidbody))]
 [RequireComponent(typeof(Collider))]
-public abstract class CircuitComponent : MonoBehaviour, IGrabable, IInteractable
+public abstract class CircuitComponent : MonoBehaviour, IGrabbable, IInteractable
 {
     [SerializeField] protected Coroutine curCoroutine;
     [SerializeField] protected float animationSpeed;
@@ -31,14 +36,40 @@ public abstract class CircuitComponent : MonoBehaviour, IGrabable, IInteractable
     [SerializeField] protected AudioPlayer _audioPlayer;
     [SerializeField] private string _nodeConectionKey;
 
-
+    /// <summary>
+    /// Sends the component to the specified node, connecting or disconnecting it.
+    /// </summary>
+    /// <param name="node">Node interaction to notify.</param>
+    /// <param name="placed">Indicates whether the component should be connected.</param>
     protected void SendData(INodeInteraction node, bool placed = true)
     {
         node?.LinkCircuitComponent(placed, this.gameObject);
     }
+
+    /// <summary>
+    /// Updates the component according to the supplied electrical values and control state.
+    /// Can be overridden by derived components to implement component-specific behavior.
+    /// </summary>
+    /// <param name="controlState">Current control state of the component.</param>
+    /// <param name="voltage">Voltage applied to the component.</param>
+    /// <param name="current">Current flowing through the component.</param>
+    /// <param name="R">Resistance associated with the component.</param>
+    /// <param name="isDC">Indicates whether the circuit uses a DC signal.</param>
     public virtual void SetData(ComponentControlState controlState, ComplexFloat voltage, ComplexFloat current, ComplexFloat R, bool isDC) { return; }
+    
+    /// <summary>
+    /// Gets the data associated with this circuit component.
+    /// </summary>
+    /// <returns>Component data containing the component's properties.</returns>
     public abstract ComponentData GetComponentData();
-    protected Quaternion FindTargetRotation(Transform local, Transform target)
+
+    /// <summary>
+    /// Calculates the target rotation required to align the component with a target transform.
+    /// </summary>
+    /// <param name="local">Transform of the component being aligned.</param>
+    /// <param name="target">Transform defining the target orientation.</param>
+    /// <returns>The calculated target rotation.</returns>
+    private Quaternion FindTargetRotation(Transform local, Transform target)
     {
         float angle = Vector3.SignedAngle(target.forward, local.forward, target.up);
 
@@ -49,7 +80,14 @@ public abstract class CircuitComponent : MonoBehaviour, IGrabable, IInteractable
         return finalRot;
     }
 
-    protected IEnumerator AnimateNewPosition(Vector3 targetPosition, Transform targetTransform)
+    /// <summary>
+    /// Animates the component towards the specified position and aligns it with the target transform.
+    /// Marks the component as connected when the animation finishes.
+    /// </summary>
+    /// <param name="targetPosition">Target world position of the component.</param>
+    /// <param name="targetTransform">Transform defining the target orientation.</param>
+    /// <returns>An enumerator for executing the animation as a coroutine.</returns>
+    private IEnumerator AnimateNewPosition(Vector3 targetPosition, Transform targetTransform)
     {
         Logger.Log(this, "INTERACTION", "Animating from " + transform.position + " animating to " + targetPosition, LogType.INFO);
         
@@ -85,7 +123,13 @@ public abstract class CircuitComponent : MonoBehaviour, IGrabable, IInteractable
         rigidBody.transform.position = targetPosition;
     }
 
-    protected void CanAnimate(Vector3 targetPos, Transform targetTransfrom)
+    /// <summary>
+    /// Stops any current animation and starts moving the component towards the specified target.
+    /// Freezes the component's rigidbody during the animation.
+    /// </summary>
+    /// <param name="targetPos">Target world position of the component.</param>
+    /// <param name="targetTransfrom">Transform defining the target orientation.</param>
+    private void CanAnimate(Vector3 targetPos, Transform targetTransfrom)
     {
         if (curCoroutine != null) StopCoroutine(curCoroutine);
 
@@ -93,15 +137,22 @@ public abstract class CircuitComponent : MonoBehaviour, IGrabable, IInteractable
         curCoroutine = StartCoroutine(AnimateNewPosition(targetPos, targetTransfrom));
     }
 
+    /// <summary>
+    /// Forces a permanent connection between this component and the specified node.
+    /// </summary>
+    /// <param name="targetPos">Target world position of the component.</param>
+    /// <param name="targetTransfrom">Transform defining the target orientation.</param>
+    /// <param name="nodeInteraction">Node to which the component will be connected.</param>
     public void ForcePermanentNodeConnection(Vector3 targetPos, Transform targetTransfrom, INodeInteraction nodeInteraction)
     {
         _permanentlyLockedToNode = true;
         CanAnimate(targetPos, targetTransfrom);
         this.nodeInteraction = nodeInteraction;
     }
-    public INodeInteraction GetIsConnected() => (nodeInteraction == null || !isConnected)? null : nodeInteraction;
 
-    public void SetGrabbedState(Rigidbody rb, GameObject caller)
+    private INodeInteraction GetIsConnected() => (nodeInteraction == null || !isConnected)? null : nodeInteraction;
+
+    private void SetGrabbedState(Rigidbody rb, GameObject caller)
     {
         if(curCoroutine != null)
         {
@@ -114,7 +165,7 @@ public abstract class CircuitComponent : MonoBehaviour, IGrabable, IInteractable
         rb.useGravity = false;
     }
 
-    protected void SetReleasedState(Rigidbody rb)
+    private void SetReleasedState(Rigidbody rb)
     {
         rb.interpolation = RigidbodyInterpolation.None;
         rb.excludeLayers = LayerMask.GetMask("Nothing");
@@ -122,8 +173,12 @@ public abstract class CircuitComponent : MonoBehaviour, IGrabable, IInteractable
         rb.useGravity = true;
     }
 
+    #region IGrabable
+
     public bool CanGrab() => !_permanentlyLockedToNode && canGrab;
+
     public void LockGrab(bool locked) => canGrab = !locked;
+
     public void OnGrab(bool grabbed, GameObject caller)
     {
         rb.angularVelocity = Vector3.zero;
@@ -149,14 +204,23 @@ public abstract class CircuitComponent : MonoBehaviour, IGrabable, IInteractable
             CanAnimate(targetPos, targetTransfrom);
         }
     }
-
-    public string GetGrabableLable()
+    public string GetGrabbableLable()
     {
         return CanConnectToNode()? "Připojit k desce": (_isGrabbed? "Pustit" : "Uchopit");
     }
 
+    /// <summary>
+    /// Determines whether this component can connect to the currently detected node.
+    /// </summary>
+    /// <returns><see langword="true"/> if the connection is allowed; otherwise, <see langword="false"/>.</returns>
+    
+    #endregion
+
     public abstract bool CanConnectToNode();
 
+    /// <summary>
+    /// Saves the component's current position, rotation, and connection state.
+    /// </summary>
     public void SaveCurrentState()
     {
         savedPosition = transform.localPosition;
@@ -166,6 +230,9 @@ public abstract class CircuitComponent : MonoBehaviour, IGrabable, IInteractable
         Debug.Log(savedNodeInteraction);
     }
 
+    /// <summary>
+    /// Restores the component's previously saved position, rotation, and connection state.
+    /// </summary>
     public void ReloadComponentState()
     {
         rb.linearVelocity = Vector3.zero;
@@ -207,8 +274,10 @@ public abstract class CircuitComponent : MonoBehaviour, IGrabable, IInteractable
             _componentPropertyPanel.Interact();
         }
     }
+
     public virtual bool CanInteract() => true;
-    public void DisplayInfo(bool display, RaycastHit hit = default, Camera camera = null)
+
+    public void DisplayInfo(bool display, RaycastHit hit = default)
     {  
     }
 

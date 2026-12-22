@@ -6,32 +6,23 @@
  */
 
 using System;
+using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-[Serializable]
-public struct GrabbedObject
-{
-    public GameObject component;
-    public Rigidbody object_rb;
-    public IGrabable grabable;
-    public CircuitComponent circuitComponent;
-
-    public void Refresh()
-    {
-        component = null;
-        grabable = null;
-        object_rb = null;
-        circuitComponent = null;
-    }
-}
-
+/// <summary>
+/// Handles player interactions with objects, including interaction detection,
+/// grabbing, holding, moving, and dropping objects. Updates the interaction UI
+/// and responds to player input and room reload events.
+/// </summary>
 public class PlayerInteractionControl : MonoBehaviour
 {
     [SerializeField] private CameraControl cameraControl;
     [SerializeField] private Transform orientation;
     [Header("Hold/Grab params")]
     [SerializeField] private float followSpeed = 10f;
+    [SerializeField] private float _reloadHoldDuration = 3f;
+
     [SerializeField] private float smoothness = 15f;
     [SerializeField] private float dropDistance = 1f;
     [SerializeField] private float holdDistance = 2.0f;
@@ -45,6 +36,10 @@ public class PlayerInteractionControl : MonoBehaviour
     [Header("Player actions")]
     [SerializeField] private InputActionReference interactAction;
     [SerializeField] private InputActionReference holdtAction;
+    [SerializeField] private InputActionReference _respawnAction;
+
+    [Header("Raised Events")]
+    [SerializeField] private GenericEventChannel<ReloadRequestEvent> reloadRequest;
     [Header("Event Channels")]
     [SerializeField] private GenericEventChannel<ReloadEvent> reload;
 
@@ -59,12 +54,26 @@ public class PlayerInteractionControl : MonoBehaviour
         label = ""
     };
 
+    private InteractionControlData _reloadData = new InteractionControlData
+    {
+        show = false,
+        label = ""
+    };
+
+    private Coroutine _realoadHoldCoroutine;
+    private float _reloadProgress;
+    private bool _lockReload;
+
+    /// <summary>
+    /// Updates the object detected by the camera raycast and refreshes
+    /// the interaction and grabbing information displayed in the UI.
+    /// </summary>
     private void Update()
     {
         RayCast();
         _interactData.show = interactable == null? false: interactable.CanInteract();
         _interactData.label = interactable?.GetInteractionLabel();
-        _grabData.label = grabbedObject.grabable?.GetGrabableLable();
+        _grabData.label = grabbedObject.grabable?.GetGrabbableLable();
         if(holding)
         {
             _interactData.show = false;
@@ -75,56 +84,64 @@ public class PlayerInteractionControl : MonoBehaviour
         }
         GameUIControl.Instance.UpdateInteraction(
             _interactData,
-            _grabData);
+            _grabData,
+            _reloadData,
+            _reloadProgress);
     }
 
+    /// <summary>
+    /// Updates the position and rotation of the currently held object
+    /// and drops it if it moves beyond the allowed distance from the player.
+    /// </summary>
     private void FixedUpdate()
     {
         UpdateHold();
     }
 
-
+    /// <summary>
+    /// Moves and rotates the held object towards the target holding position.
+    /// Drops the object if it exceeds the maximum allowed distance from the player.
+    /// </summary>
     private void UpdateHold()
     {
-        if (holding && grabbedObject.component != null)
+        if (!holding || grabbedObject.component == null) return;
+
+        Vector3 newPos = cameraControl.GetCameraForward() * holdDistance + cameraControl.GetCameraPosition();
+        Vector3 direction = newPos - grabbedObject.component.transform.position;
+        Vector3 targetVelocity = direction * followSpeed;
+        Vector3 maxHoldDistance = transform.position - grabbedObject.component.transform.position;
+
+        if (Math.Abs(maxHoldDistance.magnitude) > dropDistance)
         {
-            Vector3 newPos = cameraControl.GetCameraForward() * holdDistance + cameraControl.GetCameraPosition();
-            Vector3 direction = newPos - grabbedObject.component.transform.position;
-            Vector3 targetVelocity = direction * followSpeed;
-            Vector3 maxHoldDistance = transform.position - grabbedObject.component.transform.position;
-
-            if (Math.Abs(maxHoldDistance.magnitude) > dropDistance)
-            {
-                Drop();
-                return;
-            }
-
-            grabbedObject.object_rb.linearVelocity = Vector3.Lerp(
-                grabbedObject.object_rb.linearVelocity,
-                targetVelocity,
-                smoothness * Time.fixedDeltaTime
-            );
-            Quaternion targetRotation = orientation.rotation * Quaternion.Euler(0f, 90f, 0f);
-            grabbedObject.object_rb.MoveRotation(
-                Quaternion.RotateTowards(
-                    grabbedObject.object_rb.rotation,
-                    targetRotation,
-                    smoothness
-                )
-            );
+            Drop();
+            return;
         }
+
+        grabbedObject.object_rb.linearVelocity = Vector3.Lerp(
+            grabbedObject.object_rb.linearVelocity,
+            targetVelocity,
+            smoothness * Time.fixedDeltaTime
+        );
+        Quaternion targetRotation = orientation.rotation * Quaternion.Euler(0f, 90f, 0f);
+        grabbedObject.object_rb.MoveRotation(
+            Quaternion.RotateTowards(
+                grabbedObject.object_rb.rotation,
+                targetRotation,
+                smoothness
+            )
+        );
     }
 
+    /// <summary>
+    /// Detects interactable and grabbable objects in the camera's view
+    /// and updates their interaction information.
+    /// </summary>
     private void RayCast()
     {
         var (found, hitInfo) = cameraControl.CameraRayCast(holdDistance * 1.5f);
-        if (!found || hitInfo.collider.gameObject.layer == LayerMask.NameToLayer("Walls"))
+        if (!found /*|| hitInfo.collider.gameObject.layer == LayerMask.NameToLayer("Walls")*/)
         {
-            if (!holding)
-            {
-                //grabbedObject.grabable?.DisplayInfo(false);
-                grabbedObject.Refresh();
-            }
+            if (!holding) grabbedObject.Refresh();
 
             interactable?.DisplayInfo(false);
             interactable = null;
@@ -134,33 +151,37 @@ public class PlayerInteractionControl : MonoBehaviour
         GameObject obj = hitInfo.collider.gameObject;
         if (obj.TryGetComponent(out IInteractable interact))
         {
-            if(interact != interactable)
+            HandleInteractable(interact, hitInfo);
+        }
+        if (!holding && obj != grabbedObject.component && obj.TryGetComponent(out IGrabbable grabable))
+        {
+            HandleGrabbable(grabable, hitInfo, obj);
+        }
+    }
+
+    private void HandleInteractable(IInteractable interact, RaycastHit hitInfo)
+    {
+        if(interact != interactable)
             {
                 interactable?.DisplayInfo(false);
                 interactable = interact;
             }
-            interactable.DisplayInfo(true, hitInfo, cameraControl.GetCamera());
-        }
-        if (!holding && obj != grabbedObject.component && obj.TryGetComponent(out IGrabable grabable))
-        {
-            //grabbedObject.grabable?.DisplayInfo(false);
-            grabbedObject.component = hitInfo.collider.gameObject;
-            grabbedObject.grabable = grabable;
-            grabbedObject.object_rb = hitInfo.collider.gameObject.GetComponent<Rigidbody>();
-            if(obj.TryGetComponent(out CircuitComponent component))
-            {
-                grabbedObject.circuitComponent = component;
-            }
-            if (grabbedObject.object_rb == null)
-            {
-                grabbedObject.Refresh();
-            }
-            else
-            {
-                //grabable.DisplayInfo(true);
-            }
-        }
+            interactable.DisplayInfo(true, hitInfo);
+    }
 
+    private void HandleGrabbable(IGrabbable grabable, RaycastHit hitInfo, GameObject obj)
+    {
+        grabbedObject.component = hitInfo.collider.gameObject;
+        grabbedObject.grabable = grabable;
+        grabbedObject.object_rb = hitInfo.collider.gameObject.GetComponent<Rigidbody>();
+        if(obj.TryGetComponent(out CircuitComponent component))
+        {
+            grabbedObject.circuitComponent = component;
+        }
+        if (grabbedObject.object_rb == null)
+        {
+            grabbedObject.Refresh();
+        }
     }
 
     private void OnEnable()
@@ -168,6 +189,8 @@ public class PlayerInteractionControl : MonoBehaviour
         interactAction.action.started += OnInteract;
         holdtAction.action.started += OnHold;
         reload.OnEventRaised += OnRoomReload;
+        _respawnAction.action.performed += OnRespawn;
+        _respawnAction.action.canceled += OnRespawn;
     }
 
     private void OnDisable()
@@ -175,22 +198,59 @@ public class PlayerInteractionControl : MonoBehaviour
         interactAction.action.started -= OnInteract;
         holdtAction.action.started -= OnHold;
         reload.OnEventRaised -= OnRoomReload;
+        _respawnAction.action.performed -= OnRespawn;
+        _respawnAction.action.canceled -= OnRespawn;
+    }
+
+    private void OnRespawn(InputAction.CallbackContext context)
+    {
+        if(_lockReload) return;
+        if (context.phase == InputActionPhase.Performed)
+        {
+            _reloadData.show = true;
+            _realoadHoldCoroutine = StartCoroutine(RespawnHold());
+        }
+        else if (context.phase == InputActionPhase.Canceled)
+        {
+            _reloadData.show = false;
+            if(_realoadHoldCoroutine != null) StopCoroutine(_realoadHoldCoroutine);
+        }
+    }
+
+    private IEnumerator RespawnHold()
+    {
+        _reloadProgress = 0f;
+        float duration = 0f;
+        while (_reloadProgress < 1f)
+        {
+            duration += Time.deltaTime;
+            _reloadProgress = duration / _reloadHoldDuration;
+            yield return null;
+        }
+        _lockReload = true;
+        _reloadProgress = 1f;
+        reloadRequest?.RaiseEvent(new ReloadRequestEvent(false), name);
+        _reloadData.show = false;
     }
 
     private void OnRoomReload(ReloadEvent @event)
     {
-        if(@event.LoadingState == LevelLoadingStates.LOADING_DATA_TRANSFER)
-        {
-            if (holding)
+        if(@event.LoadingState == LevelLoadingStates.LOADING_START) _lockReload = true;
+        if(@event.LoadingState == LevelLoadingStates.LOADING_FINISHED ||
+            @event.LoadingState == LevelLoadingStates.RELOAD_FINISHED)
             {
-                grabbedObject.grabable.OnGrab(false, this.gameObject);
-                //grabbedObject.grabable?.DisplayInfo(false);
-                grabbedObject.Refresh();
-                holding = false;
+                _lockReload = false;
+                _reloadProgress = 0f;
             }
-            interactable?.DisplayInfo(false);
-            interactable = null;
+        if(@event.LoadingState != LevelLoadingStates.LOADING_DATA_TRANSFER) return;
+        if (holding)
+        {
+            grabbedObject.grabable.OnGrab(false, gameObject);
+            grabbedObject.Refresh();
+            holding = false;
         }
+        interactable?.DisplayInfo(false);
+        interactable = null;
     }
 
     private void OnHold(InputAction.CallbackContext context)
@@ -212,20 +272,19 @@ public class PlayerInteractionControl : MonoBehaviour
         holding = !holding;
         try
         {
-            grabbedObject.grabable.OnGrab(true, this.gameObject);
-            //grabbedObject.grabable?.DisplayInfo(false);
+            grabbedObject.grabable.OnGrab(true, gameObject);
         }
         catch (Exception e)
         {
             holding = !holding;
-            Logger.Log(this, this.name, "While calling OnGrab() on " + grabbedObject.component.name + "\n" + e.Message, LogType.EXCEPTION);
+            Logger.Log(this, name, "While calling OnGrab() on " + grabbedObject.component.name + "\n" + e.Message, LogType.EXCEPTION);
         }
     }
 
     private void Drop()
     {
         holding = !holding;
-        grabbedObject.grabable.OnGrab(false, this.gameObject);
+        grabbedObject.grabable.OnGrab(false, gameObject);
         grabbedObject.Refresh();
     }
 
@@ -237,5 +296,9 @@ public class PlayerInteractionControl : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Gets whether the player is currently holding an object.
+    /// </summary>
+    /// <returns><see langword="true"/> if the player is holding an object; otherwise, <see langword="false"/>.</returns>
     public bool GetHoldingState() => holding;
 }

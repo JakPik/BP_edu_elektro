@@ -7,12 +7,26 @@
 
 using UnityEngine;
 
+/// <summary>
+/// Stores inductor data in a serializable format for saving and loading circuit components.
+/// </summary>
 [System.Serializable]
 public class InductorDTO: ComponentDTO
 {
+    /// <summary>
+    /// Inductance value of the inductor.
+    /// </summary>
     public float inductance;
+
+    /// <summary>
+    /// Number of turns in the inductor coil.
+    /// </summary>
     public int numberOfTurns;
 
+    /// <summary>
+    /// Creates a serializable inductor data object from the specified inductor.
+    /// </summary>
+    /// <param name="inductor">Inductor data to serialize.</param>
     public InductorDTO(Inductor inductor)
     {
         name = inductor.transform.name;

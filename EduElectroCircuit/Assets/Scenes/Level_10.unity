@@ -6,7 +6,7 @@ OcclusionCullingSettings:
   serializedVersion: 2
   m_OcclusionBakeSettings:
     smallestOccluder: 0.3
-    smallestHole: 0.25
+    smallestHole: 0.6
     backfaceThreshold: 100
   m_SceneGUID: 0e844895161549c43891c3a44d6f4526
   m_OcclusionCullingData: {fileID: 36300000, guid: 7b8d6e514efc8054288d9c68bd6099d2, type: 2}
@@ -3520,6 +3520,10 @@ PrefabInstance:
     - target: {fileID: 6371946134625449433, guid: 318bf4f0131700c4dbf5e8041d1fa52a, type: 3}
       propertyPath: _nodeCircuit_ID.circuitID
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8930796436132737127, guid: 318bf4f0131700c4dbf5e8041d1fa52a, type: 3}
+      propertyPath: _roomID
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -21819,6 +21823,10 @@ PrefabInstance:
       propertyPath: _nodeCircuit_ID.circuitID
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 8930796436132737127, guid: 318bf4f0131700c4dbf5e8041d1fa52a, type: 3}
+      propertyPath: _roomID
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
@@ -23510,6 +23518,10 @@ PrefabInstance:
     - target: {fileID: 6371946134625449433, guid: 318bf4f0131700c4dbf5e8041d1fa52a, type: 3}
       propertyPath: _nodeCircuit_ID.circuitID
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8930796436132737127, guid: 318bf4f0131700c4dbf5e8041d1fa52a, type: 3}
+      propertyPath: _roomID
+      value: 2
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -29350,6 +29362,10 @@ PrefabInstance:
     - target: {fileID: 6371946134625449433, guid: 318bf4f0131700c4dbf5e8041d1fa52a, type: 3}
       propertyPath: _nodeCircuit_ID.circuitID
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8930796436132737127, guid: 318bf4f0131700c4dbf5e8041d1fa52a, type: 3}
+      propertyPath: _roomID
+      value: 4
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

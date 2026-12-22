@@ -800,7 +800,7 @@ OcclusionPortal:
   m_GameObject: {fileID: 8849220592514014058}
   m_Open: 0
   m_Center: {x: 0, y: 0, z: 0}
-  m_Size: {x: 2, y: 3, z: 1}
+  m_Size: {x: 2, y: 3, z: 0.02}
 --- !u!1001 &4197911145149023579
 PrefabInstance:
   m_ObjectHideFlags: 0

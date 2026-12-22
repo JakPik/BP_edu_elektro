@@ -1,28 +1,29 @@
+/*
+ * Edukativní hra zaměřená na elektrické obvody
+ * Author: Jakub Pikal
+ * Year: 2026
+ * Module: RadialPhasorViewer
+ */
+
 using System;
 using System.Collections.Generic;
-using TMPro;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-[UxmlObject]
-public partial class Phasor
-{
-    [UxmlAttribute]
-    public Color phasorColor;
-
-    [UxmlAttribute]
-    public Vector2 phasorPosition;
-}
-
+/// <summary>
+/// Custom UI Toolkit element that displays a radial phasor diagram,
+/// including voltage and current phasors, radial guides, and concentric circles.
+/// </summary>
 [UxmlElement]
 public partial class RadialPhasorViewer: VisualElement
 {
     private const float CenterRadius = 0.8f;
 
+    /// <summary>
+    /// Gets or sets the phasor configuration used by the viewer.
+    /// </summary>
     [UxmlObjectReference("phasor")]
     public Phasor phasors;
-
 
     [UxmlAttribute]
     public float ThinLine
@@ -95,9 +96,6 @@ public partial class RadialPhasorViewer: VisualElement
     }
     private Color _labelColor;
 
-
-    
-
     [UxmlAttribute]
     public Color RingColor
     {
@@ -105,9 +103,6 @@ public partial class RadialPhasorViewer: VisualElement
         set => _ringColor = value;
     }
     private Color _ringColor;
-
-
-
 
     [UxmlAttribute]
     public Vector2 VoltagePhasorsPosition
@@ -124,7 +119,6 @@ public partial class RadialPhasorViewer: VisualElement
         set => _voltagePhasorsColor = value;
     }
     private Color _voltagePhasorsColor;
-
 
     [UxmlAttribute]
     public Vector2 CurrentPhasorsPosition
@@ -163,9 +157,15 @@ public partial class RadialPhasorViewer: VisualElement
         
         generateVisualContent += Draw;
         CreatePoints();
-        //AddLabels();
     }
 
+    /// <summary>
+    /// Gets or sets the visibility and visual data of the voltage and current phasors.
+    /// Updates the displayed phasors and requests a repaint.
+    /// </summary>
+    /// <param name="visible">Whether the phasors should be displayed.</param>
+    /// <param name="voltage">The voltage phasor represented as a complex value.</param>
+    /// <param name="current">The current phasor represented as a complex value.</param>
     public void UpdateVisibility(bool visible, ComplexFloat voltage, ComplexFloat current)
     {
         _visible = visible;
@@ -174,6 +174,9 @@ public partial class RadialPhasorViewer: VisualElement
         MarkDirtyRepaint();
     }
 
+    /// <summary>
+    /// Initializes the radial guide points used to construct the diagram.
+    /// </summary>
     private void CreatePoints()
     {
         float PI = (float)Math.PI;
@@ -223,6 +226,11 @@ public partial class RadialPhasorViewer: VisualElement
         }
     }
 
+    /// <summary>
+    /// Draws the complete radial phasor diagram, including guides, circles,
+    /// phasors, and the center point.
+    /// </summary>
+    /// <param name="context">The mesh generation context used for drawing.</param>
     private void Draw(MeshGenerationContext context)
     {
         Rect rect = context.visualElement.contentRect;
@@ -239,7 +247,7 @@ public partial class RadialPhasorViewer: VisualElement
 
         DrawRadialGuides(painter, center, _radius);
 
-        DrawRadialCircles(painter, center, _radius);
+        DrawConcentricCircles(painter, center, _radius);
         
         DrawPhasors(painter, center, _radius);
 
@@ -251,6 +259,12 @@ public partial class RadialPhasorViewer: VisualElement
 
     }
 
+    /// <summary>
+    /// Draws the voltage and current phasors using their respective positions and colors.
+    /// </summary>
+    /// <param name="painter">The Painter2D instance used for rendering.</param>
+    /// <param name="center">The center position of the radial diagram.</param>
+    /// <param name="radius">The radius of the radial diagram.</param>
     private void DrawPhasors(Painter2D painter, Vector2 center, float radius)
     {
         if(!_visible) return;
@@ -285,7 +299,13 @@ public partial class RadialPhasorViewer: VisualElement
         painter.Fill();
     }
 
-    private void DrawRadialCircles(Painter2D painter, Vector2 center, float radius)
+    /// <summary>
+    /// Draws the concentric circles representing radial magnitude levels.
+    /// </summary>
+    /// <param name="painter">The Painter2D instance used for rendering.</param>
+    /// <param name="center">The center position of the radial diagram.</param>
+    /// <param name="radius">The radius of the radial diagram.</param>
+    private void DrawConcentricCircles(Painter2D painter, Vector2 center, float radius)
     {
         float step = radius / _rings;
         painter.strokeColor = _ringColor;
@@ -304,30 +324,24 @@ public partial class RadialPhasorViewer: VisualElement
         }
     }
 
+    /// <summary>
+    /// Draws radial guide lines extending outward from the center of the diagram.
+    /// </summary>
+    /// <param name="painter">The Painter2D instance used for rendering.</param>
+    /// <param name="center">The center position of the radial diagram.</param>
+    /// <param name="radius">The radius of the radial diagram.</param>
     private void DrawRadialGuides(Painter2D painter, Vector2 center, float radius)
     {
         painter.lineWidth = _guideLineThickness;
         painter.strokeColor = Color.gray;
         painter.BeginPath();
         float lenght = radius + _guidesOutreach;
-        int id = 0;
 
         foreach(Vector2 point in _radialPoints)
         {
             painter.MoveTo(center);
             painter.LineTo(center + point * lenght);
-           /* if(id % 4 == 0) {
-                _labels[id/4].style.color = _labelColor;
-                _labels[id/4].style.fontSize = _labelSize;
-
-                Vector2 labelPosition = point * (_labelOutreach + radius);
-
-                _labels[id/4].style.left = center.x + labelPosition.x;
-                _labels[id/4].style.top = center.y + labelPosition.y;
-            }
-            id++;*/
         }
         painter.Stroke();
-
     }
 }

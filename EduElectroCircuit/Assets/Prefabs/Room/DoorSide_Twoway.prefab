@@ -619,7 +619,7 @@ OcclusionPortal:
   m_GameObject: {fileID: 2649349425523778615}
   m_Open: 0
   m_Center: {x: 0, y: 0, z: 0}
-  m_Size: {x: 2, y: 3, z: 1}
+  m_Size: {x: 2, y: 3, z: 0.02}
 --- !u!1 &2749730838193786936
 GameObject:
   m_ObjectHideFlags: 0

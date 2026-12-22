@@ -5,10 +5,13 @@
  * Module: CameraControl
  */
 
-using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
+/// <summary>
+/// Handles camera rotation based on player look input, with optional smoothing,
+/// and provides camera positioning, direction, raycasting, and view reset functionality.
+/// </summary>
 public class CameraControl : MonoBehaviour
 {
     [Header("Control Variables")]
@@ -31,6 +34,10 @@ public class CameraControl : MonoBehaviour
 
     private float _xVelocity;
     private float _yVelocity;
+
+    /// <summary>
+    /// Updates the camera orientation every frame based on the current look input.
+    /// </summary>
     private void Update()
     {
         UpdateCameraLook();
@@ -48,16 +55,6 @@ public class CameraControl : MonoBehaviour
 
         if(_smoothing)
         {
-           /* orientation.rotation = Quaternion.Lerp(
-                orientation.rotation, 
-                Quaternion.Euler(0, _yRotation, 0),
-                _smoothness * Time.fixedDeltaTime);
-
-            transform.rotation = Quaternion.Lerp(
-                Quaternion.Euler(transform.eulerAngles.x, transform.eulerAngles.y, 0), 
-                Quaternion.Euler(_xRotation, _yRotation, 0),
-                _smoothness * Time.fixedDeltaTime);*/
-
             _currentXRotation = Mathf.SmoothDampAngle(
                 _currentXRotation,
                 _xRotation,
@@ -71,7 +68,6 @@ public class CameraControl : MonoBehaviour
                 ref _yVelocity,
                 _smoothness
             );
-            //transform.rotation = Quaternion.Euler(_xRotation, transform.rotation.y, transform.rotation.z);
         }
         else
         {
@@ -83,17 +79,43 @@ public class CameraControl : MonoBehaviour
             transform.rotation = Quaternion.Euler(_currentXRotation, _currentYRotation, 0); 
     }
 
+    /// <summary>
+    /// Casts a ray from the camera forward to detect objects within the specified distance,
+    /// ignoring trigger colliders and the configured excluded layers.
+    /// </summary>
+    /// <param name="distance">Maximum distance of the raycast.</param>
+    /// <returns>A tuple containing whether an object was hit and the corresponding raycast hit information.</returns>
     public (bool, RaycastHit) CameraRayCast(float distance)
     {
         Ray ray = new Ray(transform.position, transform.forward);
-        LayerMask layerMask = ~LayerMask.NameToLayer("Default") & ~LayerMask.NameToLayer("Walls");
+        int excludedLayers = LayerMask.GetMask("Default", "Walls");
+        LayerMask layerMask = ~excludedLayers;
         return (Physics.Raycast(ray, out RaycastHit hitInfo, distance, layerMask, QueryTriggerInteraction.Ignore), hitInfo);
     }
 
+    /// <summary>
+    /// Gets the camera's world position.
+    /// </summary>
+    /// <returns>The camera's current world position.</returns>
     public Vector3 GetCameraPosition() => transform.position;
+
+    /// <summary>
+    /// Gets the camera's forward direction.
+    /// </summary>
+    /// <returns>The camera's current forward direction.</returns>
     public Vector3 GetCameraForward() => transform.forward;
+
+    /// <summary>
+    /// Gets the transform used to represent the camera's horizontal orientation.
+    /// </summary>
+    /// <returns>The orientation transform.</returns>
     public Transform GetOrientation() => orientation;
 
+    /// <summary>
+    /// Resets the camera rotation to the specified rotation
+    /// and synchronizes the internal rotation values.
+    /// </summary>
+    /// <param name="rotation">Rotation to apply to the camera.</param>
     public void ResetView(Quaternion rotation)
     {
         transform.rotation = rotation;
@@ -101,11 +123,19 @@ public class CameraControl : MonoBehaviour
         _xRotation = 0f;
     }
 
+    /// <summary>
+    /// Initializes the camera's horizontal rotation using the specified caller's orientation.
+    /// </summary>
+    /// <param name="caller">Object whose horizontal rotation is used to initialize the camera view.</param>
     public void InitHandShake(GameObject caller)
     {
         _yRotation = caller.transform.eulerAngles.y;
     }
 
+    /// <summary>
+    /// Enables or disables camera rotation smoothing, typically for cinematic movement.
+    /// </summary>
+    /// <param name="cinematic"><see langword="true"/> to enable smoothing; otherwise, <see langword="false"/>.</param>
     public void ChangeCinematic(bool cinematic)
     {
         _smoothing = cinematic;
@@ -124,6 +154,8 @@ public class CameraControl : MonoBehaviour
     {
         lookAction.action.performed -= OnLookInput;
         lookAction.action.canceled -= OnLookInput;
+        c_lookAction.action.performed -= OnLookInput;
+        c_lookAction.action.canceled -= OnLookInput;
         reload.OnEventRaised -= OnRoomReload;
     }
 
@@ -146,6 +178,4 @@ public class CameraControl : MonoBehaviour
             _lookDirection = Vector2.zero;
         }
     }
-
-    public Camera GetCamera() => this.GetComponent<Camera>();
 }

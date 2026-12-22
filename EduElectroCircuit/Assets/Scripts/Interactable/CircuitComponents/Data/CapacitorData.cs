@@ -7,13 +7,28 @@
 
 using UnityEngine;
 
+/// <summary>
+/// Stores capacitor data, including its capacitance and charging resistance change.
+/// </summary>
 [System.Serializable]
 public class CapacitorData : ComponentData
 {
     [SerializeField] private float capacitance;
-    public ComplexFloat ChargingRezistanceChange;
+
+    /// <summary>
+    /// Gets the resistance change associated with the capacitor's charging state.
+    /// </summary>
+    public ComplexFloat ChargingRezistanceChange {get; private set;}
+
+    /// <summary>
+    /// Gets the capacitance value of the capacitor.
+    /// </summary>
     public float Capacitance => capacitance;
 
+    /// <summary>
+    /// Initializes capacitor data with the specified capacitance.
+    /// </summary>
+    /// <param name="capacitance">Capacitance value of the capacitor.</param>
     public CapacitorData(float capacitance)
     {
         this.capacitance = capacitance;
@@ -21,9 +36,13 @@ public class CapacitorData : ComponentData
         type = ComponentType.CAPACITOR;
     }
 
+    /// <summary>
+    /// Updates the resistance change associated with the capacitor's charging state.
+    /// </summary>
+    /// <param name="value">New resistance change value.</param>
+    /// <param name="isInfinite">Indicates whether the resistance change should be marked as infinite.</param>
     public void UpdatChargingResistance(ComplexFloat value, bool isInfinite)
     {
-        ChargingRezistanceChange = value;
-        ChargingRezistanceChange.SetNumberAsInf(isInfinite);
+        ChargingRezistanceChange = new ComplexFloat(value.real, value.imaginary, isInfinite);
     }
 }

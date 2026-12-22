@@ -7,15 +7,30 @@
 
 using UnityEngine;
 
+/// <summary>
+/// Represents a resistor circuit component and manages its resistance data,
+/// color code display, and interaction with connected circuit nodes.
+/// </summary>
 public class Resistor : CircuitComponent
 {
     [SerializeField] private ResistorData resistorData;
+
+    /// <summary>
+    /// Gets the resistance value of the resistor.
+    /// </summary>
+    /// <returns>The resistor's resistance.</returns>
     public ComplexFloat GetResistorResistance() => resistorData.Resistance;
 
     private Renderer rend;
     private MaterialPropertyBlock propBlock;
     private bool _canShowData = true;
 
+    /// <summary>
+    /// Initializes the resistor with the specified resistance, updates its color code,
+    /// saves its initial state, and configures its displayed properties
+    /// according to the current level difficulty.
+    /// </summary>
+    /// <param name="resistance">Resistance value to assign to the resistor.</param>
     public void LoadResistor(ComplexFloat resistance)
     {
         resistorData = new ResistorData(resistance);

@@ -2,12 +2,16 @@
  * Edukativní hra zaměřená na elektrické obvody
  * Author: Jakub Pikal
  * Year: 2026
- * Module: ButtonObject
+ * Module: DoorSegmented
  */
 
 using UnityEngine;
 using System.Collections;
 
+/// <summary>
+/// Controls a segmented door consisting of two panels that slide
+/// in opposite directions when opening and move towards each other when closing.
+/// </summary>
 public class DoorSegmented : DoorControl
 {
     [SerializeField] private GameObject _doorL;
@@ -15,8 +19,6 @@ public class DoorSegmented : DoorControl
 
     protected float CLOSED_OFFSET = 0;
     protected float OPEN_OFFSET = 1.2f;
-
-    
 
     public override IEnumerator OpenDoor()
     {

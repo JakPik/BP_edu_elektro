@@ -2,18 +2,26 @@
  * Edukativní hra zaměřená na elektrické obvody
  * Author: Jakub Pikal
  * Year: 2026
- * Module: DoorControl
+ * Module: DoorSingle
  */
 
 using UnityEngine;
 using System.Collections;
 
+/// <summary>
+/// Controls a single-panel door that opens by sliding vertically upwards
+/// and closes by sliding downwards.
+/// </summary>
 public class DoorSingle : DoorControl
 {
     [SerializeField] private GameObject _door;
     private float OPEN_HEIGHT = 3.0f;
     private float CLOSED_HEIGHT = 0.0f;
 
+    /// <summary>
+    /// Initializes the door's approach direction using its position
+    /// relative to the entrance point.
+    /// </summary>
     private void Start()
     {
          _forward =_door.transform.position - _enterPoint.transform.position;

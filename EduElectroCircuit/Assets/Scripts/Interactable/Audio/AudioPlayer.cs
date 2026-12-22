@@ -9,6 +9,10 @@ using System.Collections.Generic;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
+/// <summary>
+/// Manages audio playback using a collection of audio clips identified by unique keys.
+/// Supports configurable volume, pitch variation, looping, and dedicated audio sources.
+/// </summary>
 public class AudioPlayer: MonoBehaviour
 {
     [SerializeField] private AudioSource _audioSource;
@@ -17,6 +21,9 @@ public class AudioPlayer: MonoBehaviour
     private bool _playingLoop;
     private string _currentlyPlaying;
 
+    /// <summary>
+    /// Initializes the audio library using the configured audio files.
+    /// </summary>
     void Awake()
     {
         _audioLibrary = new Dictionary<string, AudioFile>();
@@ -26,6 +33,12 @@ public class AudioPlayer: MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Plays the audio clip associated with the specified key.
+    /// Uses the clip's configured playback settings and avoids restarting
+    /// a loop that is already playing.
+    /// </summary>
+    /// <param name="key">Identifier of the audio clip to play.</param>
     public void PlaySound(string key)
     {
         if(_audioLibrary.TryGetValue(key, out AudioFile audioFile))
@@ -51,6 +64,9 @@ public class AudioPlayer: MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Stops audio playback and resets the current loop tracking state.
+    /// </summary>
     public void StopSound()
     {
         _audioSource.Stop();

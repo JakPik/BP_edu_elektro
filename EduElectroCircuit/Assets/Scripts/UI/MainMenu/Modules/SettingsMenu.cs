@@ -1,14 +1,22 @@
+/*
+ * Edukativní hra zaměřená na elektrické obvody
+ * Author: Jakub Pikal
+ * Year: 2026
+ * Module: SettingsMenu
+ */
+
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using System.Linq;
-using Unity.Burst.Intrinsics;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Audio;
 using UnityEngine.UIElements;
 
-[System.Serializable]
+/// <summary>
+/// Manages the settings menu, including graphics, audio and control preferences.
+/// Handles loading, editing, reverting and saving settings, as well as menu transitions.
+/// </summary>
+[Serializable]
 public class SettingsMenu
 {
     [SerializeField] private GenericVoidEventChannel _vfxLevelChangeChannel;
@@ -51,6 +59,14 @@ public class SettingsMenu
 
     private List<string> _resolutions;
 
+    /// <summary>
+    /// Initializes the settings menu, retrieves its UI elements, registers callbacks
+    /// and connects user input to settings updates.
+    /// </summary>
+    /// <param name="runner">MonoBehaviour used to run settings-related coroutines.</param>
+    /// <param name="settingsMenuContainer">Root visual element containing the settings menu.</param>
+    /// <param name="transitionAction">Callback used to request menu transitions.</param>
+    /// <param name="dataChangeAction">Callback invoked when settings are applied or reverted.</param>
     public void InitSettingsMenu(MonoBehaviour runner, VisualElement settingsMenuContainer, Action<MenuTransitions> transitionAction, Action dataChangeAction)
     {
         _runner = runner;
@@ -103,8 +119,6 @@ public class SettingsMenu
             if(_save.enabledSelf) UIAudioManager.Instance?.PlayButtonHover();
         });
 
-        UIAudioManager.Instance?.PlayButtonClick();
-
         _resolutionField.RegisterCallback<PointerEnterEvent>(evt => UIAudioManager.Instance?.PlayButtonHover());
         _resolutionField.RegisterCallback<PointerDownEvent>(evt => UIAudioManager.Instance?.PlayButtonClick());
 
@@ -126,7 +140,7 @@ public class SettingsMenu
 
         _vfxField.RegisterValueChangedCallback(evt =>
         {
-            _currentGameDataSettings.vfxLevel = VFXLevelExtension.ParseToVFXLevel(evt.newValue);
+            _currentGameDataSettings.vfxLevel = VFXLevelExt.ParseToVFXLevel(evt.newValue);
             if(!_manualDataOveride && !_dataChanged)
             {
                 _dataChanged = true;
@@ -212,6 +226,11 @@ public class SettingsMenu
         InitFieldCallbacks();
     }
 
+    /// <summary>
+    /// Applies the camera sensitivity entered in the text field.
+    /// Clamps the value to the supported range and synchronizes the slider and settings data.
+    /// Restores the previous value if the input cannot be parsed.
+    /// </summary>
     private void ApplyCameraSensitivityFromTextField()
     {
         string newValue = _cameraSensitivityValue.value.Replace(".", ",");
@@ -235,6 +254,11 @@ public class SettingsMenu
             _cameraSensitivitySlider.SetValueWithoutNotify(_currentGameDataSettings.cameraSensitivity);
         }
     }
+
+    /// <summary>
+    /// Loads the current saved settings, applies the display and audio configuration,
+    /// and raises the VFX level change event.
+    /// </summary>
     public void UpdateData()
     {
         _currentGameDataSettings = PersistanceManager.GetGameData();
@@ -252,6 +276,12 @@ public class SettingsMenu
         _audioMixer.SetFloat("SFXVol", GetAudioDbValue(_currentGameDataSettings.sfxVolume));
     }
 
+    /// <summary>
+    /// Converts a normalized audio volume value to decibels for the audio mixer.
+    /// Returns -80 dB for values close to zero to avoid taking the logarithm of zero.
+    /// </summary>
+    /// <param name="volume">Normalized volume value.</param>
+    /// <returns>Corresponding volume in decibels.</returns>
     private float GetAudioDbValue(float volume)
     {
         return volume > 0.0001f ? Mathf.Log10(volume) * 20f : -80f;
@@ -263,18 +293,29 @@ public class SettingsMenu
             -_settingsMenuContainer.resolvedStyle.height, 0);
     }
 
+    /// <summary>
+    /// Requests a transition from the settings menu back to the main menu.
+    /// </summary>
     private void OnBack()
     {
         UIAudioManager.Instance?.PlayButtonClick();
         _transitionAction.Invoke(MenuTransitions.SETTINGS_TO_MENU);
     }
 
+    /// <summary>
+    /// Starts the process of reverting settings to their saved or default values.
+    /// </summary>
     private void OnRevert()
     {
         UIAudioManager.Instance?.PlayButtonClick();
         if(!_manualDataOveride) _runner.StartCoroutine(Revert());
     }
 
+    /// <summary>
+    /// Reverts settings to their saved values or restores the default configuration.
+    /// Temporarily suppresses change callbacks while updating the UI and applying settings.
+    /// </summary>
+    /// <returns>Coroutine that performs the revert operation.</returns>
     private IEnumerator Revert()
     {
         _manualDataOveride = true;
@@ -296,12 +337,20 @@ public class SettingsMenu
         OnDataChange();
     }
 
+    /// <summary>
+    /// Starts saving the current settings.
+    /// </summary>
     private void OnSave()
     {
         UIAudioManager.Instance?.PlayButtonClick();
         if(!_manualDataOveride) _runner.StartCoroutine(Save());
     }
 
+    /// <summary>
+    /// Saves the current settings and applies them through the data change callback.
+    /// Temporarily suppresses change callbacks while saving.
+    /// </summary>
+    /// <returns>Coroutine that performs the save operation.</returns>
     private IEnumerator Save()
     {
         _manualDataOveride = true;
@@ -314,7 +363,10 @@ public class SettingsMenu
         OnDataChange();
     }
 
-
+    /// <summary>
+    /// Updates the enabled state and labels of the Back, Revert and Save buttons
+    /// according to whether settings have been modified.
+    /// </summary>
     private void OnDataChange()
     {
         if(_dataChanged)
@@ -333,6 +385,10 @@ public class SettingsMenu
         }
     }
 
+    /// <summary>
+    /// Reloads settings data and synchronizes all settings controls without
+    /// triggering their value-changed callbacks.
+    /// </summary>
     private void InitFieldCallbacks()
     {
         _currentGameDataSettings = PersistanceManager.GetGameData();
@@ -363,7 +419,7 @@ public class SettingsMenu
         int idx = 0;
         foreach(VFXLevel level in Enum.GetValues(typeof(VFXLevel)))
         {
-            options.Add(VFXLevelExtension.VFXToString(level));
+            options.Add(level.VFXToString());
             if(level == _currentGameDataSettings.vfxLevel) id = idx;
             idx++;
         }
@@ -395,6 +451,10 @@ public class SettingsMenu
         }
     }
 
+    /// <summary>
+    /// Animates the settings menu vertically between its visible and hidden positions.
+    /// </summary>
+    /// <returns>Coroutine that performs the transition over the configured duration.</returns>
     public IEnumerator AnimateTransition()
     {
         float start = _settingsMenuContainer.resolvedStyle.translate.y;
@@ -415,5 +475,4 @@ public class SettingsMenu
             yield return null;
         }
     }
-
 }

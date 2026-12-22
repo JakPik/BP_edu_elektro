@@ -217,7 +217,7 @@ MonoBehaviour:
   canGrab: 1
   _componentPropertyPanel: {fileID: 239951418433292926}
   _audioPlayer: {fileID: 6492799644705688813}
-  _nodeConectionKey: 
+  _nodeConectionKey: NodeConnection
   resistorData:
     type: 0
     resistance:

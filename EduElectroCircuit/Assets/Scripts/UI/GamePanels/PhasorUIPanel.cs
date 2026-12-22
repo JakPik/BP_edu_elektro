@@ -2,14 +2,15 @@
  * Edukativní hra zaměřená na elektrické obvody
  * Author: Jakub Pikal
  * Year: 2026
- * Module: MeterUIPanel
+ * Module: PhasorUIPanel
  */
 
-using UnityEngine;
 using UnityEngine.UIElements;
 
-
-
+/// <summary>
+/// Displays voltage and current amplitudes alongside their corresponding
+/// phasor diagram.
+/// </summary>
 public class PhasorUIPanel : UIPanel
 {
     private Label _voltageLabel;

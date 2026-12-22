@@ -8,16 +8,47 @@
 using System;
 using System.Collections.Generic;
 
+/// <summary>
+/// Stores difficulty evaluation data in a serializable format
+/// for saving and loading level progress.
+/// </summary>
 [Serializable]
 public class DifficultyDTO
 {
+    /// <summary>
+    /// Indicates whether the difficulty has been awarded a star.
+    /// </summary>
     public bool star;
+
+    /// <summary>
+    /// String representation of the time evaluation grade.
+    /// </summary>
     public string timeGrade;
+
+    /// <summary>
+    /// Serialized completion time data.
+    /// </summary>
     public LevelTimeDTO levelTimeDTO;
+
+    /// <summary>
+    /// String representations of the evaluation grades achieved in individual rooms.
+    /// </summary>
     public List<string> roomGrades;
+
+    /// <summary>
+    /// String representation of the average evaluation grade across all rooms.
+    /// </summary>
     public string roomsGrade;
+
+    /// <summary>
+    /// String representation of the overall evaluation grade for this difficulty.
+    /// </summary>
     public string difficultyGrade;
 
+    /// <summary>
+    /// Creates a serializable difficulty data object from the specified evaluation data.
+    /// </summary>
+    /// <param name="difficultyData">Difficulty evaluation data to serialize.</param>
     public DifficultyDTO(DifficultyData difficultyData)
     {
         star = difficultyData.Star;
@@ -28,6 +59,9 @@ public class DifficultyDTO
         difficultyGrade = difficultyData.DifficultyGrade.ToString();
     }
 
+    /// <summary>
+    /// Initializes an empty difficulty data object with default evaluation values.
+    /// </summary>
     public DifficultyDTO()
     {
         star = false;
@@ -38,6 +72,10 @@ public class DifficultyDTO
         difficultyGrade = EvaluationGrade.N_A.ToString();
     }
 
+    /// <summary>
+    /// Converts the serialized difficulty data into a <see cref="DifficultyData"/> object.
+    /// </summary>
+    /// <returns>Difficulty evaluation data reconstructed from this DTO.</returns>
     public DifficultyData DTO_ToDifficultyData()
     {
         return new DifficultyData(

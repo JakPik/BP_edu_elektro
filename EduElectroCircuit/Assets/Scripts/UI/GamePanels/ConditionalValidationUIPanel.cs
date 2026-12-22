@@ -2,15 +2,18 @@
  * Edukativní hra zaměřená na elektrické obvody
  * Author: Jakub Pikal
  * Year: 2026
- * Module: ControlPointUIPanel
+ * Module: ConditionalValidationUIPanel
  */
 
 using UnityEngine.UIElements;
 using UnityEngine;
-using System;
 using System.Collections.Generic;
 
-
+/// <summary>
+/// Displays the validation state of a node, including the status of its
+/// individual conditions and whether the node is locked or unlocked.
+/// Adapts the hologram appearance to the active VFX quality level.
+/// </summary>
 public class ConditionalValidationUIPanel : UIPanel
 {
     [SerializeField] private string _lockedStateLabel;
@@ -52,6 +55,11 @@ public class ConditionalValidationUIPanel : UIPanel
         UIStyleControler.StyleLabel(_condition4Label, LabelStyles.ERROR);
     }
 
+    /// <summary>
+    /// Updates the individual condition statuses and the overall node state
+    /// using the supplied validation results.
+    /// </summary>
+    /// <inheritdoc/>
     public override bool SetData<T>(T data)
     {
         if (data is List<bool> nodeData)

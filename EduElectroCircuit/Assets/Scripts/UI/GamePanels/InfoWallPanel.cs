@@ -1,6 +1,18 @@
+/*
+ * Edukativní hra zaměřená na elektrické obvody
+ * Author: Jakub Pikal
+ * Year: 2026
+ * Module: InfoWallPanel
+ */
+
 using UnityEngine;
 using UnityEngine.UIElements;
 
+/// <summary>
+/// Displays configurable informational content, including text and an optional
+/// image. Selects the content according to the current game difficulty and
+/// adapts its appearance to the active VFX quality level.
+/// </summary>
 public class InfoWallPanel: VFXLevelEventHandler
 {
     [SerializeField] private UIDocument _uiDocument;
@@ -31,6 +43,12 @@ public class InfoWallPanel: VFXLevelEventHandler
         UpdateUI();
     }
 
+    /// <summary>
+    /// Updates the bottom text of the panel and applies the specified style.
+    /// Hides the label when the supplied text is empty.
+    /// </summary>
+    /// <param name="text">The text to display.</param>
+    /// <param name="labelStyle">The visual style to apply to the label.</param>
     public void UpdateTextBottom(string text, LabelStyles labelStyle)
     {
         _curData.textBottom = text;
@@ -47,7 +65,7 @@ public class InfoWallPanel: VFXLevelEventHandler
     }
 
     [ContextMenu("Update UI")]
-    public void UpdateUI()
+    private void UpdateUI()
     {
         switch(PersistanceManager.GetLevelDifficulty())
         {

@@ -26,7 +26,7 @@ public struct ComplexFloat
     /// <summary>
     /// Indicates whether the complex number represents infinity.
     /// </summary>
-    public bool Infinite {get; private set;}
+    private bool infinite;
     private const float Epsilon = 1e-3f;
 
     /// <summary>
@@ -40,20 +40,22 @@ public struct ComplexFloat
     {
         this.real = real;
         this.imaginary = imaginary;
-        Infinite = infinite;
+        this.infinite = infinite;
     }
 
     /// <summary>
     /// Sets or clears the infinity flag of the complex number.
     /// </summary>
     /// <param name="isInfinite">Indicates whether the complex number should represent infinity.</param>
-    public void SetNumberAsInf(bool isInfinite) => Infinite = isInfinite;
+    public void SetNumberAsInf(bool isInfinite) => infinite = isInfinite;
 
     /// <summary>
     /// Calculates the magnitude (absolute value) of the complex number.
     /// </summary>
     /// <returns>The magnitude of the complex number.</returns>
     public float GetMagnitude() => (float)Math.Sqrt(real * real + imaginary * imaginary);
+
+    public bool GetInfinite() => infinite;
 
     /// <summary>
     /// Resets the complex number to its default state (0 + 0i) and clears the infinity flag.
@@ -62,7 +64,7 @@ public struct ComplexFloat
     {
         real = 0f;
         imaginary = 0f;
-        Infinite = false;
+        infinite = false;
     }
 
     #region "Math operations"
@@ -74,7 +76,7 @@ public struct ComplexFloat
     /// <param name="b">The second complex number.</param>
     /// <returns>The resulting complex number.</returns>
     public static ComplexFloat operator *(ComplexFloat a, ComplexFloat b)
-        => new ComplexFloat(a.real * b.real - a.imaginary * b.imaginary, a.real * b.imaginary + a.imaginary * b.real, a.Infinite || b.Infinite);
+        => new ComplexFloat(a.real * b.real - a.imaginary * b.imaginary, a.real * b.imaginary + a.imaginary * b.real, a.infinite || b.infinite);
 
     /// <summary>
     /// Multiplies a complex number by a real scalar.
@@ -83,7 +85,7 @@ public struct ComplexFloat
     /// <param name="b">The scalar multiplier.</param>
     /// <returns>The resulting complex number.</returns>
     public static ComplexFloat operator *(ComplexFloat a, float b)
-        => new ComplexFloat(a.real * b, a.imaginary * b, a.Infinite);
+        => new ComplexFloat(a.real * b, a.imaginary * b, a.infinite);
 
     /// <summary>
     /// Divides one complex number by another.
@@ -120,7 +122,7 @@ public struct ComplexFloat
     /// <param name="b">The second complex number.</param>
     /// <returns>The sum of the two complex numbers.</returns>
     public static ComplexFloat operator +(ComplexFloat a, ComplexFloat b)
-        => new ComplexFloat(a.real + b.real, a.imaginary + b.imaginary, a.Infinite || b.Infinite);
+        => new ComplexFloat(a.real + b.real, a.imaginary + b.imaginary, a.infinite || b.infinite);
 
     /// <summary>
     /// Subtracts one complex number from another.
@@ -129,7 +131,7 @@ public struct ComplexFloat
     /// <param name="b">The complex number to subtract.</param>
     /// <returns>The difference between the two complex numbers.</returns>
     public static ComplexFloat operator -(ComplexFloat a, ComplexFloat b)
-        => new ComplexFloat(a.real - b.real, a.imaginary  - b.imaginary, a.Infinite || b.Infinite);
+        => new ComplexFloat(a.real - b.real, a.imaginary  - b.imaginary, a.infinite || b.infinite);
 
     /// <summary>
     /// Calculates the multiplicative inverse of the complex number.

@@ -1,7 +1,18 @@
+/*
+ * Edukativní hra zaměřená na elektrické obvody
+ * Author: Jakub Pikal
+ * Year: 2026
+ * Module: ComponentPropertyPanel
+ */
+
 using System.Collections;
 using UnityEngine;
 using UnityEngine.UIElements;
 
+/// <summary>
+/// Controls the component property hologram panel, including its content,
+/// visibility animations, camera-facing orientation, and VFX quality appearance.
+/// </summary>
 public class ComponentPropertyPanel : VFXLevelEventHandler
 {
     [SerializeField] private UIDocument _uiDocument;
@@ -36,10 +47,12 @@ public class ComponentPropertyPanel : VFXLevelEventHandler
             _visualElement[i]._value = _visualElement[i]._block.Q<Label>("Value");
             _visualElement[i]._block.style.display = DisplayStyle.None;
         }
-        //this.enabled = false;
         _mainCamera = GameObject.FindGameObjectWithTag("MainCamera");
     }
 
+    /// <summary>
+    /// Populates the panel with component property data and sets its title.
+    /// </summary>
     public void SetData(ComponentPropertyData[] componentPropertyDatas, string title)
     {
         if(_panel == null) return;
@@ -54,13 +67,16 @@ public class ComponentPropertyPanel : VFXLevelEventHandler
         }
     }
 
+    /// <summary>
+    /// Toggles the panel's visibility, starting or stopping its orientation
+    /// tracking and corresponding visibility animation.
+    /// </summary>
     public void Interact()
     {
         Visible = !Visible;
         if(_curCoroutine != null) StopCoroutine(_curCoroutine);
         if(Visible)
         {
-           // this.enabled = true;
             _updateCoroutine = StartCoroutine(UpdatePanelOrientation());
             _curCoroutine = StartCoroutine(ShowPanelAnim());
         }
@@ -71,6 +87,9 @@ public class ComponentPropertyPanel : VFXLevelEventHandler
         }
     }
 
+    /// <summary>
+    /// Resets the panel interaction, stopping active coroutines and hiding the panel.
+    /// </summary>
     public void ResetInteraction()
     {
         Visible = false;
@@ -117,6 +136,11 @@ public class ComponentPropertyPanel : VFXLevelEventHandler
         _curCoroutine = null;
     }
 
+    /// <summary>
+    /// Continuously rotates the panel to face the camera while the camera
+    /// remains within the permitted interaction distance. Resets the interaction
+    /// when the camera moves outside that range.
+    /// </summary>
     private IEnumerator UpdatePanelOrientation()
     {
         while (true)

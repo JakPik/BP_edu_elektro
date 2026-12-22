@@ -1,11 +1,25 @@
+/*
+ * Edukativní hra zaměřená na elektrické obvody
+ * Author: Jakub Pikal
+ * Year: 2026
+ * Module: GraphRenderer
+ */
+
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
 
+/// <summary>
+/// Custom UI Toolkit element that renders and animates a sine wave graph.
+/// Supports configurable amplitude, frequency, point density, and visibility.
+/// </summary>
 [UxmlElement]
 public partial class GraphRenderer: VisualElement
 {
+    /// <summary>
+    /// Gets or sets the elapsed animation time used to calculate the wave position.
+    /// </summary>
     [UxmlAttribute]
     public float Time
     {
@@ -13,6 +27,9 @@ public partial class GraphRenderer: VisualElement
         set => _time = value;
     }
 
+    /// <summary>
+    /// Gets or sets the amplitude of the rendered wave.
+    /// </summary>
     [UxmlAttribute]
     public float Amplitude
     {
@@ -20,6 +37,10 @@ public partial class GraphRenderer: VisualElement
         set => _amplitude = value;
     }
 
+    /// <summary>
+    /// Gets or sets the number of points used to approximate the wave.
+    /// Higher values produce a smoother curve.
+    /// </summary>
     [UxmlAttribute]
     public int PointDensity
     {
@@ -27,6 +48,9 @@ public partial class GraphRenderer: VisualElement
         set => _density = value;
     }
 
+    /// <summary>
+    /// Gets or sets the frequency of the rendered wave.
+    /// </summary>
     [UxmlAttribute]
     public float Frequency
     {
@@ -34,6 +58,9 @@ public partial class GraphRenderer: VisualElement
         set => _frequency = value;
     }
 
+    /// <summary>
+    /// Gets or sets whether the graph is visible and animated.
+    /// </summary>
     [UxmlAttribute]
     public bool Show
     {
@@ -55,17 +82,14 @@ public partial class GraphRenderer: VisualElement
 
     private List<Vector2> points;
 
-    public void SetPoints(
-        Vector2 start,
-        Vector2 end,
-        Vector2 control1,
-        Vector2 control2)
-    {
-
-
-        MarkDirtyRepaint();
-    }
-
+    /// <summary>
+    /// Updates the graph's visibility and visual parameters,
+    /// starting or stopping its animation when necessary.
+    /// </summary>
+    /// <param name="show">Whether the graph should be visible.</param>
+    /// <param name="frequency">The wave frequency.</param>
+    /// <param name="amplitude">The wave amplitude.</param>
+    /// <param name="coroutineRunner">The MonoBehaviour responsible for running the animation coroutine.</param>
     public void VisualUpdate(bool show, float frequency, float amplitude, MonoBehaviour coroutineRunner)
     {
         _show = show;
@@ -83,6 +107,10 @@ public partial class GraphRenderer: VisualElement
         }
     }
 
+    /// <summary>
+    /// Updates the animation time periodically and requests graph repainting.
+    /// </summary>
+    /// <returns>An enumerator for the graph animation coroutine.</returns>
     private IEnumerator AnimateGraph()
     {
         while(true)
@@ -93,6 +121,11 @@ public partial class GraphRenderer: VisualElement
         }
     }
 
+    /// <summary>
+    /// Generates and renders the sine wave using Painter2D.
+    /// Converts sampled wave points into a smooth curve using cubic Bezier segments.
+    /// </summary>
+    /// <param name="context">The mesh generation context used for drawing.</param>
     private void Draw(MeshGenerationContext context)
     {
         if(!_show || _density < 2 || _frequency == 0) return;
@@ -114,7 +147,7 @@ public partial class GraphRenderer: VisualElement
         float step = circle / (_density*_frequency-2);
         float position = 0;
         int pointOffset = 1;
-        float amplitudeRatio = (_amplitude / 450);
+        float amplitudeRatio = _amplitude / 450;
         float amplitdueMaxHeight = height / 2;
 
         for(int j = 0; j < waves -1; j++) {

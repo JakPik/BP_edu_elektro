@@ -8,6 +8,11 @@
 using UnityEngine;
 using UnityEngine.UIElements;
 
+/// <summary>
+/// Controls the interactive UI panel of an electrical source.
+/// Displays source properties, handles online/offline state changes,
+/// and manages source state persistence and room commands.
+/// </summary>
 public class SourceUIPanel : InteractiveUIPanel
 {
     [SerializeField] private int _roomID;
@@ -74,7 +79,7 @@ public class SourceUIPanel : InteractiveUIPanel
         return false;
     }
 
-    public override void DisplayInfo(bool display, RaycastHit hit = default, Camera camera = null)
+    public override void DisplayInfo(bool display, RaycastHit hit = default)
     {
         if(!display)
         {
@@ -83,7 +88,7 @@ public class SourceUIPanel : InteractiveUIPanel
             return;
         }
         
-        Vector2? panelPosition = GetPointOnPanel(hit.point, camera);
+        Vector2? panelPosition = GetPointOnPanel(hit.point);
         if(panelPosition == null) return;
         
         bool found = _uIButton.CheckBounds(panelPosition.Value, worldToPanel);
@@ -118,6 +123,9 @@ public class SourceUIPanel : InteractiveUIPanel
         _uIButton.OnButtonReload(this);
     }
 
+    /// <summary>
+    /// Turns the source circuit off if its interactive button is currently enabled.
+    /// </summary>
     public void TurnCircuitOff()
     {
         if(_uIButton._toggleOn)
@@ -140,6 +148,11 @@ public class SourceUIPanel : InteractiveUIPanel
         _validationChannel.OnEventRaised -= OnValidation;
     }
 
+    /// <summary>
+    /// Updates the source's offline state according to the validation result
+    /// and refreshes the displayed panel accordingly.
+    /// </summary>
+    /// <param name="event">The validation result for the source.</param>
     private void OnValidation(NodeValidationEvent @event)
     {
         _isOffline = !@event.Valid;
@@ -163,6 +176,10 @@ public class SourceUIPanel : InteractiveUIPanel
         }
     }
 
+    /// <summary>
+    /// Updates the panel contents and button availability according to
+    /// the source's online state and signal type.
+    /// </summary>
     private void DisplayChange()
     {
         if(_isOffline)
@@ -187,7 +204,7 @@ public class SourceUIPanel : InteractiveUIPanel
     }
 
     [ContextMenu("Display Change State")]
-    public void DisplayChangeState()
+    private void DisplayChangeState()
     {
         DisplayChange();
     }

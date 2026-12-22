@@ -63,7 +63,7 @@ public static class NodeCalculationModel
     /// <returns>The calculated current flowing through the selected branch.</returns>
     public static ComplexFloat CalculateCurrentDivider(ComplexFloat Ic, ComplexFloat[] R, int idx, Dictionary<int,ComplexFloat> validBranches)
     {
-        if(R[idx].Infinite) return new ComplexFloat();
+        if(R[idx].GetInfinite()) return new ComplexFloat();
         ComplexFloat target = new ComplexFloat();
         List<ComplexFloat> complementaryValue = new List<ComplexFloat>();
 
@@ -130,7 +130,7 @@ public static class NodeCalculationModel
         int count = 0;
         for (int i = 0; i < branch_R.Length; i++)
         {
-            if(!branch_R[i].Infinite && branch_R[i].GetMagnitude() == 0 && branchConnected[i]) count++;
+            if(!branch_R[i].GetInfinite() && branch_R[i].GetMagnitude() == 0 && branchConnected[i]) count++;
         }
         return I / count;
     }
@@ -163,7 +163,7 @@ public static class NodeCalculationModel
             if(!branch_connected[i]) continue;
 
             branch_R[i] = nextBranchNode[i].GetResistanceSum(signalType, frequency);
-            if(branch_R[i].Infinite) continue;
+            if(branch_R[i].GetInfinite()) continue;
             if(branch_R[i] == 0)
             {
                 if(!shortCircuited) shortCircuited = true;

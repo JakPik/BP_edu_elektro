@@ -5,11 +5,12 @@
  * Module: MeterUIPanel
  */
 
-using UnityEngine;
 using UnityEngine.UIElements;
 
-
-
+/// <summary>
+/// Displays measurement information, including the meter name,
+/// signal type, and measured value.
+/// </summary>
 public class MeterUIPanel : UIPanel
 {
     private Label _meterName;

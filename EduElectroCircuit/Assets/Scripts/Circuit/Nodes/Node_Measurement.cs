@@ -95,7 +95,7 @@ public class Node_Measurement : Node
     {
         return new MeasurePointData
         {
-            name = EnumTransformer.MeterTypeToString(_meterType),
+            name = _meterType.MeterTypeToString(),
             signal = _signalType,
             value = _displayValue
         };

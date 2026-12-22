@@ -8,6 +8,11 @@
 using UnityEngine;
 using UnityEngine.UIElements;
 
+/// <summary>
+/// Implements an interactive door panel that allows the player to toggle
+/// the door's lock state. Synchronizes the UI with the associated
+/// <see cref="DoorLockControl"/> and responds to room commands.
+/// </summary>
 public class InteractiveDoorUIPanel : InteractiveUIPanel
 {
     [SerializeField] private int _roomID;
@@ -23,6 +28,10 @@ public class InteractiveDoorUIPanel : InteractiveUIPanel
         _uIButton.SetUpButton(display);
     }
 
+    /// <summary>
+    /// Initializes the panel with its associated door controller,
+    /// synchronizes its initial appearance, and configures coordinate conversion.
+    /// </summary>
     public void InitDoorUIPanel(DoorLockControl control)
     {
         _control = control;
@@ -32,12 +41,20 @@ public class InteractiveDoorUIPanel : InteractiveUIPanel
         SetLocalCoordConverion();
     }
 
+    /// <summary>
+    /// Updates the door state label and applies the corresponding visual style
+    /// to indicate that the door is unlocked.
+    /// </summary>
     private void StyleAsOpened()
     {
         UIStyleControler.StyleLabel(_stateLabel, LabelStyles.SUCCESS);
         _stateLabel.text = "Odemčeny";
     }
 
+    /// <summary>
+    /// Updates the door state label and applies the corresponding visual style
+    /// to indicate that the door is locked.
+    /// </summary>
     private void StyleAsClosed()
     {
         UIStyleControler.StyleLabel(_stateLabel, LabelStyles.ERROR);
@@ -54,7 +71,7 @@ public class InteractiveDoorUIPanel : InteractiveUIPanel
             _control.LockStateChange(currentUIElement._toggleOn, this);
         }
     }
-    public override void DisplayInfo(bool display, RaycastHit hit = default, Camera camera = null)
+    public override void DisplayInfo(bool display, RaycastHit hit = default)
     {
         if(!display)
         {
@@ -63,7 +80,7 @@ public class InteractiveDoorUIPanel : InteractiveUIPanel
             return;
         }
         
-        Vector2? panelPosition = GetPointOnPanel(hit.point, camera);
+        Vector2? panelPosition = GetPointOnPanel(hit.point);
         if(panelPosition == null) return;
         
         bool found = _uIButton.CheckBounds(panelPosition.Value, worldToPanel);
@@ -125,12 +142,21 @@ public class InteractiveDoorUIPanel : InteractiveUIPanel
         }
     }
 
+    /// <summary>
+    /// Updates the interactive button to reflect the supplied door state
+    /// and refreshes the panel's appearance.
+    /// </summary>
+    /// <param name="unlocked">Whether the door is unlocked.</param>
     public void UpdateLockState(bool unlocked)
     {
         _uIButton.ButtonStateUpdate(unlocked);
         UpdatePanelStyle();
     }
 
+    /// <summary>
+    /// Updates the door state label and its visual style according
+    /// to the current button toggle state.
+    /// </summary>
     private void UpdatePanelStyle()
     {
         if(_uIButton._toggleOn)

@@ -7,11 +7,21 @@
 
 using UnityEngine;
 
+/// <summary>
+/// Stores capacitor data in a serializable format for saving and loading circuit components.
+/// </summary>
 [System.Serializable]
 public class CapacitorDTO: ComponentDTO
 {
+    /// <summary>
+    /// Capacitance value of the capacitor.
+    /// </summary>
     public float capacitance;
 
+    /// <summary>
+    /// Creates a serializable capacitor data object from the specified capacitor.
+    /// </summary>
+    /// <param name="capacitor">Capacitor data to serialize.</param>
     public CapacitorDTO(Capacitor capacitor)
     {
         name = capacitor.transform.name;

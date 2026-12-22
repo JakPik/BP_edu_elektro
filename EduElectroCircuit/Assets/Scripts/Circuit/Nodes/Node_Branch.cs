@@ -82,7 +82,7 @@ public class Node_Branch : Node
 
             if(_shortCircuited)
             {
-                local_I = (_branch_R[i].Infinite || _branch_R[i].GetMagnitude() != 0)? zeroRef : currentSplit;
+                local_I = (_branch_R[i].GetInfinite() || _branch_R[i].GetMagnitude() != 0)? zeroRef : currentSplit;
             }
             else
             {

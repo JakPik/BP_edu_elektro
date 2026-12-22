@@ -8,6 +8,12 @@
 using UnityEngine;
 using UnityEngine.Events;
 
+/// <summary>
+/// Tracks the net number of components passing through a corridor trigger.
+/// Increments the count when components pass in one direction and decrements
+/// it when they pass in the opposite direction. Supports saving, reloading,
+/// and resetting the count through room commands.
+/// </summary>
 public class ComponentTriggerCounter: ColliderDrawUtil
 {
     [SerializeField] private int _roomID;
@@ -18,6 +24,10 @@ public class ComponentTriggerCounter: ColliderDrawUtil
     private int _savedValue;
     private int _currentCount;
 
+    /// <summary>
+    /// Initializes the counter to the configured starting value
+    /// and updates the display.
+    /// </summary>
     public void Start()
     {
         _currentCount = _startValue;
@@ -34,6 +44,11 @@ public class ComponentTriggerCounter: ColliderDrawUtil
         _roomCommandChannel.OnEventRaised -= OnRoomCommand;
     }
 
+    /// <summary>
+    /// Handles room commands matching this counter's room identifier.
+    /// Executes the corresponding save, reload, or reset operation.
+    /// </summary>
+    /// <param name="event">Room command event to handle.</param>
     private void OnRoomCommand(RoomCommandEvent @event)
     {
         if(@event.RoomID != _roomID) return;
@@ -75,6 +90,12 @@ public class ComponentTriggerCounter: ColliderDrawUtil
         _countUpdate.Invoke(_currentCount.ToString() + "/" + _maxNumberOfComponents.ToString(), labelStyle);
     }
 
+    /// <summary>
+    /// Updates the directional passage count when a component exits the trigger.
+    /// Increments the count when passing in the trigger's forward direction
+    /// and decrements it when passing in the opposite direction.
+    /// </summary>
+    /// <param name="other">Collider of the component passing through the trigger.</param>
     void OnTriggerExit(Collider other)
     {
         if(other.tag != "Component") return;

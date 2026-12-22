@@ -165,9 +165,9 @@ MonoBehaviour:
   canGrab: 1
   _componentPropertyPanel: {fileID: 8462631323445275272}
   _audioPlayer: {fileID: 8327656905421819655}
-  _nodeConectionKey: 
+  _nodeConectionKey: NodeConnection
   _breakingGlassKey: GlassBreak
-  bright: 0
+  _brightness: 0
   lightbulbData:
     type: 3
     resistance:
@@ -212,6 +212,13 @@ MonoBehaviour:
     volume: 1
     loop: 0
     key: GlassBreak
+  - audioClip: {fileID: 8300000, guid: 775718da10d83d849a80891715b315e5, type: 3}
+    dedicatedAudioSource: {fileID: 0}
+    pitchMin: 0.9
+    pitchMax: 1.1
+    volume: 1
+    loop: 0
+    key: NodeConnection
 --- !u!82 &1893200505673192250
 AudioSource:
   m_ObjectHideFlags: 0

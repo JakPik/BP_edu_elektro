@@ -8,11 +8,14 @@
 using System.Collections;
 using UnityEngine;
 
+/// <summary>
+/// Represents a lightbulb circuit component and manages its brightness,
+/// visual states, breakage, repair, and interaction with connected circuit nodes.
+/// </summary>
 public class Lightbulb : CircuitComponent
 {
     [SerializeField] private string _breakingGlassKey;
-
-    public float bright;
+    [SerializeField] private float _brightness;
     [Header("Control Data")]
     [SerializeField] private LightbulbData lightbulbData;
     [SerializeField] private float maxBrightness;
@@ -37,6 +40,12 @@ public class Lightbulb : CircuitComponent
     private MaterialPropertyBlock propertyBlock;
     private bool broken = false;
 
+    private const float PointLightIntensity = 3f;
+
+    /// <summary>
+    /// Initializes the lightbulb's visual components and stores the original
+    /// positions and rotations of its broken glass shards.
+    /// </summary>
     public void Start()
     {
         propertyBlock = new MaterialPropertyBlock();
@@ -67,8 +76,8 @@ public class Lightbulb : CircuitComponent
 
     private IEnumerator BreakLight()
     {
-        yield return new WaitForSeconds(0.5f);
         broken = true;
+        yield return new WaitForSeconds(0.5f);
         isConnected = false;
         LockGrab(false);
 
@@ -88,7 +97,6 @@ public class Lightbulb : CircuitComponent
         
         SendData(nodeInteraction, false);
     }
-
 
     private void TurnLightOFF()
     {
@@ -122,7 +130,7 @@ public class Lightbulb : CircuitComponent
             TurnLightOFF();
         }
 
-        pointLight.intensity = brightness * 3f;
+        pointLight.intensity = brightness * PointLightIntensity;
         propertyBlock.SetFloat("_Intensity", intensity);
         rend.SetPropertyBlock(propertyBlock);
     }
@@ -154,6 +162,11 @@ public class Lightbulb : CircuitComponent
         }
     }
 
+    /// <summary>
+    /// Initializes the lightbulb with the specified data and updates its displayed properties
+    /// according to the current level difficulty.
+    /// </summary>
+    /// <param name="lightbulbData">Data defining the lightbulb's electrical properties.</param>
     public void LoadLightbulb(LightbulbData lightbulbData)
     {
         this.lightbulbData = lightbulbData;
@@ -197,13 +210,12 @@ public class Lightbulb : CircuitComponent
         }
         _componentPropertyPanel.SetData(data, "Žárovka");
     }
-    public LightbulbData GetLightbulbData() => lightbulbData;
 
     [ContextMenu("Test Brightness")]
     private void LoadSetUp()
     {
         propertyBlock = new MaterialPropertyBlock();
-        SetLightColor(bright);
+        SetLightColor(_brightness);
     }
 
     [ContextMenu("Repair")]

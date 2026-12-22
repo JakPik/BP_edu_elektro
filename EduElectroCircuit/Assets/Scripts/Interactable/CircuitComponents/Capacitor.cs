@@ -8,6 +8,10 @@
 using System.Collections;
 using UnityEngine;
 
+/// <summary>
+/// Represents a capacitor circuit component and manages its charging behavior,
+/// capacitance data, and interaction with connected circuit nodes.
+/// </summary>
 public class Capacitor : CircuitComponent
 {
     [SerializeField] private CapacitorData _capacitorData;
@@ -15,8 +19,18 @@ public class Capacitor : CircuitComponent
     private Coroutine _DC_CapacitorRoutine;
     private bool _capacitorChargingStarted;
     const float ChargingMultiplier = 8;
+
+    /// <summary>
+    /// Gets the capacitance value of the capacitor.
+    /// </summary>
+    /// <returns>The capacitor's capacitance.</returns>
     public float GetCapacitance() => _capacitorData.Capacitance;
     
+    /// <summary>
+    /// Initializes the capacitor with the specified capacitance, saves its initial state,
+    /// and updates its displayed properties.
+    /// </summary>
+    /// <param name="capacitance">Capacitance value to assign to the capacitor.</param>
     public void LoadCapacitor(float capacitance)
     {
         _capacitorData = new CapacitorData(capacitance);

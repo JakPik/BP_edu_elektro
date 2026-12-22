@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 7544387529095575972}
   - component: {fileID: 3879319945776991554}
   - component: {fileID: 3003073792248005890}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Wall_solidOpening_1
   m_TagString: Untagged
   m_Icon: {fileID: 0}

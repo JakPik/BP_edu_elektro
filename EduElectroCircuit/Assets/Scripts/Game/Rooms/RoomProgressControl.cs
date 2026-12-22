@@ -10,12 +10,31 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
+/// <summary>
+/// Manages saving, loading, and reloading room configurations and component states.
+/// Coordinates room progression, tracks room evaluation grades, and handles
+/// room data persistence for the active level.
+/// </summary>
 public class RoomProgressControl : MonoBehaviour
 {
+    /// <summary>
+    /// Identifier of the room configuration save slot.
+    /// </summary>
     public int saveID;
     [SerializeField] private LevelDifficulty _levelDifficulty;
-    private RoomDTO roomData = null;
     [SerializeField] private RoomControl[] rooms;
+    private RoomDTO roomData = null;
+
+    /// <summary>
+    /// Loads room configurations for the active scene and selected difficulty.
+    /// Applies the full room setup during normal loading or loads component setups
+    /// only when a specific save identifier is provided.
+    /// </summary>
+    /// <param name="loadID">
+    /// Optional identifier of the room configuration to load.
+    /// If <see langword="null"/>, a random configuration is selected from a list for the specified difficulty.
+    /// </param>
+        /// <returns>An enumerator for executing the loading process as a coroutine.</returns>
     public IEnumerator LoadRoomData(int? loadID = null)
     {
         roomData = JsonManager.LoadRoomDTOJson(SceneManager.GetActiveScene().name, loadID, loadID == null? PersistanceManager.GetLevelDifficulty() : _levelDifficulty);
@@ -38,6 +57,12 @@ public class RoomProgressControl : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Reloads the rooms preceding the specified room, respecting their returnability.
+    /// Stops when it reaches a room that cannot be returned to.
+    /// </summary>
+    /// <param name="roomID">Identifier of the room from which the reload process starts.</param>
+    /// <returns>An enumerator for executing the reload process as a coroutine.</returns>
     public IEnumerator ReloadRooms(int roomID)
     {
         if(roomID != 0)
@@ -45,12 +70,24 @@ public class RoomProgressControl : MonoBehaviour
             for(int i = roomID - 1; i >= 0; i--)
             {
                 if(i != roomID - 1 && !rooms[i].GetIsReturnable()) break;
-                rooms[i].ReloadComponets(i != roomID - 1);
+                rooms[i].ReloadComponets();
                 yield return null;
             }
         }
     }
 
+    /// <summary>
+    /// Saves the current states of relevant rooms and updates the evaluation data
+    /// of the previously visited room. Handles level completion separately.
+    /// </summary>
+    /// <param name="previousRoomID">Identifier of the previously visited room.</param>
+    /// <param name="saveRoomID">Identifier of the room from which the save process starts.</param>
+    /// <param name="numberOfActivations">Number of circuit activations to add to the previous room's evaluation.</param>
+    /// <param name="numberOfRespawns">Number of room reloads to add to the previous room's evaluation.</param>
+    /// <param name="levelEnd">
+    /// Indicates whether the level is ending. If <see langword="true"/>, only the specified room's
+    /// evaluation and component states are saved.
+    /// </param>
     public void SaveRoomStates(int previousRoomID, int saveRoomID, int numberOfActivations, int numberOfRespawns, bool levelEnd = false)
     {
         if(levelEnd)
@@ -74,6 +111,10 @@ public class RoomProgressControl : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Saves the current configuration of all rooms in the active scene
+    /// to persistent room storage.
+    /// </summary>
     public void SaveRoomData()
     {
         int roomSaveId = 0;
@@ -88,6 +129,10 @@ public class RoomProgressControl : MonoBehaviour
         JsonManager.SaveRoomDTOJson(SceneManager.GetActiveScene().name, roomData, saveID, _levelDifficulty);
     }
 
+    /// <summary>
+    /// Gets the evaluation grades of all rooms in the active scene.
+    /// </summary>
+    /// <returns>An array containing the evaluation grade of each room.</returns>
     public EvaluationGrade[] GetRoomsGrades()
     {
         List<EvaluationGrade> roomGrades = new List<EvaluationGrade>();
@@ -99,13 +144,13 @@ public class RoomProgressControl : MonoBehaviour
     }
 
     [ContextMenu("Save Components")]
-    public void SaveCurrentRoomData()
+    private void SaveCurrentRoomData()
     {
         SaveRoomData();
     }
 
     [ContextMenu("Load Components")]
-    public void LoadSpecificRoomData()
+    private void LoadSpecificRoomData()
     {
         StartCoroutine(LoadRoomData(saveID));
     }

@@ -229,7 +229,7 @@ public class Node_Interactive : Node, INodeInteraction
         {
             NodeStateChange(_refConnected == null? NodeComponentConectionStates.EMPTY: NodeComponentConectionStates.PLACED_COMPONENT);
         }
-        if (_refConnected != null && _refConnected.TryGetComponent(out IGrabable grabable))
+        if (_refConnected != null && _refConnected.TryGetComponent(out IGrabbable grabable))
         {
             Logger.LogNode(this, "Grab lock state changed for: " + _refConnected.name, LogType.INFO);
             grabable.LockGrab(_locked);

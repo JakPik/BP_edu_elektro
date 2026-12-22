@@ -1,12 +1,21 @@
+/*
+ * Edukativní hra zaměřená na elektrické obvody
+ * Author: Jakub Pikal
+ * Year: 2026
+ * Module: LevelSelect
+ */
+
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using Unity.Collections.LowLevel.Unsafe;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-[System.Serializable]
+/// <summary>
+/// Manages the level selection interface, including level availability,
+/// difficulty selection, completion records, and navigation to gameplay.
+/// </summary>
+[Serializable]
 public class LevelSelect
 {
     [SerializeField] private VisualTreeAsset levelSelectTab;
@@ -40,6 +49,15 @@ public class LevelSelect
     private Action<MenuTransitions> _transitonAction;
     private LevelData _selectedLevel;
 
+    private List<string> _difficultyChoices;
+
+    /// <summary>
+    /// Initializes the level selection interface, retrieves its UI elements,
+    /// loads static level data, and configures the available difficulty options
+    /// and UI callbacks.
+    /// </summary>
+    /// <param name="levelSelectContainer">The root visual element containing the level selection UI.</param>
+    /// <param name="transitionAction">Callback used to request transitions to other menus or gameplay.</param>
     public void InitLevelSelect(VisualElement levelSelectContainer, Action<MenuTransitions> transitionAction)
     {
         _transitonAction = transitionAction;
@@ -88,10 +106,21 @@ public class LevelSelect
                 throw new Exception("level Name: " + levelStaticDTO.loadSceneID + " does not contain parseable Index");
             }
         }
-        //_levelData = Resources.LoadAll<LevelSO>("ScriptableObjects/Levels");
+        _difficultyChoices = new List<string>();
+
+        foreach(LevelDifficulty levelDifficulty in Enum.GetValues(typeof(LevelDifficulty))) {
+            if(levelDifficulty == LevelDifficulty.HARD) continue;
+            _difficultyChoices.Add(levelDifficulty.ToDisplayString());
+        }
+        _difficultyField.choices = _difficultyChoices;
+        _difficultyField.index = 0;
 
         _difficultyField.RegisterValueChangedCallback(evt => {
-            if(!Enum.TryParse(evt.newValue, out LevelDifficulty _))
+            try
+            {
+                LevelDifficultyExtension.ToLevelDifficulty(evt.newValue);
+            }
+            catch
             {
                 Logger.Log(this, "Level Difficulty Parsing", "Value \"" + evt.newValue +"\" is not a defined key in => LevelDifficulty enum", LogType.ERROR);
                 throw new Exception("Could not Parse Level Difficulty");
@@ -105,6 +134,10 @@ public class LevelSelect
             -_levelSelectContainer.resolvedStyle.height, 0);
     }
 
+    /// <summary>
+    /// Animates the level selection container between its visible and hidden positions.
+    /// </summary>
+    /// <returns>An enumerator that runs the transition animation.</returns>
     public IEnumerator AnimateTransition()
     {
         float start = _levelSelectContainer.resolvedStyle.translate.y;
@@ -126,19 +159,32 @@ public class LevelSelect
         }
     }
 
+    /// <summary>
+    /// Returns to the main menu and plays the navigation button sound.
+    /// </summary>
     private void OnMenuBack()
     {
         UIAudioManager.Instance.PlayButtonClick();
         _transitonAction.Invoke(MenuTransitions.LEVELS_TO_MAIN_MENU);
     }
 
+    /// <summary>
+    /// Starts the selected level using the currently selected difficulty
+    /// and requests a transition into gameplay.
+    /// </summary>
     private void OnLevelStart()
     {
         UIAudioManager.Instance.PlayButtonClick();
-        PersistanceManager.SetLevelToLoad(_selectedLevel, Enum.Parse<LevelDifficulty>(_difficultyField.value));
+        PersistanceManager.SetLevelToLoad(_selectedLevel, LevelDifficultyExtension.ToLevelDifficulty(_difficultyField.value));
         _transitonAction.Invoke(MenuTransitions.TO_GAME);
     }
 
+    /// <summary>
+    /// Retrieves the UI elements belonging to a difficulty result panel
+    /// and stores their references in a <see cref="DifficultyPanel"/> structure.
+    /// </summary>
+    /// <param name="panel">The visual element representing the difficulty panel.</param>
+    /// <returns>A structure containing references to the panel's UI elements.</returns>
     private DifficultyPanel DifficultyPanelLoader(VisualElement panel)
     {
         DifficultyPanel difficultyPanel = new DifficultyPanel
@@ -158,6 +204,11 @@ public class LevelSelect
         return difficultyPanel;
     }
 
+    /// <summary>
+    /// Creates the level selection buttons from the loaded level data,
+    /// applies their lock and completion styles, and selects the first level
+    /// when it is available.
+    /// </summary>
     public void PopulateLevelSelect()
     {
         for(int i = 1; i <= _levelData.Count; i++)
@@ -209,6 +260,12 @@ public class LevelSelect
         }
     }
 
+    /// <summary>
+    /// Handles level tab selection, ignoring locked levels and the currently
+    /// selected level. Updates the selected tab and loads the chosen level's details.
+    /// </summary>
+    /// <param name="index">The index of the selected level.</param>
+    /// <param name="button">The button representing the selected level.</param>
     private void OnLevelTabClicked(int index, Button button)
     {
         if(_levelData[index].LevelStaticData.LevelStateFlags.locked || button == _selectedButton) return;
@@ -219,6 +276,12 @@ public class LevelSelect
         LoadLevelDetail(_levelData[index]);
     }
 
+    /// <summary>
+    /// Loads and displays the selected level's information, including its name,
+    /// overall grade, completion frame, difficulty records, and preview image.
+    /// Loads persistent result data if it has not already been loaded.
+    /// </summary>
+    /// <param name="levelData">The level whose details should be displayed.</param>
     private void LoadLevelDetail(LevelData levelData)
     {
         if(levelData.LevelDynamicData == null)
@@ -227,7 +290,7 @@ public class LevelSelect
         }
         _selectedLevel = levelData;
         _levelName.text = levelData.LevelStaticData.LevelName;
-        _difficultyField.value = LevelDifficulty.EASY.ToString();
+        _difficultyField.value = LevelDifficulty.EASY.ToDisplayString();
 
         _levelDetailFrame.style.backgroundImage = levelData.LevelStaticData.LevelStateFlags.fullComplete? _levelFrameGold : _levelFrameNormal;
 
@@ -238,10 +301,14 @@ public class LevelSelect
         LoadDifficultyDetail(_hardPanel, levelData.LevelDynamicData.BestHardDifficultyScore);
 
         _levelImage.image = levelData.LevelStaticData.Image;
-
-       // Texture2D texture2D = Resources.Load<Textture2D>("Textures/Level_1_thumbnail")
     }
 
+    /// <summary>
+    /// Updates a difficulty panel with the player's best recorded results,
+    /// including completion star, grades, time, and individual room results.
+    /// </summary>
+    /// <param name="difficultyPanel">The panel whose contents should be updated.</param>
+    /// <param name="levelData">The recorded results for the corresponding difficulty.</param>
     private void LoadDifficultyDetail(DifficultyPanel difficultyPanel, DifficultyData levelData)
     {
         difficultyPanel._star.style.display = levelData.Star? DisplayStyle.Flex: DisplayStyle.None;

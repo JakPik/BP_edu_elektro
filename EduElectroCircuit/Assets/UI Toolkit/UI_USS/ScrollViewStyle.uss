@@ -1,0 +1,135 @@
+:root {
+}
+
+Scroller #unity-low-button {
+    background-color: rgb(143, 91, 33);
+    opacity: 1;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+    -unity-background-image-tint-color: rgb(255, 229, 0);
+    border-left-color: rgb(255, 215, 170);
+    border-right-color: rgb(255, 215, 170);
+    border-top-color: rgb(255, 215, 170);
+    border-bottom-color: rgb(255, 215, 170);
+    border-top-width: 2px;
+    border-right-width: 2px;
+    border-bottom-width: 0;
+    border-left-width: 2px;
+    transition-duration: 0.2s;
+}
+
+Scroller #unity-low-button:hover {
+    background-color: rgb(192, 130, 60);
+    opacity: 1;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+    -unity-background-image-tint-color: rgb(255, 255, 255);
+    border-left-color: rgb(255, 215, 170);
+    border-right-color: rgb(255, 215, 170);
+    border-top-color: rgb(255, 215, 170);
+    border-bottom-color: rgb(255, 215, 170);
+    border-top-width: 2px;
+    border-right-width: 2px;
+    border-bottom-width: 0;
+    border-left-width: 2px;
+    transition-duration: 0.2s;
+}
+
+Scroller #unity-high-button {
+    background-color: rgb(143, 91, 33);
+    opacity: 1;
+    border-bottom-right-radius: 10px;
+    border-bottom-left-radius: 10px;
+    -unity-background-image-tint-color: rgb(255, 229, 0);
+    border-top-width: 0;
+    border-right-width: 2px;
+    border-bottom-width: 2px;
+    border-left-width: 2px;
+    border-left-color: rgb(255, 215, 170);
+    border-right-color: rgb(255, 215, 170);
+    border-top-color: rgb(255, 215, 170);
+    border-bottom-color: rgb(255, 215, 170);
+    transition-duration: 0.2s;
+}
+
+Scroller #unity-high-button:hover {
+    background-color: rgb(191, 129, 60);
+    opacity: 1;
+    border-bottom-right-radius: 10px;
+    border-bottom-left-radius: 10px;
+    -unity-background-image-tint-color: rgb(255, 255, 255);
+    border-top-width: 0;
+    border-right-width: 2px;
+    border-bottom-width: 2px;
+    border-left-width: 2px;
+    border-left-color: rgb(255, 215, 170);
+    border-right-color: rgb(255, 215, 170);
+    border-top-color: rgb(255, 215, 170);
+    border-bottom-color: rgb(255, 215, 170);
+    transition-duration: 0.2s;
+}
+
+Scroller #unity-slider #unity-tracker {
+    background-color: rgb(65, 45, 23);
+    opacity: 1;
+    border-left-color: rgb(255, 215, 170);
+    border-right-color: rgb(255, 215, 170);
+    border-top-color: rgb(255, 215, 170);
+    border-bottom-color: rgb(255, 215, 170);
+    border-right-width: 2px;
+    border-left-width: 2px;
+}
+
+Scroller #unity-slider #unity-dragger {
+    background-color: rgb(143, 91, 33);
+    opacity: 1;
+    border-top-left-radius: 5px;
+    border-top-right-radius: 5px;
+    border-bottom-right-radius: 5px;
+    border-bottom-left-radius: 5px;
+    border-top-width: 2px;
+    border-right-width: 2px;
+    border-bottom-width: 2px;
+    border-left-width: 2px;
+    border-left-color: rgb(218, 150, 74);
+    border-right-color: rgb(218, 150, 74);
+    border-top-color: rgb(218, 150, 74);
+    border-bottom-color: rgb(218, 150, 74);
+    transition-duration: 0.2s;
+}
+
+Scroller #unity-slider #unity-dragger:hover {
+    background-color: rgb(188, 120, 43);
+    opacity: 1;
+    border-top-left-radius: 5px;
+    border-top-right-radius: 5px;
+    border-bottom-right-radius: 5px;
+    border-bottom-left-radius: 5px;
+    border-top-width: 2px;
+    border-right-width: 2px;
+    border-bottom-width: 2px;
+    border-left-width: 2px;
+    border-left-color: rgb(218, 150, 74);
+    border-right-color: rgb(218, 150, 74);
+    border-top-color: rgb(218, 150, 74);
+    border-bottom-color: rgb(218, 150, 74);
+    transition-duration: 0.2s;
+}
+
+Scroller #unity-slider #unity-dragger:focus {
+    background-color: rgb(43, 188, 47);
+    opacity: 1;
+    border-top-left-radius: 5px;
+    border-top-right-radius: 5px;
+    border-bottom-right-radius: 5px;
+    border-bottom-left-radius: 5px;
+    border-top-width: 2px;
+    border-right-width: 2px;
+    border-bottom-width: 2px;
+    border-left-width: 2px;
+    border-left-color: rgb(218, 150, 74);
+    border-right-color: rgb(218, 150, 74);
+    border-top-color: rgb(218, 150, 74);
+    border-bottom-color: rgb(218, 150, 74);
+    transition-duration: 0.2s;
+}

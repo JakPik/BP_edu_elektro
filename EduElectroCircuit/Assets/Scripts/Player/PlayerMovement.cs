@@ -9,14 +9,20 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
+/// <summary>
+/// Handles player movement, sprinting, jumping, ground detection, and movement audio.
+/// </summary>
 public class PlayerMovement : MonoBehaviour
 {
     [SerializeField] private CameraControl cameraControl;
     #region Variables
     [Header("Player control variables")]
     [SerializeField] private float moveSpeed;
+    [SerializeField] private float _sprintSpeed;
+    [SerializeField] private float _jumpForce;
+    [SerializeField] private float _jumpCooldown;
+
     [SerializeField] private float drag = 4f;
-    [SerializeField] private bool _cinematicMove = false;
 
     [Tooltip("Sets camera sensitivity")]
 
@@ -33,67 +39,95 @@ public class PlayerMovement : MonoBehaviour
 
     [Header("Player actions")]
     [SerializeField] private InputActionReference _moveAction;
-    [SerializeField] private InputActionReference _respawnAction;
     [SerializeField] private InputActionReference _sprintAction;
     [SerializeField] private InputActionReference _jumpAction;
-    [SerializeField] private InputActionReference _cinematicOnAction;
-
-    [Header("Player Cinematic Control")]
-    [SerializeField] private InputActionReference c_moveAction;
-    [SerializeField] private InputActionReference c_cinematicOffAction;
-    [SerializeField] private InputActionReference c_moveUpAction;
-    [SerializeField] private InputActionReference c_moveDownAction;
     
-
-    [Header("Raised Events")]
-    [SerializeField] private GenericEventChannel<ReloadRequestEvent> reloadRequest;
 
     [Header("Event Channels")]
     [SerializeField] private GenericEventChannel<ReloadEvent> reload;
 
     private Vector2 _moveDirection;
     private float _speedCorrection = 10f;
+    private bool _sprinting = false;
 
     #region Cinematic Movement Variables
-    private float _groundHeight = 1.32f;
     private float _verticalChange = 0f;
     private float _curMoveSpeed;
 
     private InputActionMap _gameplayMap;
     private InputActionMap _cinematicMap;
 
+    private CapsuleCollider _capsule;
+    private int _groundMask;
+    private bool _grounded;
+    private bool _jumpPressed;
+    private Vector3 _capsuleCenterOffset;
+    private Coroutine _activeJumpCooldown;
+
     #endregion
     #endregion
 
+    /// <summary>
+    /// Initializes component references, layer masks, camera shake, and input action maps.
+    /// </summary>
     private void Awake()
     {
+        _capsule = GetComponent<CapsuleCollider>();
+        int excludedLayers = LayerMask.GetMask("Walls", "Door", "Pillar");
+        _groundMask = ~excludedLayers;
+        _capsuleCenterOffset = Vector3.down * (_capsule.height * 0.5f - _capsule.radius);
         cameraControl.InitHandShake(this.gameObject);
         _gameplayMap = actionMap.FindActionMap("Gameplay");
         _cinematicMap = actionMap.FindActionMap("GameplayCinematic");
-        //reloadRequest?.RaiseEvent(new ReloadRequestEvent(true), this.name);
     }
 
+    /// <summary>
+    /// Updates player movement and processes jump input each frame.
+    /// </summary>
     private void Update()
     {
-        UpdatePlayeMovement();
+        UpdatePlayerMovement();
+        JumpUpdate();
     }
 
-    private void UpdatePlayeMovement()
+    /// <summary>
+    /// Performs ground detection using a downward raycast from the player's capsule.
+    /// </summary>
+    private void FixedUpdate()
     {
+        Vector3 origin = transform.TransformPoint(_capsule.center);
+        origin += _capsuleCenterOffset;
+
+        _grounded = Physics.Raycast(
+            origin,
+            Vector3.down,
+            _capsule.radius * 1.1f,
+            _groundMask,
+            QueryTriggerInteraction.Ignore
+        );
+    }
+
+    /// <summary>
+    /// Calculates and applies camera-relative movement, handles speed limits,
+    /// and manages movement audio.
+    /// </summary>
+    private void UpdatePlayerMovement()
+    {
+        _curMoveSpeed = _sprinting ? _sprintSpeed : moveSpeed;
         float speed = _speedCorrection * _curMoveSpeed * Time.deltaTime;
         Transform movementTransform = cameraControl.GetOrientation();
         Vector3 move = movementTransform.transform.forward * _moveDirection.y + movementTransform.transform.right * _moveDirection.x;
         move = move.normalized * speed;
         float y_velocity = rb.linearVelocity.y;
-        rb.linearVelocity += new Vector3(move.x, move.y, move.z);
-        if(rb.linearVelocity.magnitude > 0) _audioPlayer.PlaySound(_walkKey);
+        rb.linearVelocity += new Vector3(move.x, 0f, move.z);
+        if(rb.linearVelocity.magnitude > 0 && _grounded) _audioPlayer.PlaySound(_walkKey);
+        else if(!_grounded) _audioPlayer.StopSound();
 
         if (rb.linearVelocity.magnitude > _curMoveSpeed)
         {
             rb.linearVelocity = Vector3.ClampMagnitude(rb.linearVelocity, _curMoveSpeed);
-            
+            rb.linearVelocity = new Vector3(rb.linearVelocity.x, y_velocity, rb.linearVelocity.z);
         }
-        rb.linearVelocity += new Vector3(0f, _verticalChange * 0.25f, 0f);
 
         if (move.magnitude == 0)
         {
@@ -119,81 +153,82 @@ public class PlayerMovement : MonoBehaviour
         Cursor.lockState = CursorLockMode.Locked;
         _moveAction.action.performed += OnMoveInput;
         _moveAction.action.canceled += OnMoveInput;
+        _jumpAction.action.performed += OnJump;
+        _jumpAction.action.canceled += OnJump;
+        _sprintAction.action.performed += OnSprint;
+        _sprintAction.action.canceled += OnSprint;
+
         _curMoveSpeed = moveSpeed;
-        //c_moveAction.action.performed += OnMoveInput;
-        //c_moveAction.action.canceled += OnMoveInput;
-
-
-        _respawnAction.action.started += OnRespawn;
+        
         reload.OnEventRaised += OnRoomReload;
-
-        /*CinematicSwitch(new InputAction.CallbackContext());
-
-        _cinematicOnAction.action.started += CinematicSwitch;
-        c_cinematicOffAction.action.started += CinematicSwitch;
-
-        c_moveUpAction.action.performed += MoveUp;
-        c_moveDownAction.action.performed += MoveDown;
-        c_moveUpAction.action.canceled += MoveUp;
-        c_moveDownAction.action.canceled += MoveDown;*/
     }
-
 
     private void OnDisable()
     {
         _moveAction.action.performed -= OnMoveInput;
         _moveAction.action.canceled -= OnMoveInput;
-        _respawnAction.action.started -= OnRespawn;
+        
         reload.OnEventRaised -= OnRoomReload;
+
+        _jumpAction.action.performed -= OnJump;
+        _jumpAction.action.canceled -= OnJump;
+        _sprintAction.action.performed -= OnSprint;
+        _sprintAction.action.canceled -= OnSprint;
     }
 
-    private void MoveUp(InputAction.CallbackContext context)
+    private void OnJump(InputAction.CallbackContext context)
     {
         if (context.phase == InputActionPhase.Performed)
         {
-            _verticalChange = 1f;
+            _jumpPressed = true;
         }
         else if (context.phase == InputActionPhase.Canceled)
         {
-            _verticalChange = 0f;
+            _jumpPressed = false;
         }
     }
 
-    private void MoveDown(InputAction.CallbackContext context)
+    /// <summary>
+    /// Processes jump requests when the player is grounded and the jump cooldown has elapsed.
+    /// </summary>
+    private void JumpUpdate()
+    {
+        if(!_jumpPressed) return;
+        if(_activeJumpCooldown != null) return;
+        if(_grounded)
+        {
+            rb.AddForce(Vector3.up * _jumpForce, ForceMode.Impulse);
+            _activeJumpCooldown = StartCoroutine(JumpCooldown());
+        }
+    }
+
+    /// <summary>
+    /// Waits for the configured jump cooldown before allowing another jump.
+    /// </summary>
+    /// <returns>An enumerator for the jump cooldown coroutine.</returns>
+    private IEnumerator JumpCooldown()
+    {
+        yield return new WaitForSeconds(_jumpCooldown);
+        _activeJumpCooldown = null;
+    }
+
+    private void OnSprint(InputAction.CallbackContext context)
     {
         if (context.phase == InputActionPhase.Performed)
         {
-            _verticalChange = -1f;
+            _sprinting = true;
         }
         else if (context.phase == InputActionPhase.Canceled)
         {
-            _verticalChange = 0f;
+            _sprinting = false;
         }
     }
 
-    private void CinematicSwitch(InputAction.CallbackContext context)
-    {
-        _cinematicMove = !_cinematicMove;
-        cameraControl.ChangeCinematic(_cinematicMove);
-        if(_cinematicMove)
-        {
-            _cinematicMap.Enable();
-            _gameplayMap.Disable();
-            _curMoveSpeed = 3f;
-            rb.useGravity = false;
-            GameUIControl.Instance.PlayerGUION(false);
-        }
-        else
-        {
-            _cinematicMap.Disable();
-            _gameplayMap.Enable();
-            _verticalChange = 0f;
-            _curMoveSpeed = moveSpeed;
-            rb.useGravity = true;
-            GameUIControl.Instance.PlayerGUION(true);
-        }
-    }
-
+    /// <summary>
+    /// Handles room reload events by moving the player to the specified spawn transform
+    /// and resetting its velocity.
+    /// </summary>
+    /// <param name="event">The reload event containing the spawn transform and loading state.</param>
     private void OnRoomReload(ReloadEvent @event)
     {
         if(@event.LoadingState == LevelLoadingStates.LOADING_DATA_TRANSFER)
@@ -203,12 +238,6 @@ public class PlayerMovement : MonoBehaviour
             rb.linearVelocity = Vector3.zero;
         }
     }
-
-    private void OnRespawn(InputAction.CallbackContext context)
-    {
-        reloadRequest?.RaiseEvent(new ReloadRequestEvent(false), this.name);
-    }
-
 
     private void OnMoveInput(InputAction.CallbackContext context)
     {

@@ -8,6 +8,11 @@
 using UnityEngine;
 using System.Collections;
 
+/// <summary>
+/// Defines the base class for interactive doors, managing their locking state,
+/// opening and closing animations, player interaction, and component transport
+/// between rooms.
+/// </summary>
 public abstract class DoorControl : ColliderDrawUtil
 {
     [SerializeField] protected GameObject _enterPoint;
@@ -51,14 +56,26 @@ public abstract class DoorControl : ColliderDrawUtil
         _nodeValidation.OnEventRaised -= LockState;
     }
 
+    /// <summary>
+    /// Updates the door's lock state according to the node validation result
+    /// and starts the corresponding animation.
+    /// </summary>
+    /// <param name="event">Validation event determining whether the door should be locked.</param>
     public void LockState(NodeValidationEvent @event)
     {
+        // Play the lock sound effect when the door's lock state changes.
         if(_locked == @event.Valid) _audioPlayer.PlaySound(_doorLockKey);
         _locked = !@event.Valid;
         
         StartAnimation(LockStateChange());
     }
 
+    /// <summary>
+    /// Handles the door's locking or unlocking sequence.
+    /// Closes the door when locked and opens it when unlocked,
+    /// provided that player and component transport conditions allow it.
+    /// </summary>
+    /// <returns>An enumerator for executing the door transition as a coroutine.</returns>
     private IEnumerator LockStateChange()
     {
         if(_locked)
@@ -134,7 +151,15 @@ public abstract class DoorControl : ColliderDrawUtil
         StartAnimation(CloseDoor());
     }
 
+    /// <summary>
+    /// Executes the door opening animation.
+    /// </summary>
+    /// <returns>An enumerator for executing the opening animation as a coroutine.</returns>
     public abstract IEnumerator OpenDoor();
 
+    /// <summary>
+    /// Executes the door closing animation.
+    /// </summary>
+    /// <returns>An enumerator for executing the closing animation as a coroutine.</returns>
     public abstract  IEnumerator CloseDoor();
 }

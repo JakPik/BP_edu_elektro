@@ -41,7 +41,7 @@ OcclusionPortal:
   m_GameObject: {fileID: 650131125220262990}
   m_Open: 0
   m_Center: {x: 0, y: 0, z: 0}
-  m_Size: {x: 2, y: 3, z: 1}
+  m_Size: {x: 2, y: 3, z: 0.02}
 --- !u!1 &4346033298031816949
 GameObject:
   m_ObjectHideFlags: 0
@@ -501,7 +501,7 @@ LODGroup:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7582416653669349643}
   serializedVersion: 2
-  m_LocalReferencePoint: {x: 0, y: 0, z: 0}
+  m_LocalReferencePoint: {x: 0, y: 1.4999996, z: 0}
   m_Size: 1
   m_FadeMode: 0
   m_AnimateCrossFading: 0

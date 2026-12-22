@@ -1,9 +1,19 @@
+/*
+ * Edukativní hra zaměřená na elektrické obvody
+ * Author: Jakub Pikal
+ * Year: 2026
+ * Module: LevelEndDisplay
+ */
+
 using System.Collections;
 using UnityEngine.SceneManagement;
 using UnityEngine;
-using UnityEngine.InputSystem;
 using UnityEngine.UIElements;
 
+/// <summary>
+/// Manages the level completion screen, displaying the player's results,
+/// earned star, grades, improvements, and navigation options.
+/// </summary>
 public class LevelEndDisplay
 {
     private GameUIControl _gameUIControl;
@@ -25,6 +35,12 @@ public class LevelEndDisplay
     private Button _menu;
     private Button _nextLevel;
 
+    /// <summary>
+    /// Initializes the level completion display and retrieves its UI elements
+    /// from the supplied visual tree.
+    /// </summary>
+    /// <param name="gameUIControl">The UI controller used for navigation, transitions, and coroutines.</param>
+    /// <param name="levelEndPanel">The root visual element of the level completion panel.</param>
     public LevelEndDisplay(GameUIControl gameUIControl, VisualElement levelEndPanel)
     {
         _gameUIControl = gameUIControl;
@@ -47,7 +63,7 @@ public class LevelEndDisplay
 
     public void OnEnable()
     {
-        _menu.clicked += _gameUIControl.OnMainMenu;
+        _menu.clicked += _gameUIControl.OnMainMenuPressed;
         _nextLevel.clicked += _gameUIControl.OnNextLevel;
         _menu.RegisterCallback<PointerEnterEvent>(evt => UIAudioManager.Instance?.PlayButtonHover());
         _nextLevel.RegisterCallback<PointerEnterEvent>(evt => UIAudioManager.Instance?.PlayButtonHover());
@@ -55,17 +71,24 @@ public class LevelEndDisplay
 
     public void OnDisable()
     {
-        _menu.clicked -= _gameUIControl.OnMainMenu;
+        _menu.clicked -= _gameUIControl.OnMainMenuPressed;
         _nextLevel.clicked -= _gameUIControl.OnNextLevel;
     }
 
+    /// <summary>
+    /// Prepares and displays the level completion results, including the
+    /// level name, difficulty, completion time, and grades.
+    /// Also unlocks player controls and starts the completion and display sequences.
+    /// </summary>
+    /// <param name="levelData">The player's results and grades for the completed level.</param>
+    /// <param name="levelImprovements">Information about improvements compared to previous results.</param>
     public void OnLevelEnd(DifficultyData levelData, LevelImprovements levelImprovements)
     {
         _gameUIControl.LockControls();
         UnityEngine.Cursor.lockState = CursorLockMode.None;
         _levelName.text = SceneManager.GetActiveScene().name.Replace("Level_", "Úroveň ");
 
-        _levelDifficulty.text = PersistanceManager.GetLevelDifficultyDisplayValue();
+        _levelDifficulty.text = PersistanceManager.GetLevelDifficulty().ToDisplayString();
 
         _timeValue.text = levelData.GetTimeToString();
 
@@ -81,15 +104,24 @@ public class LevelEndDisplay
         _gameUIControl.StartCoroutine(ShowLevelEndPanel(levelData.Star ,levelImprovements));
     }
 
+    /// <summary>
+    /// Processes level completion and updates the persistent completion data.
+    /// </summary>
     private IEnumerator LevelCompletion()
     {
         PersistanceManager.OnLevelCompletion();
         yield return null;
     }
 
+    /// <summary>
+/// Plays the level completion panel transition and sequentially reveals
+/// the earned star and indicators for improved grades.
+/// </summary>
+/// <param name="fullComplete">Whether the player achieved full level completion for the current difficulty.</param>
+/// <param name="levelImprovements">Information about which grades have improved.</param>
     private IEnumerator ShowLevelEndPanel(bool fullComplete, LevelImprovements levelImprovements)
     {
-        _gameUIControl.SwitchPanels(GUI_Transition.SHOW_LEVEL_END_PANEL);
+        _gameUIControl.Transition(MenuTransitions.SHOW_LEVEL_END_PANEL);
         
         if(fullComplete)
         {
